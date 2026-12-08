@@ -66,5 +66,38 @@ class DenshiShomeiExtractionTest(unittest.TestCase):
         self.assertEqual(parse_article_num("5"), (5, 0))
 
 
+class ScopeRegressionTest(unittest.TestCase):
+    """六法で踏んだ外部スコープ判定の回帰テスト。"""
+
+    def _refs(self, text):
+        from jp_law_lean.extract import extract_sentence
+        from jp_law_lean.parse import Article, Paragraph
+
+        article = Article(num=1, branch=0, paragraphs=[Paragraph(num=1, text=text, item_count=0)])
+        return extract_sentence(text, article, 1, ["民法", "刑法", "刑事訴訟法"])
+
+    def test_law_name_ending_in_horitsu_is_external(self):
+        # 「…に関する法律（…法律第…号）」型の引用は外部参照として切り分ける
+        text = "民間事業者による信書の送達に関する法律（平成十四年法律第九十九号）第二条第三項に規定する信書便物"
+        internal, external, _ = self._refs(text)
+        self.assertEqual(internal, [])
+        self.assertEqual(len(external), 1)
+        self.assertEqual(external[0]["dst"], 2)
+
+    def test_paren_period_does_not_break_scope(self):
+        # 括弧内の「に限る。」で文が切れても、後続の列挙は同じ法のスコープに残る
+        text = "保険法第二十八条第二項（第一号に係る部分に限る。）及び第四項並びに第三十一条第二項の規定を準用する"
+        internal, external, _ = self._refs(text)
+        self.assertEqual(internal, [])
+        self.assertEqual([ref["dst"] for ref in external], [28, 31])
+
+    def test_scope_ends_when_clause_intervenes(self):
+        # 法名の後、別の文節を挟んだ素の「第X条」は自法への参照に戻る
+        text = "刑法第十一条第二項の規定による拘置が開始されたときは、第三百四十二条の二の規定は、適用しない"
+        internal, external, _ = self._refs(text)
+        self.assertEqual([ref["dst"] for ref in external], [11])
+        self.assertEqual([ref["dst"] for ref in internal], [342])
+
+
 if __name__ == "__main__":
     unittest.main()

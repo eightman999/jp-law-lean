@@ -220,12 +220,17 @@ def refs : List Ref := [
   mkRef 47 0 1 10 0 1 0,
 ]
 
+def danglingRefs : List Ref := [
+]
+
 def refOk (r : Ref) : Bool := refOkIn articles paraCounts itemCounts r
 
 def allRefsOk : Bool := refs.all refOk
 
 theorem all_refs_ok : allRefsOk = true := by native_decide
+theorem dangling_refs_not_ok : danglingRefs.all (fun r => !(refOk r)) = true := by native_decide
 theorem refs_count : refs.length = 138 := by native_decide
+theorem dangling_refs_count : danglingRefs.length = 0 := by native_decide
 theorem articles_count : articles.length = 47 := by native_decide
 
 -- 外部参照: 行政不服審査法 (平成二十六年法律第六十八号)
@@ -241,9 +246,13 @@ def gyofukuRefs : List Ref := [
   mkRef 38 0 1 49 0 3 0,
 ]
 
+def gyofukuDanglingRefs : List Ref := [
+]
+
 def gyofukuRefsOk : Bool := gyofukuRefs.all (refOkIn gyofukuArticles gyofukuParaCounts gyofukuItemCounts)
 
 theorem gyofuku_refs_ok : gyofukuRefsOk = true := by native_decide
+theorem gyofuku_dangling_refs_not_ok : gyofukuDanglingRefs.all (fun r => !(refOkIn gyofukuArticles gyofukuParaCounts gyofukuItemCounts r)) = true := by native_decide
 theorem gyofuku_refs_count : gyofukuRefs.length = 3 := by native_decide
 
 -- 外部参照: 刑法 (明治四十年法律第四十五号)
@@ -257,8 +266,12 @@ def keihoRefs : List Ref := [
   mkRef 41 0 3 2 0 0 0,
 ]
 
+def keihoDanglingRefs : List Ref := [
+]
+
 def keihoRefsOk : Bool := keihoRefs.all (refOkIn keihoArticles keihoParaCounts keihoItemCounts)
 
 theorem keiho_refs_ok : keihoRefsOk = true := by native_decide
+theorem keiho_dangling_refs_not_ok : keihoDanglingRefs.all (fun r => !(refOkIn keihoArticles keihoParaCounts keihoItemCounts r)) = true := by native_decide
 theorem keiho_refs_count : keihoRefs.length = 1 := by native_decide
 

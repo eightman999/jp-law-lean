@@ -1,0 +1,102 @@
+{
+ "law": {
+  "title": "日本国憲法",
+  "law_id": "321CONSTITUTION",
+  "revision_id": "321CONSTITUTION_19470503_000000000000000",
+  "main_articles": 103
+ },
+ "refs": [
+  {
+   "src": 35,
+   "src_branch": 0,
+   "para_src": 1,
+   "dst": 33,
+   "dst_branch": 0,
+   "para": 0,
+   "item": 0,
+   "ext": null,
+   "kind": "explicit",
+   "ctx": "、捜索及び押収を受けることのない権利は、第三十三条の場合を除",
+   "article_exists": true,
+   "paragraph_exists": true,
+   "item_exists": true,
+   "exists": true
+  }
+ ],
+ "externals": [],
+ "relative_refs": [
+  {
+   "src": 5,
+   "src_branch": 0,
+   "para_src": 1,
+   "type": "前条",
+   "ctx": "この場合には、前条第一項の規"
+  },
+  {
+   "src": 9,
+   "src_branch": 0,
+   "para_src": 2,
+   "type": "前項",
+   "ctx": "前項の目的を達"
+  },
+  {
+   "src": 54,
+   "src_branch": 0,
+   "para_src": 3,
+   "type": "前項",
+   "ctx": "前項但書の緊急"
+  },
+  {
+   "src": 59,
+   "src_branch": 0,
+   "para_src": 3,
+   "type": "前項",
+   "ctx": "前項の規定は、"
+  },
+  {
+   "src": 61,
+   "src_branch": 0,
+   "para_src": 1,
+   "type": "前条",
+   "ctx": "条約の締結に必要な国会の承認については、前条第二項の規"
+  },
+  {
+   "src": 79,
+   "src_branch": 0,
+   "para_src": 3,
+   "type": "前項",
+   "ctx": "前項の場合にお"
+  },
+  {
+   "src": 96,
+   "src_branch": 0,
+   "para_src": 2,
+   "type": "前項",
+   "ctx": "憲法改正について前項の承認を経"
+  },
+  {
+   "src": 100,
+   "src_branch": 0,
+   "para_src": 2,
+   "type": "前項",
+   "ctx": "の憲法を施行するために必要な準備手続は、前項の期日より"
+  }
+ ],
+ "relative_counts": {
+  "前条": 2,
+  "前項": 6
+ },
+ "dangling": {
+  "article": [],
+  "paragraph": [],
+  "item": [],
+  "count": 0
+ },
+ "supplements": [],
+ "counts": {
+  "internal_refs": 1,
+  "external_refs": 0,
+  "relative_refs": 8,
+  "supplement_blocks": 0
+ }
+}

@@ -195,14 +195,23 @@ def generate_lean(
         structure.para_counts,
         structure.item_counts,
     )
-    _append_ref_list(lines, "refs", refs)
+    ok_refs = [ref for ref in refs if ref.get("exists", True)]
+    dangling_refs = [ref for ref in refs if not ref.get("exists", True)]
+    _append_ref_list(lines, "refs", ok_refs)
+    _append_ref_list(lines, "danglingRefs", dangling_refs)
 
     lines.append("def refOk (r : Ref) : Bool := refOkIn articles paraCounts itemCounts r")
     lines.append("")
     lines.append("def allRefsOk : Bool := refs.all refOk")
     lines.append("")
     lines.append("theorem all_refs_ok : allRefsOk = true := by native_decide")
-    lines.append(f"theorem refs_count : refs.length = {len(refs)} := by native_decide")
+    lines.append(
+        "theorem dangling_refs_not_ok : danglingRefs.all (fun r => !(refOk r)) = true := by native_decide"
+    )
+    lines.append(f"theorem refs_count : refs.length = {len(ok_refs)} := by native_decide")
+    lines.append(
+        f"theorem dangling_refs_count : danglingRefs.length = {len(dangling_refs)} := by native_decide"
+    )
     lines.append(
         f"theorem articles_count : articles.length = {len(structure.article_keys)} := by native_decide"
     )
@@ -223,14 +232,20 @@ def generate_lean(
         )
         refs_name = f"{prefix}Refs"
         ok_name = f"{prefix}RefsOk"
-        _append_ref_list(lines, refs_name, law_refs)
+        law_ok = [ref for ref in law_refs if ref.get("exists", True)]
+        law_dangling = [ref for ref in law_refs if not ref.get("exists", True)]
+        _append_ref_list(lines, refs_name, law_ok)
+        _append_ref_list(lines, f"{prefix}DanglingRefs", law_dangling)
         lines.append(
             f"def {ok_name} : Bool := {refs_name}.all (refOkIn {prefix}Articles {prefix}ParaCounts {prefix}ItemCounts)"
         )
         lines.append("")
         lines.append(f"theorem {prefix}_refs_ok : {ok_name} = true := by native_decide")
         lines.append(
-            f"theorem {prefix}_refs_count : {refs_name}.length = {len(law_refs)} := by native_decide"
+            f"theorem {prefix}_dangling_refs_not_ok : {prefix}DanglingRefs.all (fun r => !(refOkIn {prefix}Articles {prefix}ParaCounts {prefix}ItemCounts r)) = true := by native_decide"
+        )
+        lines.append(
+            f"theorem {prefix}_refs_count : {refs_name}.length = {len(law_ok)} := by native_decide"
         )
         lines.append("")
 

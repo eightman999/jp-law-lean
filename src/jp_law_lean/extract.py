@@ -18,8 +18,11 @@ RANGE_RE = re.compile(
 )
 RELATIVE_RE = re.compile(r"前条|前項|同条|同項|次条")
 LAW_CHARS = r"一-龥ァ-ヶー"
+# 法令番号の括弧書きを伴う引用は、法名が「法律」で終わる形 (…に関する法律) も多い。
+# その場合は名前にひらがな (による、に関する等) が入るため、文字種を広げて受ける。
+FULL_NAME_CHARS = r"一-龥ァ-ヶーぁ-ん"
 FULL_LAW_CITE_RE = re.compile(
-    rf"([{LAW_CHARS}]{{1,40}}法)（[^）]*法律第[^）]*号）"
+    rf"([{FULL_NAME_CHARS}]{{1,60}}法律|[{LAW_CHARS}]{{1,40}}法)（[^）]*法律第[^）]*号[^）]*）"
 )
 BARE_LAW_CITE_RE = re.compile(rf"([{LAW_CHARS}]{{1,40}}法)(?=第)")
 IGNORED_LAW_NAMES = {"法", "法律", "この法律"}
@@ -50,14 +53,32 @@ def _external_scopes(sentence: str, known_names: Sequence[str]) -> List[Tuple[in
     return scopes
 
 
-def _scope_at(scopes: Sequence[Tuple[int, str]], position: int) -> Optional[str]:
-    name: Optional[str] = None
-    for start, scope_name in scopes:
-        if start <= position:
-            name = scope_name
-        else:
-            break
-    return name
+def _strip_parens(text: str) -> str:
+    """括弧書き (入れ子を含む) を取り除く。"""
+    out: List[str] = []
+    depth = 0
+    for char in text:
+        if char == "（":
+            depth += 1
+        elif char == "）":
+            depth = max(0, depth - 1)
+        elif depth == 0:
+            out.append(char)
+    return "".join(out)
+
+
+_CONNECTOR_WORDS = ["並びに", "若しくは", "もしくは", "及び", "又は", "から", "まで", "の規定"]
+_PARA_CONT_RE = re.compile(rf"第{NUM}[項号編章節款目]")
+
+
+def _is_connector_gap(gap: str) -> bool:
+    """2つの参照の間が、列挙の接続表現だけでできているかを返す。"""
+    rest = _strip_parens(gap)
+    rest = _PARA_CONT_RE.sub("", rest)
+    for word in _CONNECTOR_WORDS:
+        rest = rest.replace(word, "")
+    rest = re.sub(r"[、・\s]", "", rest)
+    return rest == ""
 
 
 def _context(sentence: str, start: int, end: int) -> str:
@@ -96,7 +117,7 @@ def extract_sentence(
 ) -> Tuple[List[Dict[str, object]], List[Dict[str, object]], List[Dict[str, object]]]:
     """1文から明示参照・外部参照・相対参照を抽出する。"""
     scopes = _external_scopes(sentence, known_external_names)
-    events: List[Tuple[int, int, Dict[str, object]]] = []
+    events: List[Tuple[int, int, int, Dict[str, object]]] = []
     covered = [False] * len(sentence)
     order = 0
 
@@ -128,25 +149,41 @@ def extract_sentence(
                 "kind": "range",
                 "ctx": _context(sentence, range_match.start(), range_match.end()),
             }
-            events.append((range_match.start(), order, record))
+            events.append((range_match.start(), order, range_match.end(), record))
             order += 1
 
     for match in REF_RE.finditer(sentence):
         if any(covered[index] for index in range(match.start(), match.end())):
             continue
         record = _reference_record(article, para_num, match, sentence, "explicit")
-        events.append((match.start(), order, record))
+        events.append((match.start(), order, match.end(), record))
         order += 1
 
     internal_refs: List[Dict[str, object]] = []
     external_refs: List[Dict[str, object]] = []
-    for position, _, record in sorted(events, key=lambda item: (item[0], item[1])):
-        external_name = _scope_at(scopes, position)
+    # 外部スコープは「列挙が続いている間」だけ有効とする。法名の後に接続詞と
+    # 項・号の続きだけで繋がる参照は同じ法の列挙だが、間に別の文節が入った
+    # 素の「第X条」は自法への参照に戻る (例: 刑訴479条の2)。
+    active_scope: Optional[Tuple[int, str]] = None
+    scope_cursor = 0
+    prev_end = 0
+    for position, _, end, record in sorted(events, key=lambda item: (item[0], item[1])):
+        while scope_cursor < len(scopes) and scopes[scope_cursor][0] <= position:
+            active_scope = scopes[scope_cursor]
+            prev_end = scopes[scope_cursor][0]
+            scope_cursor += 1
+        external_name = None
+        if active_scope is not None:
+            if _is_connector_gap(sentence[prev_end:position]):
+                external_name = active_scope[1]
+            else:
+                active_scope = None
         if external_name:
             record["ext"] = external_name
             external_refs.append(record)
         else:
             internal_refs.append(record)
+        prev_end = end
 
     relative_refs: List[Dict[str, object]] = []
     for match in RELATIVE_RE.finditer(sentence):
@@ -162,6 +199,24 @@ def extract_sentence(
     return internal_refs, external_refs, relative_refs
 
 
+def _split_sentences(text: str) -> List[str]:
+    """句点で文を分割する。ただし括弧内の句点 (例: 「に限る。」) では切らない。"""
+    sentences: List[str] = []
+    depth = 0
+    start = 0
+    for index, char in enumerate(text):
+        if char == "（":
+            depth += 1
+        elif char == "）":
+            depth = max(0, depth - 1)
+        elif char == "。" and depth == 0:
+            sentences.append(text[start:index])
+            start = index + 1
+    if start < len(text):
+        sentences.append(text[start:])
+    return sentences
+
+
 def extract_from_articles(
     articles: Iterable,
     known_external_names: Sequence[str] = (),
@@ -172,7 +227,7 @@ def extract_from_articles(
     relative_refs: List[Dict[str, object]] = []
     for article in articles:
         for paragraph in article.paragraphs:
-            for sentence in re.split(r"。", paragraph.text):
+            for sentence in _split_sentences(paragraph.text):
                 if not sentence:
                     continue
                 internal, external, relative = extract_sentence(
