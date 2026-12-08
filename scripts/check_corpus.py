@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from jp_law_lean.extract import analyze_structure
 from jp_law_lean.parse import ExternalLaw, parse_law
+from jp_law_lean.textsearch import AhoCorasick
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "data" / "corpus"
@@ -68,6 +69,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--skip-index", action="store_true")
+    ap.add_argument("--refresh", action="store_true", help="per-law キャッシュを無視して再生成する")
+    ap.add_argument("--law-id", action="append", default=[], help="指定 law_id だけをチェックする")
+    ap.add_argument("--law-id-file", default=None, help="チェック対象 law_id を1行1件で列挙したファイル")
+    ap.add_argument("--no-write", action="store_true", help="summary/faults CSV を書かない")
     args = ap.parse_args()
 
     if args.skip_index:
@@ -81,7 +86,7 @@ def main() -> int:
     for law_id, entry in index.items():
         by_title.setdefault(entry["title"], entry)
     titles = sorted((t for t in by_title if t), key=len, reverse=True)
-    title_pattern = re.compile("|".join(re.escape(t) for t in titles))
+    title_searcher = AhoCorasick(titles)
 
     ext_cache: dict = {}
 
@@ -110,13 +115,18 @@ def main() -> int:
         f for f in CORPUS.glob("*.json")
         if f.name not in ("structure-index.json", "fallback-revisions.json")
     )
+    wanted = set(args.law_id)
+    if args.law_id_file:
+        wanted.update(Path(args.law_id_file).read_text(encoding="utf-8").split())
+    if wanted:
+        law_files = [f for f in law_files if f.stem in wanted]
     if args.limit:
         law_files = law_files[: args.limit]
 
     started = time.time()
     for i, path in enumerate(law_files, 1):
         out_path = per_law_dir / f"{path.stem}.json"
-        if out_path.exists():
+        if out_path.exists() and not args.refresh:
             report = json.loads(out_path.read_text(encoding="utf-8"))
         else:
             try:
@@ -128,7 +138,7 @@ def main() -> int:
             full_text = "".join(
                 p.text for a in structure.main_articles for p in a.paragraphs
             )
-            mentioned = set(title_pattern.findall(full_text))
+            mentioned = title_searcher.find_any(full_text)
             mentioned.discard(structure.title)
             external_laws = {t: external_law_for(t) for t in mentioned}
             report_full = analyze_structure(structure, external_laws)
@@ -174,13 +184,14 @@ def main() -> int:
             elapsed = time.time() - started
             print(f"check progress: {i}/{len(law_files)} elapsed={elapsed:.0f}s", flush=True)
 
-    (RESULTS / "summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8"
-    )
-    with (RESULTS / "faults.csv").open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=["law", "law_id", "kind", "ref"])
-        writer.writeheader()
-        writer.writerows(faults)
+    if not args.no_write:
+        (RESULTS / "summary.json").write_text(
+            json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8"
+        )
+        with (RESULTS / "faults.csv").open("w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=["law", "law_id", "kind", "ref"])
+            writer.writeheader()
+            writer.writerows(faults)
     print(json.dumps(summary, ensure_ascii=False), flush=True)
     print(f"faults: {len(faults)}", flush=True)
     return 0

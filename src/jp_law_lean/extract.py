@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from functools import lru_cache
 import re
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
@@ -30,6 +31,12 @@ BARE_LAW_CITE_RE = re.compile(rf"([{LAW_CHARS}]{{1,40}}法)(?=第)")
 IGNORED_LAW_NAMES = {"法", "法律", "この法律"}
 
 
+@lru_cache(maxsize=512)
+def _compiled_vocabulary_pattern(names: Tuple[str, ...]):
+    ordered = sorted(names, key=len, reverse=True)
+    return re.compile("|".join(re.escape(name) for name in ordered))
+
+
 def _canonical_law_name(raw_name: str, known_names: Sequence[str]) -> str:
     """既知の法名に合わせ、前方に取り込んだ余分な漢字を落とす。"""
     if raw_name in IGNORED_LAW_NAMES:
@@ -40,13 +47,109 @@ def _canonical_law_name(raw_name: str, known_names: Sequence[str]) -> str:
     if re.search(r"第|条|項|号|編|章|節", raw_name):
         return ""  # 列挙の断片を取り込んだものは法名ではない
     return raw_name
-    if re.search(r"第|条|項|号|編|章|節", raw_name):
-        return ""  # 列挙の断片を取り込んだものは法名ではない
-    
-    for name in sorted(known_names, key=len, reverse=True):
-        if raw_name == name or raw_name.endswith(name):
-            return name
-    return raw_name
+
+
+def _overlaps(start: int, end: int, span: Tuple[int, int, str, int]) -> bool:
+    return start < span[1] and span[0] < end
+
+
+def _select_non_overlapping(
+    candidates: Iterable[Tuple[int, int, str, int]],
+) -> List[Tuple[int, int, str, int]]:
+    """(start, end, name, scope_pos) から長い一致を優先して選ぶ。"""
+    selected: List[Tuple[int, int, str, int]] = []
+    for candidate in sorted(
+        candidates,
+        key=lambda item: (-(item[1] - item[0]), item[0], item[2]),
+    ):
+        if any(_overlaps(candidate[0], candidate[1], span) for span in selected):
+            continue
+        selected.append(candidate)
+    return sorted(selected, key=lambda item: item[0])
+
+
+def _parenthetical_end(sentence: str, end: int) -> int:
+    """法名直後の閉じた括弧書きまでを引用の一部として扱う。"""
+    if end >= len(sentence) or sentence[end] != "（":
+        return end
+    depth = 0
+    for index in range(end, len(sentence)):
+        char = sentence[index]
+        if char == "（":
+            depth += 1
+        elif char == "）":
+            depth -= 1
+            if depth == 0:
+                return index + 1
+    return end
+
+
+def _has_law_name_continuation(sentence: str, end: int, name: str) -> bool:
+    """既知名が未知の長い法令名の接頭辞に過ぎない場合を除外する。"""
+    tail = sentence[end:end + 12]
+    if not tail:
+        return False
+    if name.endswith(("法", "法律")):
+        return bool(re.match(r"(?:施行|実施|の施行|の一部|の特例|に関する|に基づく)", tail))
+    return False
+
+
+def _vocabulary_law_spans(
+    sentence: str,
+    known_names: Sequence[str],
+) -> List[Tuple[int, int, str, int]]:
+    """コーパス語彙の正式名称を最長一致で探す。"""
+    candidates: List[Tuple[int, int, str, int]] = []
+    names = tuple(sorted(
+        {
+            str(name)
+            for name in known_names
+            if name and str(name) not in IGNORED_LAW_NAMES and str(name) not in {"同法", "同令"}
+        },
+        key=len,
+        reverse=True,
+    ))
+    if not names:
+        return []
+    for match in _compiled_vocabulary_pattern(names).finditer(sentence):
+        name = match.group(0)
+        end = match.end()
+        if not _has_law_name_continuation(sentence, end, name):
+            scope_pos = _parenthetical_end(sentence, end)
+            candidates.append((match.start(), scope_pos, name, scope_pos))
+    return _select_non_overlapping(candidates)
+
+
+def _legacy_law_spans(
+    sentence: str,
+    known_names: Sequence[str],
+) -> List[Tuple[int, int, str, int]]:
+    """語彙が無いときの従来 suffix regex による fallback。"""
+    candidates: List[Tuple[int, int, str, int]] = []
+    for match in FULL_LAW_CITE_RE.finditer(sentence):
+        name = _canonical_law_name(match.group(1), known_names)
+        if name and name not in IGNORED_LAW_NAMES:
+            candidates.append((match.start(1), match.end(), name, match.end()))
+    for match in BARE_LAW_CITE_RE.finditer(sentence):
+        name = _canonical_law_name(match.group(1), known_names)
+        if name and name not in IGNORED_LAW_NAMES:
+            candidates.append((match.start(1), match.end(1), name, match.end(1)))
+    for match in re.finditer(rf"([{FULL_NAME_CHARS}]{{2,60}}法律)(?=第)", sentence):
+        name = _canonical_law_name(match.group(1), known_names)
+        if name and (not known_names or name in known_names):
+            candidates.append((match.start(1), match.end(1), name, match.end(1)))
+    for match in re.finditer(rf"([{LAW_CHARS}]{{2,40}}規則)(?=第)", sentence):
+        name = _canonical_law_name(match.group(1), known_names)
+        if name and (not known_names or name in known_names):
+            candidates.append((match.start(1), match.end(1), name, match.end(1)))
+    for match in re.finditer(
+        rf"([{FULL_NAME_CHARS}]{{1,60}}法律|[{LAW_CHARS}]{{1,40}}法)（[^（）]*以下「.{{1,8}}」という[^）]*）(?=第)",
+        sentence,
+    ):
+        name = _canonical_law_name(match.group(1), known_names)
+        if name and name not in IGNORED_LAW_NAMES and (name in known_names or not known_names or name.endswith("法律")):
+            candidates.append((match.start(1), match.end(), name, match.end()))
+    return _select_non_overlapping(candidates)
 
 
 def _external_scopes(
@@ -55,41 +158,32 @@ def _external_scopes(
     alias_map: Optional[Dict[str, str]] = None,
 ) -> List[Tuple[int, str]]:
     """文の中で外部法令スコープが始まる位置と法名を返す。"""
-    scopes: List[Tuple[int, str]] = []
-    for match in FULL_LAW_CITE_RE.finditer(sentence):
-        name = _canonical_law_name(match.group(1), known_names)
-        if name and name not in IGNORED_LAW_NAMES:
-            scopes.append((match.end(), name))
-    for match in BARE_LAW_CITE_RE.finditer(sentence):
-        name = _canonical_law_name(match.group(1), known_names)
-        if name and name not in IGNORED_LAW_NAMES:
-            scopes.append((match.end(1), name))
-    # 既知の「…法律」名の素の引用 (番号括弧を伴わないもの)
-    for match in re.finditer(rf"([{FULL_NAME_CHARS}]{{2,60}}法律)(?=第)", sentence):
-        name = _canonical_law_name(match.group(1), known_names)
-        if name and name in known_names:
-            scopes.append((match.end(1), name))
-    # 既知の規則名 (会社計算規則など) の素の引用
-    for match in re.finditer(rf"([{LAW_CHARS}]{{2,40}}規則)(?=第)", sentence):
-        name = _canonical_law_name(match.group(1), known_names)
-        if name and name in known_names:
-            scopes.append((match.end(1), name))
-    # 定義文そのものの引用: 「会社法（以下「法」という。）第二条…」「会社法（…号。以下「法」という。）第二条…」
-    for match in re.finditer(
-        rf"([{FULL_NAME_CHARS}]{{1,60}}法律|[{LAW_CHARS}]{{1,40}}法)（[^（）]*以下「.{{1,8}}」という[^）]*）(?=第)",
-        sentence,
-    ):
-        name = _canonical_law_name(match.group(1), known_names)
-        if name and name not in IGNORED_LAW_NAMES and (name in known_names or name.endswith("法律")):
-            scopes.append((match.end(), name))
-    # 「以下「法」という」と定義された略称による引用 (政令・省令で多用される)
+    vocabulary_spans: List[Tuple[int, int, str, int]] = []
+    if known_names:
+        vocabulary_spans = _vocabulary_law_spans(sentence, known_names)
+    legacy_spans = _legacy_law_spans(sentence, known_names)
+    law_spans = list(vocabulary_spans)
+    # コーパス外の最高裁判所規則などは語彙に載らないため、従来 regex で
+    # unchecked の外部候補として残す。語彙に載る正式名称との重複は除外する。
+    for span in legacy_spans:
+        if not any(_overlaps(span[0], span[1], known_span) for known_span in vocabulary_spans):
+            law_spans.append(span)
+    law_spans.sort(key=lambda item: item[0])
+
+    # 「以下「法」という」と定義された略称による引用 (政令・省令で多用される)。
+    # 語彙に載る正式名称の内部では発火させない。語彙外の fallback 候補と競合したときは、
+    # 従来どおり局所略称を優先し、長い漢字列の一部らしい場合だけ略称を抑止する。
     numeral_chars = set("一二三四五六七八九十百千")
-    for alias, target in (alias_map or {}).items():
+    alias_candidates: List[Tuple[int, int, str, int]] = []
+    for alias, target in sorted((alias_map or {}).items(), key=lambda item: len(item[0]), reverse=True):
+        if not alias or alias in {"同法", "同令"}:
+            continue
         for match in re.finditer(rf"{re.escape(alias)}(?=第)", sentence):
-            # 法令名の末尾の「法」などを略称と誤認しないための判定:
-            # 直前の漢字列が (a) 空、(b) 漢数字だけ (号の符号)、(c) 2文字までの
-            # 一般語 (場合・事項など) なら略称。既知の法名の一部なら対象外。
             start = match.start()
+            if start > 0 and sentence[start - 1] == "同":
+                continue
+            if any(_overlaps(start, match.end(), span) for span in vocabulary_spans):
+                continue
             run_start = start
             while run_start > 0 and re.match(rf"[{LAW_CHARS}]", sentence[run_start - 1]):
                 run_start -= 1
@@ -110,12 +204,57 @@ def _external_scopes(
                 pass
             else:
                 continue
-            scopes.append((match.end(), target))
-    scopes.sort(key=lambda item: item[0])
+            alias_candidates.append((start, match.end(), target, match.end()))
+    selected_aliases = _select_non_overlapping(alias_candidates)
+    if selected_aliases:
+        law_spans = [
+            span
+            for span in law_spans
+            if span in vocabulary_spans
+            or not any(_overlaps(span[0], span[1], alias_span) for alias_span in selected_aliases)
+        ]
+
+    scopes: List[Tuple[int, str]] = [(scope_pos, name) for _s, _e, name, scope_pos in law_spans]
+    for _start, _end, target, scope_pos in selected_aliases:
+        scopes.append((scope_pos, target))
+
+    occupied = law_spans + selected_aliases
+    for match in re.finditer(r"(同法|同令)(?=第)", sentence):
+        if any(_overlaps(match.start(), match.end(), span) for span in occupied):
+            continue
+        scopes.append((match.end(), match.group(1)))
+
+    scopes = sorted(set(scopes), key=lambda item: item[0])
     return scopes
 
-
 ALIAS_DEF_RE = re.compile(r"以下「(.{1,8})」という")
+
+
+def _alias_name_spans(
+    window: str,
+    known_names: Sequence[str],
+) -> List[Tuple[int, int, str, int]]:
+    vocabulary_spans = _vocabulary_law_spans(window, known_names) if known_names else []
+    candidates: List[Tuple[int, int, str, int]] = []
+    # 廃止済みの親法などコーパス語彙に無い法令も、略称定義の宛先としては
+    # unchecked のまま残す。正式名称が語彙にあればそちらを優先する。
+    for cand_match in re.finditer(
+        rf"([{FULL_NAME_CHARS}]{{2,80}}法律|[{FULL_NAME_CHARS}]{{2,80}}施行令|[{FULL_NAME_CHARS}]{{2,80}}政令|[{FULL_NAME_CHARS}]{{2,80}}省令|[{FULL_NAME_CHARS}]{{2,80}}規則|[{FULL_NAME_CHARS}]{{2,80}}令|[{FULL_NAME_CHARS}]{{2,80}}法)",
+        window,
+    ):
+        cand = _canonical_law_name(cand_match.group(1), known_names)
+        if cand and re.match(r"^(明治|大正|昭和|平成|令和)[〇零一二三四五六七八九十元]+年(?:法律|政令|省令|令)$", cand):
+            cand = None
+        if cand and re.match(r"^[〇零一二三四五六七八九十百千0-9]+法$", cand):
+            cand = None
+        if cand and cand not in IGNORED_LAW_NAMES:
+            candidates.append((cand_match.start(1), cand_match.end(1), cand, cand_match.end(1)))
+    legacy_spans = _select_non_overlapping(candidates)
+    spans = list(vocabulary_spans)
+    for span in legacy_spans:
+        if not any(_overlaps(span[0], span[1], known_span) for known_span in vocabulary_spans):
+            spans.append(span)
+    return sorted(spans, key=lambda item: item[0])
 
 
 def find_alias_definitions(
@@ -129,23 +268,15 @@ def find_alias_definitions(
             text = paragraph.text
             for match in ALIAS_DEF_RE.finditer(text):
                 alias = match.group(1)
-                window = text[max(0, match.start() - 80):match.start()]
-                # 窓の中の法名候補を全部集め、既知の法名のうち最長のものを採る
-                candidates = []
-                for cand_match in re.finditer(
-                    rf"([{FULL_NAME_CHARS}]{{2,60}}法律|[{FULL_NAME_CHARS}]{{2,60}}法|[{LAW_CHARS}]{{2,40}}規則)",
-                    window,
-                ):
-                    cand = _canonical_law_name(cand_match.group(1), known_names)
-                    if cand:
-                        candidates.append(cand)
-                known_candidates = [c for c in candidates if c in known_names]
-                if known_candidates:
-                    name = max(known_candidates, key=len)
-                elif candidates:
-                    name = max(candidates, key=len)
-                else:
-                    name = None
+                window = text[max(0, match.start() - 100):match.start()]
+                spans = _alias_name_spans(window, known_names)
+                if not spans:
+                    continue
+                # 略称マーカにいちばん近い正式名称を採る。同位置なら長い名称を優先する。
+                start, end, name, _scope_pos = max(
+                    spans,
+                    key=lambda span: (span[1], span[1] - span[0]),
+                )
                 if name and name not in IGNORED_LAW_NAMES:
                     alias_map.setdefault(alias, name)
     return alias_map
@@ -250,16 +381,26 @@ def extract_sentence(
                  "pair_para": para_num, "pair_set": False}
     external_orders = external_orders or {}
     scopes = _external_scopes(sentence, known_external_names, alias_map)
-    # 「同法」は、同じ条の中で直前に名前が出た法令を指す
+    # 「同法」「同令」は、同じ条の中で直前に名前が出た法令を指す。
+    # 直前の名前が無いときは、定義済みの「法」「令」略称を既定の先行詞にする。
     if alias_last is not None:
         resolved_scopes = []
+        current_last = alias_last.get("last")
         for pos, name in scopes:
-            if name == "同法" and alias_last.get("last"):
-                resolved_scopes.append((pos, str(alias_last["last"])))
+            if name in {"同法", "同令"}:
+                fallback = None
+                if alias_map:
+                    if name == "同法":
+                        fallback = alias_map.get("法")
+                    else:
+                        fallback = alias_map.get("令") or alias_map.get("施行令")
+                target = current_last or fallback
+                resolved_scopes.append((pos, str(target) if target else name))
             else:
                 resolved_scopes.append((pos, name))
-                if name != "同法":
-                    alias_last["last"] = name
+                current_last = name
+        if current_last is not None:
+            alias_last["last"] = current_last
         scopes = resolved_scopes
     covered = [False] * len(sentence)
     # events: (position, order, end, kind, payload)
@@ -591,6 +732,8 @@ def attach_internal_existence(
 ) -> List[Dict[str, object]]:
     """内部参照に本則の構造との突合結果を付ける。"""
     checked: List[Dict[str, object]] = []
+    para_counts = structure.para_counts
+    item_counts = structure.item_counts
     for ref in refs:
         record = dict(ref)
         record.update(
@@ -599,8 +742,8 @@ def attach_internal_existence(
                 int(record.get("dst_branch", 0)),
                 int(record["para"]),
                 int(record["item"]),
-                structure.para_counts,
-                structure.item_counts,
+                para_counts,
+                item_counts,
             )
         )
         checked.append(record)
@@ -613,6 +756,7 @@ def attach_external_existence(
 ) -> List[Dict[str, object]]:
     """外部参照に対象法令側の存在確認結果を付ける。"""
     checked: List[Dict[str, object]] = []
+    structure_cache: Dict[str, Tuple[Dict[Tuple[int, int], int], Dict[Tuple[int, int, int], int]]] = {}
     for ref in refs:
         record = dict(ref)
         law = external_laws.get(str(record.get("ext") or ""))
@@ -627,14 +771,18 @@ def attach_external_existence(
                 }
             )
         else:
+            law_name = str(record.get("ext") or "")
+            if law_name not in structure_cache:
+                structure_cache[law_name] = (law.para_counts, law.item_counts)
+            para_counts, item_counts = structure_cache[law_name]
             record.update(
                 existence_for_ref(
                     int(record["dst"]),
                     int(record.get("dst_branch", 0)),
                     int(record["para"]),
                     int(record["item"]),
-                    law.para_counts,
-                    law.item_counts,
+                    para_counts,
+                    item_counts,
                 )
             )
             record["checked"] = True
@@ -699,7 +847,9 @@ def analyze_structure(
 ) -> Dict[str, object]:
     """本則を検証対象、附則を集計対象として参照レポートを作る。"""
     external_laws = external_laws or {}
-    known_names = list(external_laws.keys())
+    # external_laws には backward compatibility のため略称 key も登録される。
+    # 語彙マッチと出力は正式名に正規化し、略称は局所略称定義の解決だけに使う。
+    known_names = sorted({law.name for law in external_laws.values()})
     extraction = extract_from_articles(structure.main_articles, known_names, external_laws)
     refs = attach_internal_existence(extraction["internal_refs"], structure)
     externals = attach_external_existence(extraction["external_refs"], external_laws)

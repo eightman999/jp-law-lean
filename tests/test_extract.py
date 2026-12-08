@@ -75,7 +75,7 @@ class ScopeRegressionTest(unittest.TestCase):
 
         article = Article(num=1, branch=0, paragraphs=[Paragraph(num=1, text=text, item_count=0)])
         internal, external, relative, _frame = extract_sentence(
-            text, article, 1, ["民法", "刑法", "刑事訴訟法"]
+            text, article, 1, ["民法", "刑法", "刑事訴訟法", "保険法", "民間事業者による信書の送達に関する法律"]
         )
         return internal, external, relative
 
@@ -198,3 +198,110 @@ class AliasAndLintTest(unittest.TestCase):
         self.assertEqual(result.total, 2)
         bad = linter.lint_part("第九十三条第三項中「存在しない文言」を「x」に改める。")
         self.assertEqual(len(bad.failures), 1)
+
+
+class Phase0BaselineFreezeTest(unittest.TestCase):
+    """Phase 0 で固定した全件 baseline が意図した値を保持していること。"""
+
+    def test_baseline_totals_and_failure_levels(self):
+        baseline = json.loads((ROOT / "tests" / "golden" / "baseline-phase0.json").read_text(encoding="utf-8"))
+        self.assertEqual(baseline["summary"]["laws"], 9582)
+        self.assertEqual(baseline["summary"]["articles"], 248573)
+        self.assertEqual(baseline["faults"]["total"], 145117)
+        self.assertEqual(baseline["faults"]["by_kind"]["internal-dangling"], 90608)
+        self.assertEqual(baseline["faults"]["by_kind"]["relative-dangling"], 15570)
+        self.assertEqual(baseline["faults"]["by_kind"]["external-bad"], 38939)
+        levels = baseline["faults"]["by_kind_and_failure_level"]
+        self.assertEqual(levels["internal-dangling"]["article"], 72610)
+        self.assertEqual(levels["relative-dangling"]["article"], 6644)
+        self.assertEqual(levels["external-bad"]["article"], 22780)
+
+
+class LawVocabularyResolutionTest(unittest.TestCase):
+    """P1: 法令名を suffix ではなくコーパス語彙で解決する最小テスト。"""
+
+    def _extract(self, text, known_names, alias_map=None):
+        from jp_law_lean.extract import extract_sentence
+
+        article = Article(num=1, branch=0, paragraphs=[Paragraph(num=1, text=text, item_count=0)])
+        return extract_sentence(text, article, 1, known_names, alias_last={"last": None}, alias_map=alias_map)
+
+    def test_full_cabinet_order_name_is_external_order(self):
+        text = "所得税法施行令（昭和四十年政令第九十六号）第四条第一項に規定する所得とする。"
+        internal, external, _, _ = self._extract(text, ["所得税法", "所得税法施行令"])
+        self.assertEqual(internal, [])
+        self.assertEqual(len(external), 1)
+        self.assertEqual(external[0]["ext"], "所得税法施行令")
+        self.assertEqual(external[0]["dst"], 4)
+
+    def test_bare_cabinet_order_name_is_external_order(self):
+        text = "関税法施行令第九条の二第一項に規定する貨物とする。"
+        internal, external, _, _ = self._extract(text, ["関税法", "関税法施行令"])
+        self.assertEqual(internal, [])
+        self.assertEqual(len(external), 1)
+        self.assertEqual(external[0]["ext"], "関税法施行令")
+        self.assertEqual((external[0]["dst"], external[0]["dst_branch"]), (9, 2))
+
+    def test_alias_rei_resolves_to_order_not_parent_law(self):
+        from jp_law_lean.extract import find_alias_definitions
+
+        definition = "社会福祉法施行令（以下「令」という。）第二条に規定するものとする。"
+        article = Article(num=1, branch=0, paragraphs=[Paragraph(num=1, text=definition, item_count=0)])
+        alias_map = find_alias_definitions([article], ["社会福祉法", "社会福祉法施行令"])
+        self.assertEqual(alias_map.get("令"), "社会福祉法施行令")
+
+        internal, external, _, _ = self._extract(
+            "令第二条に規定するものとする。",
+            ["社会福祉法", "社会福祉法施行令"],
+            alias_map=alias_map,
+        )
+        self.assertEqual(internal, [])
+        self.assertEqual(len(external), 1)
+        self.assertEqual(external[0]["ext"], "社会福祉法施行令")
+
+    def test_dorei_resolves_to_preceding_order(self):
+        text = "所得税法施行令第四条及び同令第五条に規定するものとする。"
+        internal, external, _, _ = self._extract(text, ["所得税法", "所得税法施行令"])
+        self.assertEqual(internal, [])
+        self.assertEqual([(ref["ext"], ref["dst"]) for ref in external], [("所得税法施行令", 4), ("所得税法施行令", 5)])
+
+    def test_alias_key_in_external_laws_still_outputs_canonical_name(self):
+        from jp_law_lean.extract import analyze_structure
+        from jp_law_lean.parse import ExternalLaw, LawStructure
+
+        definition = "出入国管理及び難民認定法（以下「入管法」という。）第四十条"
+        reference = "入管法第十条"
+        article = Article(num=1, branch=0, paragraphs=[Paragraph(num=1, text=definition + "。" + reference, item_count=0)])
+        structure = LawStructure(articles=[article], main_articles=[article], supplements=[], title="テスト法", law_id="test", revision_id="test")
+        target = ExternalLaw(name="出入国管理及び難民認定法", law_id="target", law_num="", articles={(10, 0): [0]})
+        external_laws = {"出入国管理及び難民認定法": target, "入管法": target}
+        report = analyze_structure(structure, external_laws)
+        self.assertEqual(report["externals"][0]["ext"], "出入国管理及び難民認定法")
+
+    def test_alias_definition_keeps_law_target_absent_from_corpus(self):
+        from jp_law_lean.extract import find_alias_definitions
+
+        definition = "農業災害補償法（昭和二十二年法律第百八十五号。以下「法」という。）及び農業災害補償法施行令（以下「令」という。）において使用する用語の例による。"
+        article = Article(num=1, branch=0, paragraphs=[Paragraph(num=1, text=definition, item_count=0)])
+        alias_map = find_alias_definitions([article], ["農業災害補償法施行令"])
+        self.assertEqual(alias_map.get("法"), "農業災害補償法")
+        self.assertEqual(alias_map.get("令"), "農業災害補償法施行令")
+
+    def test_dorei_falls_back_to_shireirei_alias(self):
+        internal, external, _, _ = self._extract(
+            "同令第五条に規定するものとする。",
+            ["所得税法施行令"],
+            alias_map={"施行令": "所得税法施行令"},
+        )
+        self.assertEqual(internal, [])
+        self.assertEqual(len(external), 1)
+        self.assertEqual(external[0]["ext"], "所得税法施行令")
+        self.assertEqual(external[0]["dst"], 5)
+
+    def test_punctuated_law_name_uses_full_vocabulary_name(self):
+        text = "社債、株式等の振替に関する法律第五十八条第一項に規定する者とする。"
+        internal, external, _, _ = self._extract(text, ["社債、株式等の振替に関する法律"])
+        self.assertEqual(internal, [])
+        self.assertEqual(len(external), 1)
+        self.assertEqual(external[0]["ext"], "社債、株式等の振替に関する法律")
+        self.assertEqual(external[0]["dst"], 58)
