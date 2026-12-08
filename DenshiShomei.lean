@@ -233,6 +233,76 @@ theorem refs_count : refs.length = 138 := by native_decide
 theorem dangling_refs_count : danglingRefs.length = 0 := by native_decide
 theorem articles_count : articles.length = 47 := by native_decide
 
+def relativeRefs : List Ref := [
+  mkRef 4 0 2 4 0 1 0,
+  mkRef 5 0 1 4 0 1 0,
+  mkRef 7 0 2 7 0 1 0,
+  mkRef 9 0 2 9 0 1 0,
+  mkRef 10 0 2 10 0 1 0,
+  mkRef 13 0 2 13 0 1 0,
+  mkRef 13 0 2 13 0 1 0,
+  mkRef 14 0 1 13 0 2 0,
+  mkRef 14 0 2 14 0 1 0,
+  mkRef 15 0 2 15 0 1 0,
+  mkRef 15 0 2 15 0 1 0,
+  mkRef 15 0 2 13 0 2 0,
+  mkRef 15 0 3 15 0 2 0,
+  mkRef 15 0 3 15 0 2 0,
+  mkRef 15 0 3 15 0 2 0,
+  mkRef 15 0 4 15 0 3 0,
+  mkRef 16 0 1 15 0 2 0,
+  mkRef 16 0 1 15 0 2 0,
+  mkRef 16 0 1 15 0 2 0,
+  mkRef 16 0 1 15 0 1 0,
+  mkRef 16 0 1 15 0 2 0,
+  mkRef 16 0 1 35 0 1 0,
+  mkRef 16 0 1 35 0 1 0,
+  mkRef 16 0 1 35 0 1 0,
+  mkRef 16 0 2 16 0 1 0,
+  mkRef 17 0 2 17 0 1 0,
+  mkRef 17 0 4 17 0 3 0,
+  mkRef 18 0 1 17 0 1 0,
+  mkRef 21 0 3 21 0 2 0,
+  mkRef 22 0 2 22 0 1 0,
+  mkRef 28 0 2 28 0 1 0,
+  mkRef 29 0 2 29 0 1 0,
+  mkRef 30 0 1 29 0 1 0,
+  mkRef 30 0 2 30 0 1 0,
+  mkRef 30 0 2 30 0 1 0,
+  mkRef 30 0 3 29 0 1 0,
+  mkRef 31 0 2 31 0 1 0,
+  mkRef 31 0 2 15 0 2 0,
+  mkRef 31 0 2 31 0 1 0,
+  mkRef 31 0 2 15 0 2 0,
+  mkRef 31 0 3 31 0 2 0,
+  mkRef 31 0 5 31 0 4 0,
+  mkRef 32 0 1 31 0 3 0,
+  mkRef 32 0 1 31 0 6 0,
+  mkRef 32 0 1 31 0 6 0,
+  mkRef 32 0 1 31 0 6 0,
+  mkRef 32 0 1 31 0 6 0,
+  mkRef 32 0 1 31 0 1 0,
+  mkRef 32 0 1 35 0 2 0,
+  mkRef 32 0 1 35 0 2 0,
+  mkRef 32 0 1 35 0 2 0,
+  mkRef 32 0 2 32 0 1 0,
+  mkRef 35 0 3 35 0 2 0,
+  mkRef 35 0 4 35 0 3 0,
+  mkRef 41 0 2 41 0 1 0,
+  mkRef 44 0 1 35 0 1 0,
+  mkRef 44 0 1 35 0 1 0,
+  mkRef 45 0 1 35 0 2 0,
+  mkRef 45 0 1 35 0 2 0,
+]
+
+def relativeDanglingRefs : List Ref := [
+]
+
+theorem relative_refs_ok : relativeRefs.all refOk = true := by native_decide
+theorem relative_dangling_refs_not_ok : relativeDanglingRefs.all (fun r => !(refOk r)) = true := by native_decide
+theorem relative_refs_count : relativeRefs.length = 59 := by native_decide
+theorem relative_dangling_refs_count : relativeDanglingRefs.length = 0 := by native_decide
+
 -- 外部参照: 行政不服審査法 (平成二十六年法律第六十八号)
 def gyofukuArticles : List ArticleId := [aid 1 0, aid 2 0, aid 3 0, aid 4 0, aid 5 0, aid 6 0, aid 7 0, aid 8 0, aid 9 0, aid 10 0, aid 11 0, aid 12 0, aid 13 0, aid 14 0, aid 15 0, aid 16 0, aid 17 0, aid 18 0, aid 19 0, aid 20 0, aid 21 0, aid 22 0, aid 23 0, aid 24 0, aid 25 0, aid 26 0, aid 27 0, aid 28 0, aid 29 0, aid 30 0, aid 31 0, aid 32 0, aid 33 0, aid 34 0, aid 35 0, aid 36 0, aid 37 0, aid 38 0, aid 39 0, aid 40 0, aid 41 0, aid 42 0, aid 43 0, aid 44 0, aid 45 0, aid 46 0, aid 47 0, aid 48 0, aid 49 0, aid 50 0, aid 51 0, aid 52 0, aid 53 0, aid 54 0, aid 55 0, aid 56 0, aid 57 0, aid 58 0, aid 59 0, aid 60 0, aid 61 0, aid 62 0, aid 63 0, aid 64 0, aid 65 0, aid 66 0, aid 67 0, aid 68 0, aid 69 0, aid 70 0, aid 71 0, aid 72 0, aid 73 0, aid 74 0, aid 75 0, aid 76 0, aid 77 0, aid 78 0, aid 79 0, aid 80 0, aid 81 0, aid 82 0, aid 83 0, aid 84 0, aid 85 0, aid 86 0, aid 87 0]
 

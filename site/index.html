@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本の六法の論理エラーを Lean で検出する | eightman.dev</title>
+<meta name="description" content="e-Gov の公式法令データから六法すべてを Lean 4 に写し、5,000件超の条文参照を証明つきで検査した記録。参照切れは刑事訴訟法の未施行条文への前方参照2件だけだった。">
+<style>
+  :root{
+    --ink:#1a1d21; --muted:#5b6470; --line:#e3e6ea; --bg:#fdfdfc;
+    --accent:#7a1f1f; --accent-soft:#f6ecec; --bar:#2f4a67; --bar2:#7a1f1f; --bar3:#8a97a5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+    line-height:1.85;font-size:16px}
+  .wrap{max-width:780px;margin:0 auto;padding:0 20px 80px}
+  header.site{display:flex;justify-content:space-between;align-items:baseline;
+    padding:22px 0 14px;border-bottom:1px solid var(--line)}
+  header.site .brand{font-weight:700;letter-spacing:.04em}
+  header.site nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}
+  header.site nav a:hover{color:var(--ink)}
+  h1{font-size:32px;line-height:1.45;margin:44px 0 8px;font-weight:800}
+  .kicker{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.14em;margin-top:36px}
+  .lead{font-size:17px;color:#333a42}
+  .meta{color:var(--muted);font-size:13px;margin:10px 0 30px}
+  h2{font-size:22px;margin:52px 0 10px;padding-top:26px;border-top:1px solid var(--line)}
+  h3{font-size:17px;margin:28px 0 6px}
+  p{margin:10px 0}
+  a{color:var(--bar)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:26px 0}
+  .stat{border:1px solid var(--line);border-radius:10px;padding:14px 14px 10px;background:#fff}
+  .stat .num{font-size:26px;font-weight:800;line-height:1.2}
+  .stat .num.red{color:var(--accent)}
+  .stat .lbl{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .chart{margin:18px 0 6px}
+  .row{display:grid;grid-template-columns:92px 1fr 52px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+  .row .name{color:#333a42}
+  .row .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .track{display:flex;height:16px;border-radius:4px;overflow:hidden;background:#f0f1f3}
+  .seg{display:block;height:100%}
+  .seg.i{background:var(--bar)} .seg.r{background:var(--bar2)} .seg.e{background:var(--bar3)}
+  .legend{display:flex;gap:18px;font-size:12.5px;color:var(--muted);margin-top:8px}
+  .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+  .legend .li::before{background:var(--bar)} .legend .lr::before{background:var(--bar2)} .legend .le::before{background:var(--bar3)}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:right;font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left}
+  thead th{color:var(--muted);font-weight:600}
+  .callout{background:var(--accent-soft);border:1px solid #e8d5d5;border-radius:10px;padding:16px 18px;margin:18px 0}
+  .callout .ttl{font-weight:700;color:var(--accent)}
+  code,pre{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  pre{background:#14181d;color:#e8ecf1;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.7}
+  pre .cm{color:#8a97a5}
+  .fault{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:12px 16px;margin:12px 0;background:#fff}
+  .fault .ref{font-weight:700}
+  ul{margin:8px 0 8px 1.2em;padding:0}
+  li{margin:5px 0}
+  footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer a{color:var(--muted)}
+  .fig-note{font-size:12.5px;color:var(--muted)}
+  @media (max-width:560px){ h1{font-size:26px} .row{grid-template-columns:76px 1fr 44px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <div class="brand">eightman.dev</div>
+    <nav>
+      <a href="https://github.com/eightman999/jp-law-lean">GitHub</a>
+      <a href="https://laws.e-gov.go.jp/">e-Gov 法令検索</a>
+    </nav>
+  </header>
+
+  <div class="kicker">FORMAL VERIFICATION × JAPANESE LAW</div>
+  <h1>日本の六法の「論理エラー」を、Lean で証明つき検出する</h1>
+  <p class="lead">日本の法令の公式データ (e-Gov 法令API) から、憲法・民法・商法・刑法・民事訴訟法・刑事訴訟法の六法すべてを、証明検査ができるプログラミング言語 Lean 4 に写し取り、条文どうしの参照をすべて検査した。参照の総数は 4,971 件。証明が通らなかったのは、刑事訴訟法の 2 件だけだった——しかもその 2 件は、起草ミスではなかった。</p>
+  <p class="meta">2026年12月8日 · eightman.dev · データ: e-Gov 法令API v2 現行施行版 · 検証: Lean 4.33.1</p>
+
+  <div class="stats">
+    <div class="stat"><div class="num">3,040</div><div class="lbl">本則の条 (六法合計)</div></div>
+    <div class="stat"><div class="num">2,738</div><div class="lbl">内部明示参照</div></div>
+    <div class="stat"><div class="num">1,976</div><div class="lbl">相対参照 (全件解決)</div></div>
+    <div class="stat"><div class="num">257</div><div class="lbl">外部参照 (全件照合)</div></div>
+    <div class="stat"><div class="num red">2</div><div class="lbl">参照切れ (dangling)</div></div>
+  </div>
+
+  <h2>法令ごとの内訳</h2>
+  <p>各法令の本則から抽出した参照を、3 種類に分けて数えた。「第X条第Y項」という書き方をする内部明示参照、「前項」「同条」のように位置で指す相対参照、そして他法令を名指しする外部参照である。</p>
+  <div class="chart" id="chart"></div>
+  <div class="legend"><span class="li">内部明示参照</span><span class="lr">相対参照</span><span class="le">外部参照</span></div>
+  <p class="fig-note">刑事訴訟法は条数も参照密度も突出している。憲法は自己完結的で、外部参照が 1 件もない。</p>
+
+  <table>
+    <thead><tr><th>法令</th><th>条</th><th>内部明示</th><th>相対</th><th>外部</th><th>参照切れ</th></tr></thead>
+    <tbody>
+      <tr><td>日本国憲法</td><td>103</td><td>1</td><td>8</td><td>0</td><td>0</td></tr>
+      <tr><td>民法</td><td>1,173</td><td>659</td><td>599</td><td>20</td><td>0</td></tr>
+      <tr><td>商法</td><td>264</td><td>96</td><td>123</td><td>14</td><td>0</td></tr>
+      <tr><td>刑法</td><td>301</td><td>206</td><td>155</td><td>0</td><td>0</td></tr>
+      <tr><td>民事訴訟法</td><td>475</td><td>471</td><td>456</td><td>25</td><td>0</td></tr>
+      <tr><td>刑事訴訟法</td><td>724</td><td>1,305</td><td>618</td><td>198</td><td><strong>2</strong></td></tr>
+    </tbody>
+  </table>
+  <p class="fig-note">条数は枝番条文 (第X条の2 など) を含む本則の総数。法令ごとの詳細は GitHub の ROKUPO.md にある。</p>
+
+  <h2>見つかった「エラー」は 2 件だけだった</h2>
+  <p>Lean の証明検査が失敗した参照は、刑事訴訟法の次の 2 件である。どちらも、現行施行版の条文にはまだ存在しない条を指している。</p>
+
+  <div class="fault">
+    <div class="ref">刑事訴訟法 第96条第7項 → 第98条の17第1項第2号</div>
+    <p>保釈の取消しに関する規定が、監督者制度の条を参照している。第98条の17 は現行施行版に存在しない。</p>
+  </div>
+  <div class="fault">
+    <div class="ref">刑事訴訟法 第98条の4第2項 → 第98条の18第3項</div>
+    <p>電子監視 (位置測定端末) に関する規定からの参照。同じく第98条の18 は現行施行版に存在しない。</p>
+  </div>
+
+  <div class="callout">
+    <div class="ttl">これは起草ミスではない</div>
+    <p>第98条の12 から先は、令和5年の「刑事訴訟法等の一部を改正する法律」(保釈の監督者制度・電子監視の導入) で新設される条である。ただし施行は段階的で、現行施行版の本則にはまだ収録されていない。改正法の附則は経過措置として「施行日の前日までの間は読み替える」旨を定め、実務上のつじつまを合わせている。つまりこの 2 件は、<strong>段階施行に伴う意図的な前方参照</strong>であり、参照チェッカが「版 (施行日) を切り替えないと見えない参照切れ」として正しく表面化させたものだ。法律の「コンパイル」は、対象の版を間違えると正しいコードにもエラーを出す。</p>
+  </div>
+
+  <h2>どうやって確認したか</h2>
+  <h3>証明 (Lean)</h3>
+  <p>各法令について、条・項・号の構造と参照の一覧を Lean の値として生成し、「すべての参照が存在する先を指している」という定理を置いた。検査は Lean のカーネルが証明を確認することで行われる。独自の公理や証明の省略 (<code>sorry</code>) は使っていない。参照切れがある法令では、切れている参照を分離し、「その参照は存在しない」こと自体も定理として証明する。</p>
+  <pre><span class="cm">-- 刑事訴訟法 (生成物 lean/Keiso.lean より)</span>
+theorem all_refs_ok : refs.all refOk = true := by native_decide
+theorem dangling_refs_not_ok :
+    danglingRefs.all (fun r =&gt; !(refOk r)) = true := by native_decide
+theorem dangling_refs_count : danglingRefs.length = 2 := by native_decide
+theorem relative_refs_ok : relativeRefs.all refOk = true := by native_decide</pre>
+
+  <h3>相対参照の解決</h3>
+  <p>日本の法令は「前項」「同条」のような相対参照を多用する (六法で 1,976 件)。これらは文脈なしには指す先が決まらない。解決には法令独特の照応規則が要った。</p>
+  <ul>
+    <li><strong>原則は自位置相対</strong>: 前条・次条は自条の前後、前項は自項の直前。</li>
+    <li><strong>列挙の同条</strong>: 民事訴訟法第73条第2項は「第六十一条から第六十六条まで及び第七十一条第八項の規定は…、同条第二項の規定は…」と書き、同条は第71条を指す。列挙の途中の「前項」に先行詞が潰されないよう、先行詞の状態を分けて追跡した。</li>
+    <li><strong>引用文の中</strong>: 読替規定の「第207条の2第2項中『前条第五項』」では、前条は引用される側の条 (第207条) が基準になる。</li>
+    <li><strong>同法</strong>: 法令名の代わりに「同法」と書かれた参照は、同じ条の中で直前に名前が出た法令として解決した。</li>
+  </ul>
+  <p>解決の結果、1,976 件のうち 1,959 件が自法内の条・項・号に落ち、17 件は「直前に引かれた他法令の条への参照」だと判明した。全件について解決先の存在を証明できた。</p>
+
+  <h3>外部参照の照合</h3>
+  <p>六法が名指しする他法令は 32 本あった (会社法、民事執行法、組織的犯罪処罰法、出入国管理及び難民認定法など)。すべてについて e-Gov から構造データを取得し、257 件の外部参照を全件照合した。参照切れは 0 件。「入管法」「組織的犯罪処罰法」のような略称は、正式名称への対応表 (aliases) で処理している。</p>
+
+  <h3>誤検出との戦い</h3>
+  <p>証明が失敗した参照が、本当に法律の側の問題とは限らない。抽出プログラムの読み違いが紛れ込む。六法を回す過程で、抽出器の側のバグを少なくとも 3 件潰した。</p>
+  <ul>
+    <li>法名が「…に関する法律」で終わる引用 (例: 民間事業者による信書の送達に関する法律) を取りこぼし、外部参照を内部参照と誤検出していた。</li>
+    <li>括弧の中の句点 (「…に限る。」) で文が分断され、法名のスコープが後続の列挙に届かなかった。</li>
+    <li>逆に法名のスコープが長く残りすぎ、別の文節を挟んだ自法への参照を外部参照と誤検出していた (刑事訴訟法第479条の2)。</li>
+  </ul>
+  <p>「証明できない」は「法律が間違っている」ではなく「まだ読み違いを疑う段階」というのが、この種の検査の作法である。最終的に残った 2 件だけが、附則まで読んで意図的な前方参照と確認できた。</p>
+
+  <h2>次は法案のリント</h2>
+  <p>同じ検査は、国会に提出された法案にもかけられる。改正法案は「第X条中『…』を『…』に改める」という指示の列であり、その指示が指す場所と文言が現行法に実在するか、改正後の参照が切れないかを、成立前に機械的に検査できる。一部改正方式の日本の法案こそ、参照の整合性が最も壊れやすい。今回の六法のモデルは、そのための土台である。</p>
+
+  <h2>再現方法</h2>
+  <pre>git clone https://github.com/eightman999/jp-law-lean
+cd jp-law-lean
+python3 -m jp_law_lean generate --law data/rokupo/keiso.json \
+  --out lean/Keiso.lean --report data/rokupo/report-keiso.json
+elan run leanprover/lean4:v4.33.1 lean lean/Keiso.lean</pre>
+  <p>コード、生成物、法令ごとの詳細な結果表は GitHub で公開している。</p>
+
+  <footer>
+    <p>© 2026 eightman.dev · 本ページと jp-law-lean のコードは <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a> で公開しています。<br>
+    法令データの出典: <a href="https://laws.e-gov.go.jp/api/2">e-Gov 法令API v2</a>。本ページは非公式の個人プロジェクトであり、法令の解釈に関する公式見解ではありません。<br>
+    <a href="https://github.com/eightman999/jp-law-lean">github.com/eightman999/jp-law-lean</a></p>
+  </footer>
+</div>
+<script>
+  var data = [
+    {name:"刑事訴訟法", i:1305, r:618, e:198},
+    {name:"民法", i:659, r:599, e:20},
+    {name:"民事訴訟法", i:471, r:456, e:25},
+    {name:"刑法", i:206, r:155, e:0},
+    {name:"商法", i:96, r:123, e:14},
+    {name:"日本国憲法", i:1, r:8, e:0}
+  ];
+  var max = Math.max.apply(null, data.map(function(d){return d.i+d.r+d.e;}));
+  var chart = document.getElementById("chart");
+  data.forEach(function(d){
+    var row = document.createElement("div"); row.className = "row";
+    function seg(v, cls){ return v ? '<span class="seg '+cls+'" style="width:'+(v/max*100)+'%"></span>' : ''; }
+    row.innerHTML = '<div class="name">'+d.name+'</div><div class="track">'
+      + seg(d.i,'i') + seg(d.r,'r') + seg(d.e,'e')
+      + '</div><div class="val">'+(d.i+d.r+d.e).toLocaleString()+'</div>';
+    chart.appendChild(row);
+  });
+</script>
+</body>
+</html>

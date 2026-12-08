@@ -1400,6 +1400,635 @@ theorem refs_count : refs.length = 1303 := by native_decide
 theorem dangling_refs_count : danglingRefs.length = 2 := by native_decide
 theorem articles_count : articles.length = 724 := by native_decide
 
+def relativeRefs : List Ref := [
+  mkRef 2 0 2 2 0 1 0,
+  mkRef 8 0 2 8 0 1 0,
+  mkRef 12 0 2 12 0 1 0,
+  mkRef 14 0 2 14 0 1 0,
+  mkRef 17 0 2 17 0 1 0,
+  mkRef 24 0 1 23 0 3 0,
+  mkRef 24 0 2 24 0 1 0,
+  mkRef 29 0 2 29 0 1 0,
+  mkRef 31 2 2 31 2 1 0,
+  mkRef 31 2 3 31 2 2 0,
+  mkRef 31 2 3 31 2 2 0,
+  mkRef 34 0 1 33 0 0 0,
+  mkRef 36 2 1 36 0 0 0,
+  mkRef 36 3 2 36 3 1 0,
+  mkRef 36 3 2 31 2 3 0,
+  mkRef 36 3 2 36 3 1 0,
+  mkRef 37 2 2 37 2 1 0,
+  mkRef 37 3 1 37 2 1 0,
+  mkRef 37 3 2 37 2 1 0,
+  mkRef 37 3 3 37 3 2 0,
+  mkRef 37 3 3 31 2 3 0,
+  mkRef 37 3 3 37 3 2 0,
+  mkRef 37 5 1 37 4 0 0,
+  mkRef 38 0 2 38 0 1 0,
+  mkRef 39 0 2 39 0 1 0,
+  mkRef 40 0 2 40 0 1 0,
+  mkRef 43 0 4 43 0 3 0,
+  mkRef 51 0 2 51 0 1 0,
+  mkRef 53 0 2 53 0 1 0,
+  mkRef 56 0 2 56 0 1 0,
+  mkRef 66 0 5 66 0 4 0,
+  mkRef 67 0 1 66 0 0 0,
+  mkRef 67 0 3 67 0 2 0,
+  mkRef 69 0 1 68 0 0 0,
+  mkRef 76 0 2 76 0 1 0,
+  mkRef 76 0 3 76 0 2 0,
+  mkRef 77 0 2 77 0 1 0,
+  mkRef 77 0 3 77 0 2 0,
+  mkRef 77 0 4 76 0 3 0,
+  mkRef 77 0 4 77 0 3 0,
+  mkRef 78 0 2 78 0 1 0,
+  mkRef 78 0 2 78 0 1 0,
+  mkRef 82 0 2 82 0 1 0,
+  mkRef 87 0 2 87 0 1 0,
+  mkRef 88 0 2 88 0 1 0,
+  mkRef 91 0 2 91 0 1 0,
+  mkRef 92 0 2 92 0 1 0,
+  mkRef 93 0 4 93 0 3 0,
+  mkRef 93 0 5 93 0 4 0,
+  mkRef 93 0 6 93 0 4 0,
+  mkRef 93 0 7 93 0 6 0,
+  mkRef 93 0 8 93 0 4 0,
+  mkRef 95 0 2 95 0 1 0,
+  mkRef 95 0 3 95 0 2 0,
+  mkRef 95 0 4 95 0 3 0,
+  mkRef 95 3 2 95 3 1 0,
+  mkRef 95 3 2 95 3 1 0,
+  mkRef 95 3 2 95 3 1 0,
+  mkRef 95 4 2 95 4 1 0,
+  mkRef 95 4 2 95 4 1 0,
+  mkRef 95 4 2 95 4 1 0,
+  mkRef 95 4 3 95 4 1 0,
+  mkRef 95 4 3 95 4 1 0,
+  mkRef 96 0 1 95 4 1 0,
+  mkRef 96 0 2 96 0 1 0,
+  mkRef 96 0 3 96 0 2 0,
+  mkRef 96 0 5 96 0 4 0,
+  mkRef 97 0 2 97 0 1 0,
+  mkRef 98 0 2 98 0 1 0,
+  mkRef 98 0 2 98 0 1 0,
+  mkRef 98 4 2 98 4 1 0,
+  mkRef 98 5 2 98 4 4 0,
+  mkRef 98 6 3 94 0 2 0,
+  mkRef 98 6 3 94 0 3 0,
+  mkRef 98 7 2 98 4 4 0,
+  mkRef 98 7 2 98 4 4 0,
+  mkRef 98 7 2 98 4 4 0,
+  mkRef 98 7 2 98 4 4 0,
+  mkRef 98 8 2 98 8 1 0,
+  mkRef 98 9 2 98 9 1 0,
+  mkRef 98 9 2 98 9 1 0,
+  mkRef 98 9 3 98 9 2 0,
+  mkRef 98 9 4 98 9 3 0,
+  mkRef 98 9 8 98 9 7 0,
+  mkRef 98 9 8 94 0 2 0,
+  mkRef 98 10 2 98 10 1 0,
+  mkRef 98 10 3 98 10 2 0,
+  mkRef 100 0 2 100 0 1 0,
+  mkRef 104 0 1 103 0 0 0,
+  mkRef 104 0 2 104 0 1 0,
+  mkRef 105 2 1 105 0 0 0,
+  mkRef 107 0 2 107 0 1 0,
+  mkRef 107 0 2 107 0 1 0,
+  mkRef 108 0 3 108 0 2 0,
+  mkRef 111 0 2 111 0 1 0,
+  mkRef 112 0 2 112 0 1 0,
+  mkRef 113 0 2 113 0 1 0,
+  mkRef 114 0 2 114 0 1 0,
+  mkRef 117 0 1 116 0 1 0,
+  mkRef 120 0 3 120 0 2 0,
+  mkRef 123 2 2 123 0 4 0,
+  mkRef 123 2 2 123 2 1 0,
+  mkRef 124 0 2 124 0 1 0,
+  mkRef 124 2 2 124 2 1 0,
+  mkRef 124 2 2 124 2 1 0,
+  mkRef 125 0 1 125 0 4 0,
+  mkRef 127 0 1 126 0 0 0,
+  mkRef 133 0 1 132 0 0 0,
+  mkRef 133 0 2 133 0 1 0,
+  mkRef 134 0 2 134 0 1 0,
+  mkRef 136 0 1 135 0 0 0,
+  mkRef 136 0 1 135 0 0 0,
+  mkRef 137 0 2 137 0 1 0,
+  mkRef 138 0 2 138 0 1 0,
+  mkRef 140 0 1 139 0 0 0,
+  mkRef 145 0 1 144 0 0 0,
+  mkRef 145 0 2 145 0 1 0,
+  mkRef 148 0 1 147 0 0 0,
+  mkRef 150 0 2 150 0 1 0,
+  mkRef 155 0 2 155 0 1 0,
+  mkRef 156 0 2 156 0 1 0,
+  mkRef 157 0 2 157 0 1 0,
+  mkRef 157 2 2 157 2 1 0,
+  mkRef 157 2 2 157 2 1 0,
+  mkRef 157 3 1 157 2 1 0,
+  mkRef 157 3 2 157 3 1 0,
+  mkRef 157 3 2 157 2 1 0,
+  mkRef 157 4 2 157 4 1 0,
+  mkRef 157 5 1 157 6 1 0,
+  mkRef 157 6 4 157 6 2 5,
+  mkRef 157 6 5 157 6 4 0,
+  mkRef 158 0 2 158 0 1 0,
+  mkRef 158 0 3 158 0 2 0,
+  mkRef 159 0 1 158 0 0 0,
+  mkRef 159 0 2 159 0 1 0,
+  mkRef 159 0 3 159 0 2 0,
+  mkRef 160 0 2 160 0 1 0,
+  mkRef 163 0 5 163 0 4 0,
+  mkRef 167 0 2 167 0 1 0,
+  mkRef 167 2 2 167 2 1 0,
+  mkRef 167 2 2 167 0 1 0,
+  mkRef 168 0 2 168 0 1 0,
+  mkRef 172 0 2 172 0 1 0,
+  mkRef 179 0 2 179 0 1 0,
+  mkRef 180 0 1 179 0 1 0,
+  mkRef 180 0 2 180 0 1 0,
+  mkRef 183 0 2 183 0 1 0,
+  mkRef 188 2 2 188 2 1 0,
+  mkRef 188 3 1 188 2 1 0,
+  mkRef 188 3 1 188 2 2 0,
+  mkRef 188 3 2 188 3 1 0,
+  mkRef 188 5 1 188 4 0 0,
+  mkRef 188 5 2 188 5 1 0,
+  mkRef 188 6 1 188 2 2 0,
+  mkRef 188 6 2 188 6 1 2,
+  mkRef 188 6 2 188 6 1 0,
+  mkRef 194 0 2 194 0 1 0,
+  mkRef 197 0 4 197 0 3 0,
+  mkRef 198 0 2 198 0 1 0,
+  mkRef 198 0 4 198 0 3 0,
+  mkRef 199 0 1 198 0 0 0,
+  mkRef 199 0 2 199 0 1 0,
+  mkRef 201 2 2 201 2 1 0,
+  mkRef 201 2 2 201 2 1 1,
+  mkRef 201 2 3 201 2 2 0,
+  mkRef 201 2 3 201 0 1 0,
+  mkRef 201 2 4 201 0 1 0,
+  mkRef 201 2 4 201 0 2 0,
+  mkRef 203 0 2 203 0 1 0,
+  mkRef 204 0 1 203 0 0 0,
+  mkRef 204 0 2 204 0 1 0,
+  mkRef 204 0 5 203 0 2 0,
+  mkRef 205 0 2 205 0 1 0,
+  mkRef 206 0 2 206 0 1 0,
+  mkRef 207 0 2 207 0 1 0,
+  mkRef 207 0 3 207 0 2 0,
+  mkRef 207 0 5 206 0 2 0,
+  mkRef 207 2 1 207 0 1 0,
+  mkRef 207 2 2 207 2 1 0,
+  mkRef 207 2 2 207 0 5 0,
+  mkRef 207 3 1 207 2 2 0,
+  mkRef 207 3 2 207 3 1 0,
+  mkRef 207 3 3 207 2 2 0,
+  mkRef 207 3 5 207 2 2 0,
+  mkRef 208 0 2 208 0 1 0,
+  mkRef 208 2 1 208 0 2 0,
+  mkRef 208 4 2 208 4 1 0,
+  mkRef 208 4 2 208 4 1 0,
+  mkRef 208 4 2 208 4 1 0,
+  mkRef 210 0 2 210 0 1 0,
+  mkRef 211 0 1 210 0 0 0,
+  mkRef 217 0 1 216 0 0 0,
+  mkRef 218 0 6 218 0 5 0,
+  mkRef 219 0 1 218 0 0 0,
+  mkRef 219 0 2 218 0 2 0,
+  mkRef 219 0 2 218 0 0 0,
+  mkRef 219 0 2 219 0 1 0,
+  mkRef 219 0 3 218 0 3 0,
+  mkRef 219 0 3 218 0 0 0,
+  mkRef 219 0 3 218 0 3 0,
+  mkRef 219 0 4 218 0 0 0,
+  mkRef 220 0 2 220 0 1 0,
+  mkRef 220 0 4 220 0 3 0,
+  mkRef 222 0 1 221 0 0 0,
+  mkRef 222 0 9 222 0 8 0,
+  mkRef 222 0 12 218 0 0 0,
+  mkRef 222 2 1 218 0 3 0,
+  mkRef 222 2 2 222 2 1 0,
+  mkRef 222 2 2 222 2 1 0,
+  mkRef 223 0 2 223 0 1 0,
+  mkRef 224 0 1 223 0 1 0,
+  mkRef 224 0 2 224 0 1 0,
+  mkRef 224 0 3 207 2 0 0,
+  mkRef 224 0 3 207 0 5 0,
+  mkRef 224 2 1 224 0 2 0,
+  mkRef 224 2 1 98 0 1 0,
+  mkRef 225 0 2 225 0 1 0,
+  mkRef 225 0 3 225 0 2 0,
+  mkRef 225 0 4 225 0 3 0,
+  mkRef 227 0 2 227 0 1 0,
+  mkRef 228 0 2 228 0 1 0,
+  mkRef 229 0 2 229 0 1 0,
+  mkRef 233 0 2 233 0 1 0,
+  mkRef 238 0 2 238 0 1 0,
+  mkRef 244 0 1 243 0 0 0,
+  mkRef 250 0 3 250 0 2 0,
+  mkRef 250 0 4 250 0 3 0,
+  mkRef 251 0 1 250 0 0 0,
+  mkRef 262 0 2 262 0 1 0,
+  mkRef 263 0 1 262 0 1 0,
+  mkRef 263 0 2 263 0 1 0,
+  mkRef 263 0 2 262 0 1 0,
+  mkRef 267 0 1 266 0 0 2,
+  mkRef 268 0 2 268 0 1 0,
+  mkRef 268 0 3 268 0 2 0,
+  mkRef 270 0 2 270 0 1 0,
+  mkRef 271 2 1 271 0 1 0,
+  mkRef 271 2 2 271 2 1 0,
+  mkRef 271 2 3 271 2 2 0,
+  mkRef 271 2 3 256 0 3 0,
+  mkRef 271 2 3 256 0 3 0,
+  mkRef 271 2 4 271 0 1 0,
+  mkRef 271 2 4 271 0 2 0,
+  mkRef 271 3 1 271 2 2 0,
+  mkRef 271 3 2 271 3 1 0,
+  mkRef 271 3 3 271 3 2 0,
+  mkRef 271 3 3 271 2 1 1,
+  mkRef 271 3 3 271 2 1 1,
+  mkRef 271 3 4 271 3 3 0,
+  mkRef 271 4 2 271 4 1 0,
+  mkRef 271 4 3 271 4 2 0,
+  mkRef 271 4 4 271 4 3 0,
+  mkRef 271 4 4 271 2 1 1,
+  mkRef 271 4 5 271 4 4 0,
+  mkRef 271 5 2 271 4 5 0,
+  mkRef 271 5 2 271 4 3 0,
+  mkRef 271 5 2 271 2 1 1,
+  mkRef 271 6 1 271 5 1 0,
+  mkRef 271 6 5 271 2 1 1,
+  mkRef 271 6 6 271 6 5 0,
+  mkRef 271 7 1 271 6 1 0,
+  mkRef 271 7 1 271 6 1 0,
+  mkRef 271 7 2 271 7 1 0,
+  mkRef 271 8 1 271 2 1 1,
+  mkRef 271 8 2 271 8 1 0,
+  mkRef 271 8 2 73 0 1 0,
+  mkRef 271 8 2 73 0 3 0,
+  mkRef 271 8 2 73 0 3 0,
+  mkRef 271 8 2 73 0 3 0,
+  mkRef 271 8 3 73 0 2 0,
+  mkRef 271 8 3 73 0 3 0,
+  mkRef 271 8 3 73 0 3 0,
+  mkRef 271 8 3 73 0 3 0,
+  mkRef 271 8 5 98 0 1 0,
+  mkRef 271 8 6 271 8 5 0,
+  mkRef 271 8 6 167 2 2 0,
+  mkRef 272 0 2 272 0 1 0,
+  mkRef 276 0 3 276 0 2 0,
+  mkRef 278 3 2 278 3 1 0,
+  mkRef 278 3 4 278 3 3 0,
+  mkRef 278 3 6 278 3 5 0,
+  mkRef 281 4 2 281 4 1 0,
+  mkRef 281 5 1 281 4 1 0,
+  mkRef 281 5 2 281 5 1 0,
+  mkRef 285 0 2 285 0 1 0,
+  mkRef 290 2 2 290 2 1 0,
+  mkRef 290 2 4 290 2 3 0,
+  mkRef 290 2 4 290 2 1 3,
+  mkRef 290 2 4 290 2 3 0,
+  mkRef 290 2 4 290 2 3 0,
+  mkRef 290 3 2 290 3 1 0,
+  mkRef 290 3 2 290 3 1 0,
+  mkRef 291 0 2 291 0 1 0,
+  mkRef 291 0 3 290 3 1 0,
+  mkRef 291 0 3 291 0 2 0,
+  mkRef 291 0 3 291 0 2 0,
+  mkRef 291 0 4 291 0 3 0,
+  mkRef 291 2 1 291 0 5 0,
+  mkRef 291 3 1 291 2 0 0,
+  mkRef 292 2 2 292 2 1 0,
+  mkRef 292 2 8 292 2 7 0,
+  mkRef 295 0 4 295 0 3 0,
+  mkRef 295 0 4 295 0 3 0,
+  mkRef 295 0 6 295 0 5 0,
+  mkRef 297 0 2 297 0 1 0,
+  mkRef 299 2 1 299 0 1 0,
+  mkRef 299 4 2 312 2 2 0,
+  mkRef 299 4 2 299 5 2 1,
+  mkRef 299 4 2 299 4 1 0,
+  mkRef 299 4 2 299 4 1 0,
+  mkRef 299 4 3 299 4 1 0,
+  mkRef 299 4 3 299 4 1 0,
+  mkRef 299 4 4 299 4 3 0,
+  mkRef 299 4 4 299 4 3 0,
+  mkRef 299 4 5 299 4 3 0,
+  mkRef 299 4 7 299 4 6 0,
+  mkRef 299 4 7 299 4 6 0,
+  mkRef 299 4 7 299 4 6 0,
+  mkRef 299 4 8 299 4 6 0,
+  mkRef 299 4 8 299 4 6 0,
+  mkRef 299 4 9 299 4 8 0,
+  mkRef 299 4 9 299 4 8 0,
+  mkRef 299 4 10 299 4 8 0,
+  mkRef 299 5 1 299 4 1 0,
+  mkRef 299 5 1 299 4 3 0,
+  mkRef 299 5 1 299 4 1 0,
+  mkRef 299 5 2 299 4 2 0,
+  mkRef 299 5 2 299 5 1 0,
+  mkRef 299 5 2 299 4 4 0,
+  mkRef 299 5 2 299 4 4 0,
+  mkRef 299 5 2 299 4 2 0,
+  mkRef 299 5 2 271 2 1 1,
+  mkRef 299 5 3 299 5 1 1,
+  mkRef 299 5 4 271 2 1 1,
+  mkRef 299 5 4 299 5 3 0,
+  mkRef 299 5 4 299 5 3 0,
+  mkRef 299 6 1 299 5 3 0,
+  mkRef 299 6 3 299 5 3 0,
+  mkRef 299 6 5 299 5 3 0,
+  mkRef 299 6 6 299 5 3 0,
+  mkRef 299 7 2 299 6 1 0,
+  mkRef 301 2 1 301 2 4 0,
+  mkRef 301 2 1 301 2 4 0,
+  mkRef 301 2 2 301 2 1 0,
+  mkRef 301 2 2 301 2 1 0,
+  mkRef 301 2 2 301 2 1 0,
+  mkRef 301 2 4 301 2 1 3,
+  mkRef 304 0 2 304 0 1 0,
+  mkRef 305 0 4 305 0 3 0,
+  mkRef 305 0 4 305 0 3 0,
+  mkRef 305 0 6 305 0 5 0,
+  mkRef 307 0 1 306 0 0 0,
+  mkRef 307 2 2 307 2 1 0,
+  mkRef 307 3 1 307 2 0 0,
+  mkRef 309 0 2 309 0 1 0,
+  mkRef 311 0 3 311 0 2 0,
+  mkRef 312 0 4 312 0 3 0,
+  mkRef 312 0 5 312 0 4 0,
+  mkRef 312 2 1 312 0 5 0,
+  mkRef 312 2 2 312 2 1 0,
+  mkRef 312 2 3 312 2 2 0,
+  mkRef 312 2 3 312 0 5 0,
+  mkRef 312 2 4 271 2 1 1,
+  mkRef 312 2 4 271 8 1 1,
+  mkRef 313 2 2 313 2 1 0,
+  mkRef 316 2 2 316 2 1 0,
+  mkRef 316 2 2 316 2 1 0,
+  mkRef 316 13 2 316 13 1 0,
+  mkRef 316 13 3 316 13 2 0,
+  mkRef 316 14 1 316 13 2 0,
+  mkRef 316 14 2 316 14 1 0,
+  mkRef 316 14 3 316 14 2 0,
+  mkRef 316 14 4 316 14 3 0,
+  mkRef 316 14 4 316 14 3 0,
+  mkRef 316 14 4 316 14 2 0,
+  mkRef 316 15 1 316 14 1 0,
+  mkRef 316 15 1 316 14 1 1,
+  mkRef 316 15 2 316 15 1 0,
+  mkRef 316 15 2 316 14 1 0,
+  mkRef 316 15 2 316 15 1 0,
+  mkRef 316 15 2 316 15 1 0,
+  mkRef 316 15 3 316 15 2 0,
+  mkRef 316 16 1 316 15 1 0,
+  mkRef 316 16 2 316 16 1 0,
+  mkRef 316 17 2 316 17 1 0,
+  mkRef 316 17 3 316 17 2 0,
+  mkRef 316 18 1 316 17 2 0,
+  mkRef 316 19 1 316 18 0 0,
+  mkRef 316 19 2 316 19 1 0,
+  mkRef 316 20 2 316 20 1 0,
+  mkRef 316 21 1 316 20 0 0,
+  mkRef 316 21 3 316 21 2 0,
+  mkRef 316 22 3 316 22 2 0,
+  mkRef 316 23 3 316 23 2 0,
+  mkRef 316 25 2 316 25 1 0,
+  mkRef 316 26 2 316 26 1 0,
+  mkRef 316 27 1 316 26 1 0,
+  mkRef 316 27 2 316 26 1 0,
+  mkRef 316 27 3 316 26 3 0,
+  mkRef 316 27 3 316 27 2 0,
+  mkRef 316 27 3 316 26 3 0,
+  mkRef 316 28 2 316 28 1 0,
+  mkRef 316 28 2 316 12 2 0,
+  mkRef 316 30 1 296 0 0 0,
+  mkRef 316 31 1 316 30 0 0,
+  mkRef 316 32 2 316 32 1 0,
+  mkRef 316 33 2 316 33 1 0,
+  mkRef 316 33 3 316 33 1 0,
+  mkRef 316 33 3 316 33 1 0,
+  mkRef 316 36 2 316 36 1 0,
+  mkRef 316 37 2 316 37 1 0,
+  mkRef 316 38 2 316 38 1 0,
+  mkRef 316 39 1 316 34 5 0,
+  mkRef 316 39 2 316 39 1 0,
+  mkRef 316 39 3 316 39 1 0,
+  mkRef 320 0 2 320 0 1 0,
+  mkRef 321 0 2 321 0 1 0,
+  mkRef 321 0 4 321 0 3 0,
+  mkRef 321 2 1 321 0 1 0,
+  mkRef 321 2 2 321 2 1 0,
+  mkRef 321 2 3 321 0 1 1,
+  mkRef 321 3 2 321 3 1 0,
+  mkRef 323 0 1 322 0 0 0,
+  mkRef 325 0 1 324 0 0 0,
+  mkRef 326 0 1 325 0 0 0,
+  mkRef 326 0 2 326 0 1 0,
+  mkRef 330 0 1 329 0 0 0,
+  mkRef 339 0 2 339 0 1 0,
+  mkRef 342 3 1 342 2 0 0,
+  mkRef 342 4 1 342 3 0 0,
+  mkRef 342 4 2 342 4 1 0,
+  mkRef 342 4 2 342 4 1 0,
+  mkRef 342 4 3 342 3 0 0,
+  mkRef 342 5 1 342 2 0 0,
+  mkRef 342 5 2 342 4 1 0,
+  mkRef 342 6 2 94 0 2 0,
+  mkRef 342 6 2 94 0 3 0,
+  mkRef 342 7 3 342 7 2 0,
+  mkRef 342 8 1 342 2 0 0,
+  mkRef 342 8 1 342 7 2 0,
+  mkRef 342 8 2 342 8 1 0,
+  mkRef 343 0 2 343 0 1 0,
+  mkRef 343 3 1 343 2 0 0,
+  mkRef 344 0 2 90 0 0 0,
+  mkRef 345 2 2 345 2 1 0,
+  mkRef 345 2 2 345 2 1 0,
+  mkRef 345 3 1 345 2 0 0,
+  mkRef 345 4 2 345 4 1 0,
+  mkRef 347 0 2 347 0 1 0,
+  mkRef 349 0 2 349 0 1 0,
+  mkRef 349 2 1 349 0 0 0,
+  mkRef 349 2 2 349 2 1 0,
+  mkRef 350 0 1 349 2 1 0,
+  mkRef 350 2 2 350 2 1 0,
+  mkRef 350 2 3 350 2 1 1,
+  mkRef 350 2 3 350 2 1 2,
+  mkRef 350 3 1 350 2 1 0,
+  mkRef 350 3 2 350 2 1 0,
+  mkRef 350 5 1 350 4 0 0,
+  mkRef 350 5 2 350 4 0 0,
+  mkRef 350 5 3 350 5 2 0,
+  mkRef 350 6 2 350 5 1 0,
+  mkRef 350 6 2 350 2 1 2,
+  mkRef 350 7 2 350 7 1 0,
+  mkRef 350 7 2 350 10 2 0,
+  mkRef 350 7 3 350 10 2 0,
+  mkRef 350 8 1 350 2 1 0,
+  mkRef 350 8 1 350 7 2 0,
+  mkRef 350 10 1 350 2 1 0,
+  mkRef 350 10 1 350 2 1 0,
+  mkRef 350 10 1 350 2 1 0,
+  mkRef 350 10 1 350 2 1 0,
+  mkRef 350 10 1 350 2 1 0,
+  mkRef 350 10 2 350 10 1 0,
+  mkRef 350 11 1 350 2 1 0,
+  mkRef 350 12 1 350 11 0 0,
+  mkRef 350 12 2 350 12 1 0,
+  mkRef 350 12 2 350 11 0 0,
+  mkRef 350 13 1 350 2 1 0,
+  mkRef 350 13 2 350 2 1 0,
+  mkRef 350 14 2 350 14 1 0,
+  mkRef 350 15 2 350 15 1 0,
+  mkRef 350 16 2 350 16 1 0,
+  mkRef 350 16 3 350 16 2 0,
+  mkRef 350 16 3 350 17 0 0,
+  mkRef 350 16 5 350 16 4 0,
+  mkRef 350 16 6 350 16 5 0,
+  mkRef 350 17 1 350 16 3 0,
+  mkRef 350 17 2 350 17 1 0,
+  mkRef 350 19 1 299 0 1 0,
+  mkRef 350 20 2 350 20 1 0,
+  mkRef 350 21 1 350 20 1 0,
+  mkRef 350 21 1 350 20 1 0,
+  mkRef 350 22 1 350 20 1 0,
+  mkRef 350 23 1 350 22 0 0,
+  mkRef 350 25 2 350 25 1 0,
+  mkRef 350 26 1 350 25 1 1,
+  mkRef 365 0 1 364 0 0 0,
+  mkRef 367 0 1 366 0 0 0,
+  mkRef 382 2 2 382 2 1 0,
+  mkRef 384 0 1 383 0 0 0,
+  mkRef 385 0 2 385 0 1 0,
+  mkRef 386 0 2 385 0 2 0,
+  mkRef 386 0 2 386 0 1 0,
+  mkRef 390 2 1 390 0 0 0,
+  mkRef 393 0 1 392 0 0 0,
+  mkRef 402 2 2 402 2 1 0,
+  mkRef 403 0 2 403 0 1 0,
+  mkRef 403 3 2 403 3 1 1,
+  mkRef 403 4 1 404 0 0 0,
+  mkRef 403 4 2 403 4 1 1,
+  mkRef 403 4 2 404 0 0 0,
+  mkRef 406 0 1 405 0 0 0,
+  mkRef 410 0 2 410 0 1 0,
+  mkRef 413 0 1 412 0 0 0,
+  mkRef 413 2 1 411 0 0 3,
+  mkRef 415 0 2 415 0 1 0,
+  mkRef 415 0 3 415 0 2 0,
+  mkRef 418 0 1 415 0 1 0,
+  mkRef 420 0 2 420 0 1 0,
+  mkRef 420 0 3 420 0 2 0,
+  mkRef 428 0 3 428 0 2 0,
+  mkRef 429 0 2 429 0 1 0,
+  mkRef 429 0 6 429 0 5 0,
+  mkRef 430 0 2 430 0 1 0,
+  mkRef 433 0 2 433 0 1 0,
+  mkRef 434 0 1 433 0 1 0,
+  mkRef 436 0 1 435 0 0 1,
+  mkRef 436 0 1 435 0 0 7,
+  mkRef 440 0 2 440 0 1 0,
+  mkRef 442 0 2 442 0 1 0,
+  mkRef 447 0 2 447 0 1 0,
+  mkRef 448 0 3 448 0 2 0,
+  mkRef 450 0 1 449 0 1 0,
+  mkRef 450 2 2 450 2 1 0,
+  mkRef 450 2 2 450 0 0 0,
+  mkRef 450 3 2 450 3 1 0,
+  mkRef 450 3 2 433 0 2 0,
+  mkRef 451 0 2 451 0 1 0,
+  mkRef 451 0 3 451 0 2 0,
+  mkRef 459 0 1 458 0 0 1,
+  mkRef 462 0 2 462 0 1 0,
+  mkRef 462 0 2 461 2 2 0,
+  mkRef 462 2 2 462 2 1 0,
+  mkRef 462 2 2 350 10 2 0,
+  mkRef 463 0 2 463 0 1 0,
+  mkRef 463 0 4 463 0 3 0,
+  mkRef 463 0 5 271 0 2 0,
+  mkRef 463 0 6 463 0 5 0,
+  mkRef 463 2 1 463 0 0 0,
+  mkRef 463 2 2 463 2 1 0,
+  mkRef 463 2 3 463 2 2 0,
+  mkRef 468 0 3 468 0 2 0,
+  mkRef 468 0 5 468 0 4 0,
+  mkRef 468 0 5 271 2 2 0,
+  mkRef 468 0 5 271 2 2 0,
+  mkRef 468 0 6 468 0 5 0,
+  mkRef 475 0 2 475 0 1 0,
+  mkRef 479 0 4 479 0 3 0,
+  mkRef 481 0 1 480 0 0 0,
+  mkRef 481 0 2 481 0 1 0,
+  mkRef 484 2 1 484 0 0 0,
+  mkRef 490 0 2 490 0 1 0,
+  mkRef 493 0 2 493 0 1 0,
+  mkRef 494 0 2 494 0 1 0,
+  mkRef 494 4 1 494 3 0 0,
+  mkRef 494 4 1 494 3 0 0,
+  mkRef 494 6 1 494 5 0 0,
+  mkRef 494 8 2 494 7 0 0,
+  mkRef 494 8 2 494 8 1 0,
+  mkRef 494 10 2 494 10 1 0,
+  mkRef 494 10 2 494 10 1 0,
+  mkRef 494 10 2 494 10 1 0,
+  mkRef 494 12 2 494 12 1 0,
+  mkRef 494 12 2 494 12 1 0,
+  mkRef 494 12 3 494 12 2 0,
+  mkRef 494 12 3 494 11 0 0,
+  mkRef 497 0 2 497 0 1 0,
+  mkRef 498 0 2 498 0 1 0,
+  mkRef 499 0 2 499 0 1 0,
+  mkRef 499 0 2 499 0 1 0,
+  mkRef 499 0 4 499 0 3 0,
+  mkRef 499 2 1 499 0 1 0,
+  mkRef 499 2 1 499 0 2 0,
+  mkRef 499 2 2 499 2 1 0,
+  mkRef 499 2 2 499 0 1 0,
+  mkRef 499 2 2 499 2 1 0,
+  mkRef 500 0 2 500 0 1 0,
+  mkRef 500 3 1 500 2 0 0,
+  mkRef 500 3 2 500 3 1 0,
+  mkRef 510 0 1 509 0 1 0,
+  mkRef 510 0 2 509 0 2 0,
+  mkRef 510 0 2 509 0 1 0,
+  mkRef 510 0 2 510 0 1 0,
+  mkRef 510 0 3 509 0 1 0,
+  mkRef 511 0 3 510 0 0 0,
+  mkRef 511 0 3 510 0 1 0,
+  mkRef 511 0 3 510 0 2 0,
+  mkRef 511 0 3 509 0 2 0,
+  mkRef 511 0 3 511 0 2 0,
+  mkRef 511 2 2 511 2 1 0,
+  mkRef 513 0 1 512 0 0 0,
+  mkRef 513 0 1 222 0 8 0,
+  mkRef 513 0 1 222 0 9 0,
+  mkRef 513 0 1 222 0 10 0,
+  mkRef 513 0 4 513 0 3 0,
+  mkRef 513 0 6 222 0 9 0,
+  mkRef 513 0 6 222 0 10 0,
+  mkRef 513 0 13 513 0 12 0,
+  mkRef 513 0 13 513 0 12 0,
+  mkRef 513 2 2 513 2 1 0,
+  mkRef 513 2 2 513 2 1 0,
+  mkRef 515 0 1 514 0 0 0,
+  mkRef 515 0 2 514 0 0 0,
+  mkRef 515 0 2 515 0 1 0,
+  mkRef 515 0 3 515 0 2 0,
+  mkRef 515 0 4 515 0 3 0,
+  mkRef 516 0 1 508 0 2 0,
+]
+
+def relativeDanglingRefs : List Ref := [
+]
+
+theorem relative_refs_ok : relativeRefs.all refOk = true := by native_decide
+theorem relative_dangling_refs_not_ok : relativeDanglingRefs.all (fun r => !(refOk r)) = true := by native_decide
+theorem relative_refs_count : relativeRefs.length = 618 := by native_decide
+theorem relative_dangling_refs_count : relativeDanglingRefs.length = 0 := by native_decide
+
 -- 外部参照: 刑法 (明治四十年法律第四十五号)
 def keihoArticles : List ArticleId := [aid 1 0, aid 2 0, aid 3 0, aid 3 2, aid 4 0, aid 4 2, aid 5 0, aid 6 0, aid 7 0, aid 7 2, aid 8 0, aid 9 0, aid 10 0, aid 11 0, aid 12 0, aid 13 0, aid 14 0, aid 15 0, aid 16 0, aid 17 0, aid 18 0, aid 19 0, aid 19 2, aid 20 0, aid 21 0, aid 22 0, aid 23 0, aid 24 0, aid 25 0, aid 25 2, aid 26 0, aid 26 2, aid 26 3, aid 27 0, aid 27 2, aid 27 3, aid 27 4, aid 27 5, aid 27 6, aid 27 7, aid 28 0, aid 29 0, aid 30 0, aid 31 0, aid 32 0, aid 33 0, aid 34 0, aid 34 2, aid 35 0, aid 36 0, aid 37 0, aid 38 0, aid 39 0, aid 40 0, aid 41 0, aid 42 0, aid 43 0, aid 44 0, aid 45 0, aid 46 0, aid 47 0, aid 48 0, aid 49 0, aid 50 0, aid 51 0, aid 52 0, aid 53 0, aid 54 0, aid 55 0, aid 56 0, aid 57 0, aid 58 0, aid 59 0, aid 60 0, aid 61 0, aid 62 0, aid 63 0, aid 64 0, aid 65 0, aid 66 0, aid 67 0, aid 68 0, aid 69 0, aid 70 0, aid 71 0, aid 72 0, aid 73 0, aid 77 0, aid 78 0, aid 79 0, aid 80 0, aid 81 0, aid 82 0, aid 83 0, aid 87 0, aid 88 0, aid 89 0, aid 90 0, aid 92 0, aid 93 0, aid 94 0, aid 95 0, aid 95 2, aid 96 0, aid 96 2, aid 96 3, aid 96 4, aid 96 5, aid 96 6, aid 97 0, aid 98 0, aid 99 0, aid 100 0, aid 101 0, aid 102 0, aid 103 0, aid 104 0, aid 105 0, aid 105 2, aid 106 0, aid 107 0, aid 108 0, aid 109 0, aid 110 0, aid 111 0, aid 112 0, aid 113 0, aid 114 0, aid 115 0, aid 116 0, aid 117 0, aid 117 2, aid 118 0, aid 119 0, aid 120 0, aid 121 0, aid 122 0, aid 123 0, aid 124 0, aid 125 0, aid 126 0, aid 127 0, aid 128 0, aid 129 0, aid 130 0, aid 131 0, aid 132 0, aid 133 0, aid 134 0, aid 135 0, aid 136 0, aid 137 0, aid 138 0, aid 139 0, aid 140 0, aid 141 0, aid 142 0, aid 143 0, aid 144 0, aid 145 0, aid 146 0, aid 147 0, aid 148 0, aid 149 0, aid 150 0, aid 151 0, aid 152 0, aid 153 0, aid 154 0, aid 155 0, aid 156 0, aid 157 0, aid 158 0, aid 159 0, aid 160 0, aid 161 0, aid 161 2, aid 162 0, aid 163 0, aid 163 2, aid 163 3, aid 163 4, aid 163 5, aid 164 0, aid 165 0, aid 166 0, aid 167 0, aid 168 0, aid 168 2, aid 168 3, aid 169 0, aid 170 0, aid 171 0, aid 172 0, aid 173 0, aid 174 0, aid 175 0, aid 176 0, aid 177 0, aid 178 0, aid 179 0, aid 180 0, aid 181 0, aid 182 0, aid 183 0, aid 184 0, aid 185 0, aid 186 0, aid 187 0, aid 188 0, aid 189 0, aid 190 0, aid 191 0, aid 192 0, aid 193 0, aid 194 0, aid 195 0, aid 196 0, aid 197 0, aid 197 2, aid 197 3, aid 197 4, aid 197 5, aid 198 0, aid 199 0, aid 200 0, aid 201 0, aid 202 0, aid 203 0, aid 204 0, aid 205 0, aid 206 0, aid 207 0, aid 208 0, aid 208 2, aid 209 0, aid 210 0, aid 211 0, aid 212 0, aid 213 0, aid 214 0, aid 215 0, aid 216 0, aid 217 0, aid 218 0, aid 219 0, aid 220 0, aid 221 0, aid 222 0, aid 223 0, aid 224 0, aid 225 0, aid 225 2, aid 226 0, aid 226 2, aid 226 3, aid 227 0, aid 228 0, aid 228 2, aid 228 3, aid 229 0, aid 230 0, aid 230 2, aid 231 0, aid 232 0, aid 233 0, aid 234 0, aid 234 2, aid 235 0, aid 235 2, aid 236 0, aid 237 0, aid 238 0, aid 239 0, aid 240 0, aid 241 0, aid 242 0, aid 243 0, aid 244 0, aid 245 0, aid 246 0, aid 246 2, aid 247 0, aid 248 0, aid 249 0, aid 250 0, aid 251 0, aid 252 0, aid 253 0, aid 254 0, aid 255 0, aid 256 0, aid 257 0, aid 258 0, aid 259 0, aid 260 0, aid 261 0, aid 262 0, aid 262 2, aid 263 0, aid 264 0]
 
@@ -1416,16 +2045,32 @@ def keihoRefs : List Ref := [
   mkRef 157 6 1 179 0 0 0,
   mkRef 157 6 1 181 0 0 0,
   mkRef 157 6 1 182 0 0 0,
+  mkRef 157 6 1 225 0 0 0,
+  mkRef 157 6 1 226 2 3 0,
+  mkRef 157 6 1 227 0 1 0,
+  mkRef 157 6 1 225 0 0 0,
+  mkRef 157 6 1 226 2 3 0,
+  mkRef 157 6 1 241 0 1 0,
   mkRef 201 2 1 176 0 0 0,
   mkRef 201 2 1 177 0 0 0,
   mkRef 201 2 1 179 0 0 0,
   mkRef 201 2 1 181 0 0 0,
   mkRef 201 2 1 182 0 0 0,
+  mkRef 201 2 1 225 0 0 0,
+  mkRef 201 2 1 226 2 3 0,
+  mkRef 201 2 1 227 0 1 0,
+  mkRef 201 2 1 225 0 0 0,
+  mkRef 201 2 1 226 2 3 0,
+  mkRef 201 2 1 241 0 1 0,
   mkRef 235 0 1 232 0 2 0,
+  mkRef 235 0 1 230 0 0 0,
+  mkRef 235 0 1 231 0 0 0,
   mkRef 244 0 1 232 0 2 0,
   mkRef 244 0 1 230 0 0 0,
   mkRef 244 0 1 231 0 0 0,
   mkRef 250 0 3 181 0 0 0,
+  mkRef 250 0 3 241 0 1 0,
+  mkRef 250 0 3 241 0 1 0,
   mkRef 250 0 3 177 0 0 0,
   mkRef 250 0 3 179 0 2 0,
   mkRef 250 0 3 176 0 0 0,
@@ -1439,11 +2084,23 @@ def keihoRefs : List Ref := [
   mkRef 271 2 1 179 0 0 0,
   mkRef 271 2 1 181 0 0 0,
   mkRef 271 2 1 182 0 0 0,
+  mkRef 271 2 1 225 0 0 0,
+  mkRef 271 2 1 226 2 3 0,
+  mkRef 271 2 1 227 0 1 0,
+  mkRef 271 2 1 225 0 0 0,
+  mkRef 271 2 1 226 2 3 0,
+  mkRef 271 2 1 241 0 1 0,
   mkRef 290 2 1 176 0 0 0,
   mkRef 290 2 1 177 0 0 0,
   mkRef 290 2 1 179 0 0 0,
   mkRef 290 2 1 181 0 0 0,
   mkRef 290 2 1 182 0 0 0,
+  mkRef 290 2 1 225 0 0 0,
+  mkRef 290 2 1 226 2 3 0,
+  mkRef 290 2 1 227 0 1 0,
+  mkRef 290 2 1 225 0 0 0,
+  mkRef 290 2 1 226 2 3 0,
+  mkRef 290 2 1 241 0 1 0,
   mkRef 316 33 1 176 0 0 0,
   mkRef 316 33 1 177 0 0 0,
   mkRef 316 33 1 179 0 0 0,
@@ -1458,16 +2115,43 @@ def keihoRefs : List Ref := [
   mkRef 321 3 1 179 0 0 0,
   mkRef 321 3 1 181 0 0 0,
   mkRef 321 3 1 182 0 0 0,
+  mkRef 321 3 1 225 0 0 0,
+  mkRef 321 3 1 226 2 3 0,
+  mkRef 321 3 1 227 0 1 0,
+  mkRef 321 3 1 225 0 0 0,
+  mkRef 321 3 1 226 2 3 0,
+  mkRef 321 3 1 241 0 1 0,
   mkRef 349 0 2 26 2 0 2,
   mkRef 349 0 2 27 5 0 2,
   mkRef 349 0 3 27 0 4 0,
   mkRef 349 0 3 27 7 4 0,
+  mkRef 349 0 3 27 0 2 0,
+  mkRef 349 0 3 27 7 2 0,
   mkRef 349 2 2 26 2 0 2,
   mkRef 349 2 2 27 5 0 2,
   mkRef 350 0 1 52 0 0 0,
   mkRef 350 2 2 96 0 0 0,
   mkRef 350 2 2 96 6 0 0,
   mkRef 350 2 2 155 0 0 0,
+  mkRef 350 2 2 155 0 0 0,
+  mkRef 350 2 2 157 0 0 0,
+  mkRef 350 2 2 158 0 0 0,
+  mkRef 350 2 2 155 0 0 0,
+  mkRef 350 2 2 155 0 0 0,
+  mkRef 350 2 2 157 0 1 0,
+  mkRef 350 2 2 159 0 0 0,
+  mkRef 350 2 2 163 5 0 0,
+  mkRef 350 2 2 197 0 0 0,
+  mkRef 350 2 2 197 4 0 0,
+  mkRef 350 2 2 198 0 0 0,
+  mkRef 350 2 2 246 0 0 0,
+  mkRef 350 2 2 247 0 0 0,
+  mkRef 350 2 2 248 0 0 0,
+  mkRef 350 2 2 249 0 0 0,
+  mkRef 350 2 2 250 0 0 0,
+  mkRef 350 2 2 252 0 0 0,
+  mkRef 350 2 2 253 0 0 0,
+  mkRef 350 2 2 254 0 0 0,
   mkRef 350 2 2 103 0 0 0,
   mkRef 350 2 2 104 0 0 0,
   mkRef 350 2 2 105 2 0 0,
@@ -1492,7 +2176,7 @@ def keihoRefsOk : Bool := keihoRefs.all (refOkIn keihoArticles keihoParaCounts k
 
 theorem keiho_refs_ok : keihoRefsOk = true := by native_decide
 theorem keiho_dangling_refs_not_ok : keihoDanglingRefs.all (fun r => !(refOkIn keihoArticles keihoParaCounts keihoItemCounts r)) = true := by native_decide
-theorem keiho_refs_count : keihoRefs.length = 75 := by native_decide
+theorem keiho_refs_count : keihoRefs.length = 130 := by native_decide
 
 -- 外部参照: 日本国憲法 (昭和二十一年憲法)
 def kenpoArticles : List ArticleId := [aid 1 0, aid 2 0, aid 3 0, aid 4 0, aid 5 0, aid 6 0, aid 7 0, aid 8 0, aid 9 0, aid 10 0, aid 11 0, aid 12 0, aid 13 0, aid 14 0, aid 15 0, aid 16 0, aid 17 0, aid 18 0, aid 19 0, aid 20 0, aid 21 0, aid 22 0, aid 23 0, aid 24 0, aid 25 0, aid 26 0, aid 27 0, aid 28 0, aid 29 0, aid 30 0, aid 31 0, aid 32 0, aid 33 0, aid 34 0, aid 35 0, aid 36 0, aid 37 0, aid 38 0, aid 39 0, aid 40 0, aid 41 0, aid 42 0, aid 43 0, aid 44 0, aid 45 0, aid 46 0, aid 47 0, aid 48 0, aid 49 0, aid 50 0, aid 51 0, aid 52 0, aid 53 0, aid 54 0, aid 55 0, aid 56 0, aid 57 0, aid 58 0, aid 59 0, aid 60 0, aid 61 0, aid 62 0, aid 63 0, aid 64 0, aid 65 0, aid 66 0, aid 67 0, aid 68 0, aid 69 0, aid 70 0, aid 71 0, aid 72 0, aid 73 0, aid 74 0, aid 75 0, aid 76 0, aid 77 0, aid 78 0, aid 79 0, aid 80 0, aid 81 0, aid 82 0, aid 83 0, aid 84 0, aid 85 0, aid 86 0, aid 87 0, aid 88 0, aid 89 0, aid 90 0, aid 91 0, aid 92 0, aid 93 0, aid 94 0, aid 95 0, aid 96 0, aid 97 0, aid 98 0, aid 99 0, aid 100 0, aid 101 0, aid 102 0, aid 103 0]
@@ -1514,6 +2198,376 @@ theorem kenpo_refs_ok : kenpoRefsOk = true := by native_decide
 theorem kenpo_dangling_refs_not_ok : kenpoDanglingRefs.all (fun r => !(refOkIn kenpoArticles kenpoParaCounts kenpoItemCounts r)) = true := by native_decide
 theorem kenpo_refs_count : kenpoRefs.length = 1 := by native_decide
 
+-- 外部参照: 盗犯等の防止及び処分に関する法律 (昭和五年法律第九号)
+def law_305ac0000000009Articles : List ArticleId := [aid 1 0, aid 2 0, aid 3 0, aid 4 0]
+
+def law_305ac0000000009ParaCounts : List ParaCount := [pc 1 0 2, pc 2 0 1, pc 3 0 1, pc 4 0 1]
+
+def law_305ac0000000009ItemCounts : List ItemCount := [ic 1 0 1 3, ic 2 0 1 4]
+
+def law_305ac0000000009Refs : List Ref := [
+  mkRef 250 0 3 4 0 0 0,
+]
+
+def law_305ac0000000009DanglingRefs : List Ref := [
+]
+
+def law_305ac0000000009RefsOk : Bool := law_305ac0000000009Refs.all (refOkIn law_305ac0000000009Articles law_305ac0000000009ParaCounts law_305ac0000000009ItemCounts)
+
+theorem law_305ac0000000009_refs_ok : law_305ac0000000009RefsOk = true := by native_decide
+theorem law_305ac0000000009_dangling_refs_not_ok : law_305ac0000000009DanglingRefs.all (fun r => !(refOkIn law_305ac0000000009Articles law_305ac0000000009ParaCounts law_305ac0000000009ItemCounts r)) = true := by native_decide
+theorem law_305ac0000000009_refs_count : law_305ac0000000009Refs.length = 1 := by native_decide
+
+-- 外部参照: 児童福祉法 (昭和二十二年法律第百六十四号)
+def law_322ac0000000164Articles : List ArticleId := [aid 1 0, aid 2 0, aid 3 0, aid 3 2, aid 3 3, aid 4 0, aid 5 0, aid 6 0, aid 6 2, aid 6 3, aid 6 4, aid 7 0, aid 8 0, aid 9 0, aid 10 0, aid 10 2, aid 10 3, aid 11 0, aid 12 0, aid 12 2, aid 12 3, aid 12 4, aid 12 5, aid 12 6, aid 13 0, aid 14 0, aid 15 0, aid 16 0, aid 17 0, aid 18 0, aid 18 2, aid 18 3, aid 18 4, aid 18 5, aid 18 6, aid 18 7, aid 18 8, aid 18 9, aid 18 10, aid 18 11, aid 18 12, aid 18 13, aid 18 14, aid 18 15, aid 18 16, aid 18 17, aid 18 18, aid 18 19, aid 18 20, aid 18 21, aid 18 22, aid 18 23, aid 18 24, aid 18 25, aid 18 26, aid 18 27, aid 18 28, aid 18 29, aid 18 30, aid 18 31, aid 18 32, aid 18 33, aid 18 34, aid 18 35, aid 18 36, aid 18 37, aid 19 0, aid 19 2, aid 19 3, aid 19 4, aid 19 5, aid 19 6, aid 19 7, aid 19 8, aid 19 9, aid 19 10, aid 19 11, aid 19 12, aid 19 13, aid 19 14, aid 19 15, aid 19 16, aid 19 17, aid 19 18, aid 19 19, aid 19 20, aid 19 21, aid 19 22, aid 19 23, aid 19 24, aid 20 0, aid 21 0, aid 21 2, aid 21 3, aid 21 4, aid 21 5, aid 21 6, aid 21 7, aid 21 8, aid 21 9, aid 21 10, aid 21 11, aid 21 12, aid 21 13, aid 21 14, aid 21 15, aid 21 16, aid 21 17, aid 21 18, aid 22 0, aid 23 0, aid 23 2, aid 23 3, aid 24 0, aid 24 2, aid 24 3, aid 24 4, aid 24 5, aid 24 6, aid 24 7, aid 24 8, aid 24 9, aid 24 10, aid 24 11, aid 24 12, aid 24 13, aid 24 14, aid 24 15, aid 24 16, aid 24 17, aid 24 18, aid 24 19, aid 24 20, aid 24 21, aid 24 22, aid 24 23, aid 24 24, aid 24 25, aid 24 26, aid 24 27, aid 24 28, aid 24 29, aid 24 30, aid 24 31, aid 24 32, aid 24 33, aid 24 34, aid 24 35, aid 24 36, aid 24 37, aid 24 38, aid 24 39, aid 24 40, aid 25 0, aid 25 2, aid 25 3, aid 25 4, aid 25 5, aid 25 6, aid 25 7, aid 25 8, aid 26 0, aid 27 0, aid 27 2, aid 27 3, aid 27 4, aid 28 0, aid 29 0, aid 30 0, aid 30 2, aid 31 0, aid 31 2, aid 32 0, aid 33 0, aid 33 2, aid 33 3, aid 33 4, aid 33 5, aid 33 6, aid 33 7, aid 33 8, aid 33 9, aid 33 10, aid 33 11, aid 33 12, aid 33 13, aid 33 14, aid 33 15, aid 33 16, aid 33 17, aid 33 18, aid 33 19, aid 33 20, aid 33 21, aid 33 22, aid 33 23, aid 33 24, aid 33 25, aid 34 0, aid 34 2, aid 34 3, aid 34 4, aid 34 5, aid 34 6, aid 34 7, aid 34 8, aid 34 9, aid 34 10, aid 34 11, aid 34 12, aid 34 13, aid 34 14, aid 34 15, aid 34 16, aid 34 17, aid 34 18, aid 34 19, aid 34 20, aid 34 21, aid 34 22, aid 34 23, aid 34 24, aid 34 25, aid 35 0, aid 36 0, aid 37 0, aid 38 0, aid 39 0, aid 39 2, aid 40 0, aid 41 0, aid 42 0, aid 43 0, aid 43 2, aid 44 0, aid 44 2, aid 44 3, aid 44 4, aid 45 0, aid 45 2, aid 46 0, aid 46 2, aid 47 0, aid 48 0, aid 48 2, aid 48 3, aid 48 4, aid 49 0, aid 49 2, aid 50 0, aid 51 0, aid 52 0, aid 53 0, aid 54 0, aid 55 0, aid 56 0, aid 56 2, aid 56 3, aid 56 4, aid 56 5, aid 56 6, aid 56 7, aid 56 8, aid 57 0, aid 57 2, aid 57 3, aid 57 4, aid 57 5, aid 58 0, aid 59 0, aid 59 2, aid 59 3, aid 59 4, aid 59 5, aid 59 6, aid 59 7, aid 59 8, aid 60 0, aid 60 2, aid 60 3, aid 61 0, aid 61 2, aid 61 3, aid 61 4, aid 61 5, aid 61 6, aid 62 0, aid 62 2, aid 62 3, aid 62 4, aid 62 5, aid 62 6, aid 62 7, aid 62 8]
+
+def law_322ac0000000164ParaCounts : List ParaCount := [pc 1 0 1, pc 2 0 3, pc 3 0 1, pc 3 2 1, pc 3 3 3, pc 4 0 2, pc 5 0 1, pc 6 0 1, pc 6 2 8, pc 6 3 23, pc 6 4 1, pc 7 0 2, pc 8 0 9, pc 9 0 4, pc 10 0 5, pc 10 2 3, pc 10 3 3, pc 11 0 7, pc 12 0 8, pc 12 2 4, pc 12 3 8, pc 12 4 3, pc 12 5 1, pc 12 6 2, pc 13 0 10, pc 14 0 2, pc 15 0 1, pc 16 0 4, pc 17 0 4, pc 18 0 4, pc 18 2 1, pc 18 3 1, pc 18 4 1, pc 18 5 1, pc 18 6 1, pc 18 7 3, pc 18 8 4, pc 18 9 3, pc 18 10 2, pc 18 11 2, pc 18 12 2, pc 18 13 2, pc 18 14 1, pc 18 15 1, pc 18 16 3, pc 18 17 1, pc 18 18 4, pc 18 19 2, pc 18 20 2, pc 18 21 1, pc 18 22 1, pc 18 23 1, pc 18 24 2, pc 18 25 1, pc 18 26 5, pc 18 27 2, pc 18 28 2, pc 18 29 1, pc 18 30 3, pc 18 31 2, pc 18 32 4, pc 18 33 4, pc 18 34 5, pc 18 35 2, pc 18 36 3, pc 18 37 1, pc 19 0 3, pc 19 2 3, pc 19 3 11, pc 19 4 4, pc 19 5 3, pc 19 6 2, pc 19 7 1, pc 19 8 1, pc 19 9 3, pc 19 10 2, pc 19 11 1, pc 19 12 2, pc 19 13 1, pc 19 14 1, pc 19 15 1, pc 19 16 4, pc 19 17 4, pc 19 18 1, pc 19 19 1, pc 19 20 5, pc 19 21 1, pc 19 22 6, pc 19 23 4, pc 19 24 1, pc 20 0 8, pc 21 0 1, pc 21 2 1, pc 21 3 3, pc 21 4 3, pc 21 5 1, pc 21 6 1, pc 21 7 1, pc 21 8 1, pc 21 9 1, pc 21 10 2, pc 21 11 4, pc 21 12 1, pc 21 13 1, pc 21 14 2, pc 21 15 1, pc 21 16 1, pc 21 17 1, pc 21 18 2, pc 22 0 4, pc 23 0 5, pc 23 2 1, pc 23 3 1, pc 24 0 7, pc 24 2 2, pc 24 3 11, pc 24 4 2, pc 24 5 1, pc 24 6 2, pc 24 7 2, pc 24 8 1, pc 24 9 3, pc 24 10 4, pc 24 11 3, pc 24 12 5, pc 24 13 3, pc 24 14 1, pc 24 15 2, pc 24 16 4, pc 24 17 1, pc 24 18 1, pc 24 19 1, pc 24 20 4, pc 24 21 1, pc 24 22 1, pc 24 23 1, pc 24 24 4, pc 24 25 1, pc 24 26 7, pc 24 27 3, pc 24 28 2, pc 24 29 4, pc 24 30 3, pc 24 31 3, pc 24 32 2, pc 24 33 1, pc 24 34 2, pc 24 35 4, pc 24 36 1, pc 24 37 1, pc 24 38 5, pc 24 39 5, pc 24 40 5, pc 25 0 2, pc 25 2 9, pc 25 3 2, pc 25 4 1, pc 25 5 1, pc 25 6 1, pc 25 7 2, pc 25 8 1, pc 26 0 2, pc 27 0 6, pc 27 2 2, pc 27 3 1, pc 27 4 1, pc 28 0 8, pc 29 0 1, pc 30 0 3, pc 30 2 1, pc 31 0 6, pc 31 2 4, pc 32 0 3, pc 33 0 24, pc 33 2 7, pc 33 3 1, pc 33 4 1, pc 33 5 1, pc 33 6 2, pc 33 7 1, pc 33 8 2, pc 33 9 1, pc 33 10 3, pc 33 11 1, pc 33 12 6, pc 33 13 1, pc 33 14 3, pc 33 15 3, pc 33 16 3, pc 33 17 1, pc 33 18 8, pc 33 19 6, pc 33 20 12, pc 33 21 1, pc 33 22 1, pc 33 23 3, pc 33 24 2, pc 33 25 1, pc 34 0 2, pc 34 2 1, pc 34 3 4, pc 34 4 3, pc 34 5 2, pc 34 6 1, pc 34 7 1, pc 34 8 4, pc 34 9 1, pc 34 10 1, pc 34 11 2, pc 34 12 3, pc 34 13 1, pc 34 14 4, pc 34 15 7, pc 34 16 3, pc 34 17 3, pc 34 18 2, pc 34 19 1, pc 34 20 2, pc 34 21 1, pc 34 22 6, pc 34 23 1, pc 34 24 1, pc 34 25 6, pc 35 0 12, pc 36 0 1, pc 37 0 1, pc 38 0 1, pc 39 0 2, pc 39 2 2, pc 40 0 1, pc 41 0 1, pc 42 0 1, pc 43 0 1, pc 43 2 1, pc 44 0 1, pc 44 2 2, pc 44 3 2, pc 44 4 1, pc 45 0 6, pc 45 2 2, pc 46 0 4, pc 46 2 2, pc 47 0 5, pc 48 0 1, pc 48 2 1, pc 48 3 1, pc 48 4 3, pc 49 0 1, pc 49 2 1, pc 50 0 1, pc 51 0 1, pc 52 0 1, pc 53 0 1, pc 54 0 1, pc 55 0 1, pc 56 0 7, pc 56 2 3, pc 56 3 1, pc 56 4 3, pc 56 5 2, pc 56 6 3, pc 56 7 3, pc 56 8 13, pc 57 0 1, pc 57 2 6, pc 57 3 6, pc 57 4 1, pc 57 5 3, pc 58 0 2, pc 59 0 9, pc 59 2 1, pc 59 3 1, pc 59 4 5, pc 59 5 4, pc 59 6 1, pc 59 7 1, pc 59 8 4, pc 60 0 5, pc 60 2 3, pc 60 3 1, pc 61 0 1, pc 61 2 2, pc 61 3 1, pc 61 4 1, pc 61 5 2, pc 61 6 1, pc 62 0 2, pc 62 2 1, pc 62 3 1, pc 62 4 1, pc 62 5 1, pc 62 6 1, pc 62 7 1, pc 62 8 1]
+
+def law_322ac0000000164ItemCounts : List ItemCount := [ic 4 0 1 3, ic 6 2 8 2, ic 6 3 1 2, ic 6 3 7 2, ic 6 3 9 2, ic 6 3 10 3, ic 6 3 11 2, ic 6 3 12 2, ic 6 3 14 2, ic 6 4 1 3, ic 10 0 1 5, ic 10 2 2 4, ic 11 0 1 3, ic 12 3 2 7, ic 12 4 3 3, ic 12 6 1 4, ic 13 0 3 9, ic 17 0 1 6, ic 18 5 1 5, ic 18 6 1 3, ic 18 19 1 3, ic 18 24 1 4, ic 18 26 4 2, ic 18 28 1 3, ic 18 34 1 3, ic 18 36 1 2, ic 19 2 2 2, ic 19 6 1 3, ic 19 9 2 10, ic 19 9 3 4, ic 19 18 1 11, ic 19 19 1 4, ic 19 22 3 5, ic 20 0 3 5, ic 21 9 1 3, ic 24 0 6 2, ic 24 2 2 2, ic 24 4 1 3, ic 24 12 3 3, ic 24 16 1 3, ic 24 17 1 12, ic 24 18 1 3, ic 24 20 2 2, ic 24 26 1 2, ic 24 35 1 3, ic 24 36 1 11, ic 24 37 1 3, ic 24 38 2 3, ic 25 5 1 3, ic 25 7 1 4, ic 25 7 2 5, ic 25 8 1 5, ic 26 0 1 8, ic 27 0 1 4, ic 28 0 1 2, ic 31 0 4 2, ic 33 0 1 2, ic 33 0 3 3, ic 33 0 5 5, ic 33 0 17 2, ic 33 3 1 5, ic 33 4 1 5, ic 33 10 1 4, ic 33 10 2 6, ic 33 10 3 3, ic 33 14 2 3, ic 33 19 2 4, ic 33 20 2 2, ic 33 20 3 2, ic 34 0 1 11, ic 34 15 3 4, ic 34 15 5 3, ic 34 16 2 2, ic 34 20 1 3, ic 34 22 1 2, ic 34 22 3 3, ic 34 22 4 6, ic 35 0 5 4, ic 42 0 1 2, ic 45 0 2 3, ic 50 0 1 16, ic 51 0 1 9, ic 56 0 6 2, ic 56 0 7 3, ic 56 2 1 2, ic 56 2 2 2, ic 56 8 2 6, ic 57 0 1 2, ic 57 3 1 2, ic 60 3 1 3, ic 62 0 2 7, ic 62 6 1 3, ic 62 7 1 2, ic 62 8 1 3]
+
+def law_322ac0000000164Refs : List Ref := [
+  mkRef 157 6 1 60 0 1 0,
+  mkRef 157 6 1 34 0 1 9,
+  mkRef 157 6 1 60 0 2 0,
+  mkRef 201 2 1 60 0 1 0,
+  mkRef 201 2 1 34 0 1 9,
+  mkRef 201 2 1 60 0 2 0,
+  mkRef 250 0 3 60 0 1 0,
+  mkRef 271 2 1 60 0 1 0,
+  mkRef 271 2 1 34 0 1 9,
+  mkRef 271 2 1 60 0 2 0,
+  mkRef 290 2 1 60 0 1 0,
+  mkRef 290 2 1 34 0 1 9,
+  mkRef 290 2 1 60 0 2 0,
+  mkRef 321 3 1 60 0 1 0,
+  mkRef 321 3 1 34 0 1 9,
+  mkRef 321 3 1 60 0 2 0,
+]
+
+def law_322ac0000000164DanglingRefs : List Ref := [
+]
+
+def law_322ac0000000164RefsOk : Bool := law_322ac0000000164Refs.all (refOkIn law_322ac0000000164Articles law_322ac0000000164ParaCounts law_322ac0000000164ItemCounts)
+
+theorem law_322ac0000000164_refs_ok : law_322ac0000000164RefsOk = true := by native_decide
+theorem law_322ac0000000164_dangling_refs_not_ok : law_322ac0000000164DanglingRefs.all (fun r => !(refOkIn law_322ac0000000164Articles law_322ac0000000164ParaCounts law_322ac0000000164ItemCounts r)) = true := by native_decide
+theorem law_322ac0000000164_refs_count : law_322ac0000000164Refs.length = 16 := by native_decide
+
+-- 外部参照: 検察審査会法 (昭和二十三年法律第百四十七号)
+def law_323ac0000000147Articles : List ArticleId := [aid 1 0, aid 2 0, aid 3 0, aid 4 0, aid 5 0, aid 6 0, aid 7 0, aid 8 0, aid 9 0, aid 10 0, aid 11 0, aid 12 0, aid 12 2, aid 12 3, aid 12 4, aid 12 5, aid 12 6, aid 12 7, aid 13 0, aid 14 0, aid 15 0, aid 16 0, aid 17 0, aid 18 0, aid 18 2, aid 19 0, aid 20 0, aid 21 0, aid 22 0, aid 23 0, aid 24 0, aid 25 0, aid 25 2, aid 26 0, aid 27 0, aid 28 0, aid 29 0, aid 30 0, aid 31 0, aid 32 0, aid 33 0, aid 34 0, aid 35 0, aid 35 2, aid 36 0, aid 37 0, aid 38 0, aid 38 2, aid 39 0, aid 39 2, aid 39 3, aid 39 4, aid 39 5, aid 40 0, aid 41 0, aid 41 2, aid 41 3, aid 41 4, aid 41 5, aid 41 6, aid 41 7, aid 41 8, aid 41 9, aid 41 10, aid 41 11, aid 41 12, aid 42 0, aid 42 2, aid 43 0, aid 44 0, aid 44 2, aid 45 0, aid 45 2, aid 45 3, aid 46 0, aid 47 0, aid 48 0]
+
+def law_323ac0000000147ParaCounts : List ParaCount := [pc 1 0 2, pc 2 0 3, pc 3 0 1, pc 4 0 1, pc 5 0 1, pc 6 0 1, pc 7 0 1, pc 8 0 1, pc 9 0 2, pc 10 0 3, pc 11 0 1, pc 12 0 1, pc 12 2 3, pc 12 3 1, pc 12 4 1, pc 12 5 1, pc 12 6 1, pc 12 7 1, pc 13 0 2, pc 14 0 1, pc 15 0 5, pc 16 0 4, pc 17 0 2, pc 18 0 2, pc 18 2 4, pc 19 0 1, pc 20 0 4, pc 21 0 2, pc 22 0 1, pc 23 0 1, pc 24 0 1, pc 25 0 3, pc 25 2 1, pc 26 0 1, pc 27 0 1, pc 28 0 2, pc 29 0 1, pc 30 0 1, pc 31 0 1, pc 32 0 1, pc 33 0 2, pc 34 0 3, pc 35 0 1, pc 35 2 2, pc 36 0 1, pc 37 0 4, pc 38 0 1, pc 38 2 1, pc 39 0 1, pc 39 2 5, pc 39 3 1, pc 39 4 1, pc 39 5 2, pc 40 0 1, pc 41 0 3, pc 41 2 2, pc 41 3 1, pc 41 4 1, pc 41 5 1, pc 41 6 3, pc 41 7 3, pc 41 8 1, pc 41 9 6, pc 41 10 3, pc 41 11 2, pc 41 12 1, pc 42 0 2, pc 42 2 1, pc 43 0 2, pc 44 0 3, pc 44 2 1, pc 45 0 1, pc 45 2 1, pc 45 3 1, pc 46 0 1, pc 47 0 1, pc 48 0 1]
+
+def law_323ac0000000147ItemCounts : List ItemCount := [ic 2 0 1 2, ic 5 0 1 2, ic 6 0 1 13, ic 7 0 1 8, ic 8 0 1 9, ic 12 3 1 3, ic 12 7 1 3, ic 17 0 1 2, ic 39 2 3 3, ic 39 5 1 3, ic 41 10 1 3, ic 43 0 1 2, ic 44 0 2 3]
+
+def law_323ac0000000147Refs : List Ref := [
+  mkRef 267 2 1 2 0 1 1,
+  mkRef 267 2 1 41 6 1 0,
+  mkRef 267 2 1 41 9 1 0,
+  mkRef 350 11 1 39 5 1 1,
+  mkRef 350 11 1 41 6 1 0,
+]
+
+def law_323ac0000000147DanglingRefs : List Ref := [
+]
+
+def law_323ac0000000147RefsOk : Bool := law_323ac0000000147Refs.all (refOkIn law_323ac0000000147Articles law_323ac0000000147ParaCounts law_323ac0000000147ItemCounts)
+
+theorem law_323ac0000000147_refs_ok : law_323ac0000000147RefsOk = true := by native_decide
+theorem law_323ac0000000147_dangling_refs_not_ok : law_323ac0000000147DanglingRefs.all (fun r => !(refOkIn law_323ac0000000147Articles law_323ac0000000147ParaCounts law_323ac0000000147ItemCounts r)) = true := by native_decide
+theorem law_323ac0000000147_refs_count : law_323ac0000000147Refs.length = 5 := by native_decide
+
+-- 外部参照: 刑事補償法 (昭和二十五年法律第一号)
+def law_325ac0000000001Articles : List ArticleId := [aid 1 0, aid 2 0, aid 3 0, aid 4 0, aid 5 0, aid 6 0, aid 7 0, aid 8 0, aid 9 0, aid 10 0, aid 11 0, aid 12 0, aid 13 0, aid 14 0, aid 15 0, aid 16 0, aid 17 0, aid 18 0, aid 19 0, aid 20 0, aid 21 0, aid 22 0, aid 23 0, aid 24 0, aid 25 0, aid 26 0, aid 27 0, aid 28 0]
+
+def law_325ac0000000001ParaCounts : List ParaCount := [pc 1 0 3, pc 2 0 2, pc 3 0 1, pc 4 0 6, pc 5 0 3, pc 6 0 1, pc 7 0 1, pc 8 0 1, pc 9 0 1, pc 10 0 2, pc 11 0 1, pc 12 0 1, pc 13 0 1, pc 14 0 1, pc 15 0 1, pc 16 0 1, pc 17 0 1, pc 18 0 3, pc 19 0 3, pc 20 0 3, pc 21 0 1, pc 22 0 1, pc 23 0 1, pc 24 0 4, pc 25 0 2, pc 26 0 1, pc 27 0 1, pc 28 0 1]
+
+def law_325ac0000000001ItemCounts : List ItemCount := [ic 3 0 1 2]
+
+def law_325ac0000000001Refs : List Ref := [
+  mkRef 188 7 1 1 0 0 0,
+]
+
+def law_325ac0000000001DanglingRefs : List Ref := [
+]
+
+def law_325ac0000000001RefsOk : Bool := law_325ac0000000001Refs.all (refOkIn law_325ac0000000001Articles law_325ac0000000001ParaCounts law_325ac0000000001ItemCounts)
+
+theorem law_325ac0000000001_refs_ok : law_325ac0000000001RefsOk = true := by native_decide
+theorem law_325ac0000000001_dangling_refs_not_ok : law_325ac0000000001DanglingRefs.all (fun r => !(refOkIn law_325ac0000000001Articles law_325ac0000000001ParaCounts law_325ac0000000001ItemCounts r)) = true := by native_decide
+theorem law_325ac0000000001_refs_count : law_325ac0000000001Refs.length = 1 := by native_decide
+
+-- 外部参照: 公職選挙法 (昭和二十五年法律第百号)
+def law_325ac1000000100Articles : List ArticleId := [aid 1 0, aid 2 0, aid 3 0, aid 4 0, aid 5 0, aid 5 2, aid 5 3, aid 5 4, aid 5 5, aid 5 6, aid 5 7, aid 5 8, aid 5 9, aid 5 10, aid 6 0, aid 7 0, aid 8 0, aid 9 0, aid 10 0, aid 11 0, aid 11 2, aid 12 0, aid 13 0, aid 14 0, aid 15 0, aid 15 2, aid 16 0, aid 17 0, aid 18 0, aid 19 0, aid 20 0, aid 21 0, aid 22 0, aid 23 0, aid 24 0, aid 25 0, aid 26 0, aid 27 0, aid 28 0, aid 28 2, aid 28 3, aid 28 4, aid 29 0, aid 30 0, aid 30 2, aid 30 3, aid 30 4, aid 30 5, aid 30 6, aid 30 7, aid 30 8, aid 30 9, aid 30 10, aid 30 11, aid 30 12, aid 30 13, aid 30 14, aid 30 15, aid 30 16, aid 31 0, aid 32 0, aid 33 0, aid 33 2, aid 34 0, aid 34 2, aid 35 0, aid 36 0, aid 37 0, aid 38 0, aid 39 0, aid 40 0, aid 41 0, aid 41 2, aid 42 0, aid 43 0, aid 44 0, aid 45 0, aid 46 0, aid 46 2, aid 47 0, aid 48 0, aid 48 2, aid 49 0, aid 49 2, aid 50 0, aid 51 0, aid 52 0, aid 53 0, aid 54 0, aid 55 0, aid 56 0, aid 57 0, aid 58 0, aid 59 0, aid 60 0, aid 61 0, aid 62 0, aid 63 0, aid 64 0, aid 65 0, aid 66 0, aid 67 0, aid 68 0, aid 68 2, aid 68 3, aid 69 0, aid 70 0, aid 71 0, aid 72 0, aid 73 0, aid 74 0, aid 75 0, aid 76 0, aid 77 0, aid 78 0, aid 79 0, aid 80 0, aid 81 0, aid 82 0, aid 83 0, aid 84 0, aid 85 0, aid 86 0, aid 86 2, aid 86 3, aid 86 4, aid 86 5, aid 86 6, aid 86 7, aid 86 8, aid 87 0, aid 87 2, aid 88 0, aid 89 0, aid 90 0, aid 91 0, aid 92 0, aid 93 0, aid 94 0, aid 95 0, aid 95 2, aid 95 3, aid 96 0, aid 97 0, aid 97 2, aid 98 0, aid 99 0, aid 99 2, aid 100 0, aid 101 0, aid 101 2, aid 101 3, aid 102 0, aid 103 0, aid 104 0, aid 105 0, aid 106 0, aid 107 0, aid 108 0, aid 109 0, aid 110 0, aid 111 0, aid 112 0, aid 113 0, aid 114 0, aid 115 0, aid 116 0, aid 117 0, aid 118 0, aid 119 0, aid 120 0, aid 121 0, aid 122 0, aid 123 0, aid 124 0, aid 125 0, aid 126 0, aid 127 0, aid 128 0, aid 129 0, aid 130 0, aid 131 0, aid 132 0, aid 133 0, aid 134 0, aid 135 0, aid 136 0, aid 136 2, aid 137 0, aid 137 2, aid 137 3, aid 138 0, aid 138 2, aid 138 3, aid 139 0, aid 140 0, aid 140 2, aid 141 0, aid 141 2, aid 141 3, aid 142 0, aid 142 2, aid 142 3, aid 142 4, aid 142 5, aid 142 6, aid 142 7, aid 143 0, aid 143 2, aid 144 0, aid 144 2, aid 144 3, aid 144 4, aid 144 5, aid 145 0, aid 146 0, aid 147 0, aid 147 2, aid 148 0, aid 148 2, aid 149 0, aid 150 0, aid 150 2, aid 151 0, aid 151 2, aid 151 3, aid 151 4, aid 151 5, aid 152 0, aid 153 0, aid 161 0, aid 161 2, aid 162 0, aid 163 0, aid 164 0, aid 164 2, aid 164 3, aid 164 4, aid 164 5, aid 164 6, aid 164 7, aid 165 0, aid 165 2, aid 166 0, aid 167 0, aid 168 0, aid 169 0, aid 170 0, aid 171 0, aid 172 0, aid 172 2, aid 173 0, aid 175 0, aid 176 0, aid 177 0, aid 178 0, aid 178 2, aid 178 3, aid 179 0, aid 179 2, aid 180 0, aid 181 0, aid 182 0, aid 183 0, aid 183 2, aid 184 0, aid 185 0, aid 186 0, aid 187 0, aid 188 0, aid 189 0, aid 190 0, aid 191 0, aid 192 0, aid 193 0, aid 194 0, aid 195 0, aid 196 0, aid 197 0, aid 197 2, aid 198 0, aid 199 0, aid 199 2, aid 199 3, aid 199 4, aid 199 5, aid 200 0, aid 201 0, aid 201 2, aid 201 3, aid 201 4, aid 201 5, aid 201 6, aid 201 7, aid 201 8, aid 201 9, aid 201 10, aid 201 11, aid 201 12, aid 201 13, aid 201 14, aid 201 15, aid 202 0, aid 203 0, aid 204 0, aid 205 0, aid 206 0, aid 207 0, aid 208 0, aid 209 0, aid 209 2, aid 210 0, aid 211 0, aid 212 0, aid 213 0, aid 214 0, aid 215 0, aid 216 0, aid 217 0, aid 218 0, aid 219 0, aid 220 0, aid 221 0, aid 222 0, aid 223 0, aid 223 2, aid 224 0, aid 224 2, aid 224 3, aid 225 0, aid 226 0, aid 227 0, aid 228 0, aid 229 0, aid 230 0, aid 231 0, aid 232 0, aid 233 0, aid 234 0, aid 235 0, aid 235 2, aid 235 3, aid 235 4, aid 235 5, aid 235 6, aid 236 0, aid 236 2, aid 237 0, aid 237 2, aid 238 0, aid 238 2, aid 239 0, aid 239 2, aid 240 0, aid 241 0, aid 242 0, aid 242 2, aid 243 0, aid 244 0, aid 245 0, aid 246 0, aid 247 0, aid 248 0, aid 249 0, aid 249 2, aid 249 3, aid 249 4, aid 249 5, aid 250 0, aid 251 0, aid 251 2, aid 251 3, aid 251 4, aid 251 5, aid 252 0, aid 252 2, aid 252 3, aid 253 0, aid 253 2, aid 254 0, aid 254 2, aid 255 0, aid 255 2, aid 255 3, aid 255 4, aid 256 0, aid 257 0, aid 258 0, aid 259 0, aid 259 2, aid 260 0, aid 261 0, aid 261 2, aid 262 0, aid 263 0, aid 264 0, aid 264 2, aid 265 0, aid 266 0, aid 267 0, aid 268 0, aid 269 0, aid 269 2, aid 270 0, aid 270 2, aid 270 3, aid 271 0, aid 271 2, aid 271 3, aid 271 4, aid 271 5, aid 271 6, aid 272 0, aid 273 0, aid 274 0, aid 275 0]
+
+def law_325ac1000000100ParaCounts : List ParaCount := [pc 1 0 1, pc 2 0 1, pc 3 0 1, pc 4 0 3, pc 5 0 1, pc 5 2 17, pc 5 3 3, pc 5 4 3, pc 5 5 5, pc 5 6 19, pc 5 7 3, pc 5 8 4, pc 5 9 4, pc 5 10 2, pc 6 0 3, pc 7 0 1, pc 8 0 1, pc 9 0 5, pc 10 0 2, pc 11 0 3, pc 11 2 1, pc 12 0 4, pc 13 0 7, pc 14 0 2, pc 15 0 10, pc 15 2 4, pc 16 0 1, pc 17 0 3, pc 18 0 3, pc 19 0 4, pc 20 0 3, pc 21 0 5, pc 22 0 4, pc 23 0 1, pc 24 0 4, pc 25 0 4, pc 26 0 1, pc 27 0 3, pc 28 0 1, pc 28 2 12, pc 28 3 7, pc 28 4 8, pc 29 0 2, pc 30 0 2, pc 30 2 5, pc 30 3 3, pc 30 4 2, pc 30 5 6, pc 30 6 5, pc 30 7 1, pc 30 8 4, pc 30 9 2, pc 30 10 2, pc 30 11 1, pc 30 12 1, pc 30 13 2, pc 30 14 5, pc 30 15 1, pc 30 16 1, pc 31 0 5, pc 32 0 3, pc 33 0 5, pc 33 2 8, pc 34 0 6, pc 34 2 5, pc 35 0 1, pc 36 0 1, pc 37 0 7, pc 38 0 5, pc 39 0 1, pc 40 0 2, pc 41 0 2, pc 41 2 8, pc 42 0 2, pc 43 0 1, pc 44 0 3, pc 45 0 2, pc 46 0 4, pc 46 2 3, pc 47 0 1, pc 48 0 3, pc 48 2 8, pc 49 0 10, pc 49 2 5, pc 50 0 5, pc 51 0 1, pc 52 0 1, pc 53 0 2, pc 54 0 1, pc 55 0 1, pc 56 0 1, pc 57 0 2, pc 58 0 3, pc 59 0 1, pc 60 0 1, pc 61 0 6, pc 62 0 11, pc 63 0 1, pc 64 0 1, pc 65 0 1, pc 66 0 3, pc 67 0 1, pc 68 0 3, pc 68 2 5, pc 68 3 1, pc 69 0 1, pc 70 0 1, pc 71 0 1, pc 72 0 1, pc 73 0 1, pc 74 0 1, pc 75 0 5, pc 76 0 1, pc 77 0 2, pc 78 0 1, pc 79 0 3, pc 80 0 3, pc 81 0 5, pc 82 0 1, pc 83 0 3, pc 84 0 1, pc 85 0 1, pc 86 0 14, pc 86 2 14, pc 86 3 2, pc 86 4 11, pc 86 5 7, pc 86 6 10, pc 86 7 6, pc 86 8 2, pc 87 0 6, pc 87 2 1, pc 88 0 1, pc 89 0 3, pc 90 0 1, pc 91 0 3, pc 92 0 3, pc 93 0 2, pc 94 0 4, pc 95 0 2, pc 95 2 6, pc 95 3 5, pc 96 0 1, pc 97 0 3, pc 97 2 3, pc 98 0 4, pc 99 0 1, pc 99 2 6, pc 100 0 9, pc 101 0 4, pc 101 2 3, pc 101 3 2, pc 102 0 1, pc 103 0 4, pc 104 0 1, pc 105 0 2, pc 106 0 2, pc 107 0 1, pc 108 0 2, pc 109 0 1, pc 110 0 6, pc 111 0 3, pc 112 0 8, pc 113 0 5, pc 114 0 1, pc 115 0 9, pc 116 0 1, pc 117 0 1, pc 118 0 1, pc 119 0 3, pc 120 0 3, pc 121 0 1, pc 122 0 1, pc 123 0 2, pc 124 0 1, pc 125 0 2, pc 126 0 3, pc 127 0 1, pc 128 0 1, pc 129 0 1, pc 130 0 2, pc 131 0 3, pc 132 0 1, pc 133 0 1, pc 134 0 2, pc 135 0 2, pc 136 0 1, pc 136 2 2, pc 137 0 1, pc 137 2 2, pc 137 3 1, pc 138 0 2, pc 138 2 1, pc 138 3 1, pc 139 0 1, pc 140 0 1, pc 140 2 2, pc 141 0 8, pc 141 2 2, pc 141 3 1, pc 142 0 13, pc 142 2 4, pc 142 3 3, pc 142 4 7, pc 142 5 2, pc 142 6 4, pc 142 7 1, pc 143 0 19, pc 143 2 1, pc 144 0 5, pc 144 2 10, pc 144 3 1, pc 144 4 2, pc 144 5 1, pc 145 0 3, pc 146 0 2, pc 147 0 1, pc 147 2 1, pc 148 0 3, pc 148 2 3, pc 149 0 6, pc 150 0 9, pc 150 2 1, pc 151 0 3, pc 151 2 3, pc 151 3 1, pc 151 4 1, pc 151 5 1, pc 152 0 2, pc 153 0 1, pc 161 0 4, pc 161 2 1, pc 162 0 4, pc 163 0 1, pc 164 0 1, pc 164 2 6, pc 164 3 2, pc 164 4 1, pc 164 5 4, pc 164 6 3, pc 164 7 2, pc 165 0 1, pc 165 2 1, pc 166 0 1, pc 167 0 5, pc 168 0 4, pc 169 0 7, pc 170 0 2, pc 171 0 1, pc 172 0 1, pc 172 2 1, pc 173 0 1, pc 175 0 10, pc 176 0 1, pc 177 0 2, pc 178 0 1, pc 178 2 1, pc 178 3 3, pc 179 0 4, pc 179 2 2, pc 180 0 4, pc 181 0 2, pc 182 0 2, pc 183 0 4, pc 183 2 1, pc 184 0 1, pc 185 0 2, pc 186 0 2, pc 187 0 2, pc 188 0 2, pc 189 0 3, pc 190 0 2, pc 191 0 2, pc 192 0 4, pc 193 0 1, pc 194 0 2, pc 195 0 1, pc 196 0 1, pc 197 0 2, pc 197 2 5, pc 198 0 1, pc 199 0 2, pc 199 2 4, pc 199 3 1, pc 199 4 1, pc 199 5 4, pc 200 0 2, pc 201 0 1, pc 201 2 1, pc 201 3 1, pc 201 4 9, pc 201 5 1, pc 201 6 5, pc 201 7 2, pc 201 8 3, pc 201 9 4, pc 201 10 1, pc 201 11 11, pc 201 12 3, pc 201 13 2, pc 201 14 2, pc 201 15 3, pc 202 0 2, pc 203 0 2, pc 204 0 1, pc 205 0 5, pc 206 0 2, pc 207 0 2, pc 208 0 3, pc 209 0 2, pc 209 2 2, pc 210 0 2, pc 211 0 2, pc 212 0 3, pc 213 0 2, pc 214 0 1, pc 215 0 1, pc 216 0 2, pc 217 0 1, pc 218 0 1, pc 219 0 2, pc 220 0 4, pc 221 0 3, pc 222 0 3, pc 223 0 3, pc 223 2 2, pc 224 0 1, pc 224 2 2, pc 224 3 3, pc 225 0 1, pc 226 0 2, pc 227 0 1, pc 228 0 2, pc 229 0 1, pc 230 0 2, pc 231 0 2, pc 232 0 1, pc 233 0 1, pc 234 0 1, pc 235 0 2, pc 235 2 1, pc 235 3 2, pc 235 4 1, pc 235 5 1, pc 235 6 2, pc 236 0 3, pc 236 2 2, pc 237 0 4, pc 237 2 3, pc 238 0 1, pc 238 2 2, pc 239 0 2, pc 239 2 2, pc 240 0 2, pc 241 0 1, pc 242 0 2, pc 242 2 1, pc 243 0 2, pc 244 0 2, pc 245 0 1, pc 246 0 1, pc 247 0 1, pc 248 0 2, pc 249 0 1, pc 249 2 7, pc 249 3 1, pc 249 4 1, pc 249 5 4, pc 250 0 2, pc 251 0 1, pc 251 2 5, pc 251 3 3, pc 251 4 2, pc 251 5 1, pc 252 0 4, pc 252 2 2, pc 252 3 2, pc 253 0 3, pc 253 2 3, pc 254 0 1, pc 254 2 5, pc 255 0 6, pc 255 2 3, pc 255 3 1, pc 255 4 2, pc 256 0 1, pc 257 0 1, pc 258 0 1, pc 259 0 1, pc 259 2 1, pc 260 0 2, pc 261 0 1, pc 261 2 1, pc 262 0 1, pc 263 0 1, pc 264 0 4, pc 264 2 1, pc 265 0 1, pc 266 0 2, pc 267 0 1, pc 268 0 1, pc 269 0 1, pc 269 2 1, pc 270 0 2, pc 270 2 2, pc 270 3 1, pc 271 0 1, pc 271 2 1, pc 271 3 1, pc 271 4 1, pc 271 5 1, pc 271 6 3, pc 272 0 1, pc 273 0 1, pc 274 0 1, pc 275 0 2]
+
+def law_325ac1000000100ItemCounts : List ItemCount := [ic 5 2 4 3, ic 5 6 16 4, ic 10 0 1 6, ic 11 0 1 5, ic 24 0 1 2, ic 28 0 1 4, ic 28 2 2 5, ic 28 2 7 5, ic 28 3 1 3, ic 28 3 2 6, ic 30 5 3 2, ic 30 8 1 2, ic 30 11 1 3, ic 33 0 5 5, ic 33 2 5 2, ic 33 2 8 2, ic 34 0 4 6, ic 34 0 6 5, ic 48 2 1 6, ic 49 0 5 2, ic 49 0 9 2, ic 49 2 1 2, ic 62 0 2 4, ic 68 0 1 8, ic 68 0 2 8, ic 68 0 3 10, ic 86 0 1 2, ic 86 0 5 6, ic 86 0 9 3, ic 86 2 1 3, ic 86 2 2 7, ic 86 2 7 4, ic 86 3 1 3, ic 86 4 4 4, ic 88 0 1 3, ic 89 0 1 5, ic 92 0 1 10, ic 93 0 1 4, ic 94 0 1 2, ic 94 0 3 2, ic 95 0 1 4, ic 108 0 1 4, ic 109 0 1 6, ic 110 0 1 4, ic 110 0 4 2, ic 111 0 1 4, ic 113 0 1 6, ic 113 0 3 3, ic 115 0 1 2, ic 130 0 1 4, ic 131 0 1 5, ic 136 0 1 7, ic 136 2 1 2, ic 136 2 2 5, ic 141 0 1 2, ic 142 0 1 8, ic 142 2 2 2, ic 142 4 1 7, ic 142 4 2 2, ic 142 4 5 2, ic 142 4 7 4, ic 142 6 4 4, ic 143 0 1 6, ic 143 0 16 4, ic 143 0 19 6, ic 144 0 1 5, ic 147 0 1 5, ic 148 0 3 2, ic 150 0 1 2, ic 150 0 6 2, ic 161 0 1 3, ic 164 5 1 2, ic 164 5 3 3, ic 166 0 1 3, ic 177 0 1 4, ic 178 0 1 7, ic 185 0 1 4, ic 189 0 1 2, ic 194 0 1 4, ic 197 0 1 7, ic 199 5 4 6, ic 201 4 6 3, ic 201 6 1 7, ic 201 8 1 7, ic 201 9 1 7, ic 201 13 1 3, ic 205 0 3 2, ic 221 0 1 6, ic 221 0 3 4, ic 222 0 1 2, ic 223 0 1 4, ic 225 0 1 3, ic 230 0 1 3, ic 235 2 1 3, ic 235 4 1 2, ic 239 0 1 4, ic 239 2 1 4, ic 240 0 1 4, ic 241 0 1 2, ic 243 0 1 21, ic 244 0 1 11, ic 246 0 1 10, ic 249 2 3 2, ic 251 2 1 5, ic 251 2 4 2, ic 251 3 2 3, ic 251 4 1 3, ic 252 3 2 3, ic 253 2 2 2, ic 255 4 1 2, ic 261 2 1 4, ic 262 0 1 5, ic 263 0 1 19, ic 264 0 1 2, ic 270 0 1 4, ic 275 0 1 5, ic 275 0 2 2]
+
+def law_325ac1000000100Refs : List Ref := [
+  mkRef 402 2 2 253 2 1 0,
+]
+
+def law_325ac1000000100DanglingRefs : List Ref := [
+]
+
+def law_325ac1000000100RefsOk : Bool := law_325ac1000000100Refs.all (refOkIn law_325ac1000000100Articles law_325ac1000000100ParaCounts law_325ac1000000100ItemCounts)
+
+theorem law_325ac1000000100_refs_ok : law_325ac1000000100RefsOk = true := by native_decide
+theorem law_325ac1000000100_dangling_refs_not_ok : law_325ac1000000100DanglingRefs.all (fun r => !(refOkIn law_325ac1000000100Articles law_325ac1000000100ParaCounts law_325ac1000000100ItemCounts r)) = true := by native_decide
+theorem law_325ac1000000100_refs_count : law_325ac1000000100Refs.length = 1 := by native_decide
+
+-- 外部参照: 入管法 (昭和二十六年政令第三百十九号)
+def law_326co0000000319_2Articles : List ArticleId := [aid 1 0, aid 2 0, aid 2 2, aid 2 3, aid 2 4, aid 2 5, aid 3 0, aid 4 0, aid 5 0, aid 5 2, aid 6 0, aid 7 0, aid 7 2, aid 8 0, aid 9 0, aid 9 2, aid 10 0, aid 11 0, aid 12 0, aid 13 0, aid 13 2, aid 14 0, aid 14 2, aid 15 0, aid 16 0, aid 17 0, aid 18 0, aid 18 2, aid 19 0, aid 19 2, aid 19 3, aid 19 4, aid 19 5, aid 19 6, aid 19 7, aid 19 8, aid 19 9, aid 19 10, aid 19 11, aid 19 12, aid 19 13, aid 19 14, aid 19 15, aid 19 16, aid 19 17, aid 19 18, aid 19 19, aid 19 20, aid 19 21, aid 19 22, aid 19 23, aid 19 24, aid 19 25, aid 19 26, aid 19 27, aid 19 28, aid 19 29, aid 19 30, aid 19 31, aid 19 32, aid 19 33, aid 19 34, aid 19 35, aid 19 36, aid 19 37, aid 20 0, aid 20 2, aid 21 0, aid 22 0, aid 22 2, aid 22 3, aid 22 4, aid 22 5, aid 23 0, aid 24 0, aid 24 2, aid 24 3, aid 25 0, aid 25 2, aid 26 0, aid 26 2, aid 26 3, aid 27 0, aid 28 0, aid 29 0, aid 30 0, aid 30 2, aid 31 0, aid 31 2, aid 31 3, aid 31 4, aid 32 0, aid 32 2, aid 32 3, aid 33 0, aid 34 0, aid 35 0, aid 36 0, aid 36 2, aid 36 3, aid 37 0, aid 37 2, aid 37 3, aid 37 4, aid 37 5, aid 38 0, aid 39 0, aid 39 2, aid 40 0, aid 41 0, aid 42 0, aid 43 0, aid 44 0, aid 44 2, aid 44 3, aid 44 4, aid 44 5, aid 44 6, aid 44 7, aid 44 8, aid 44 9, aid 45 0, aid 46 0, aid 47 0, aid 48 0, aid 49 0, aid 50 0, aid 51 0, aid 52 0, aid 52 2, aid 52 3, aid 52 4, aid 52 5, aid 52 6, aid 52 7, aid 52 8, aid 53 0, aid 54 0, aid 55 0, aid 55 2, aid 55 3, aid 55 4, aid 55 5, aid 55 6, aid 55 7, aid 55 8, aid 55 9, aid 55 10, aid 55 11, aid 55 12, aid 55 13, aid 55 14, aid 55 15, aid 55 16, aid 55 17, aid 55 18, aid 55 19, aid 55 20, aid 55 21, aid 55 22, aid 55 23, aid 55 24, aid 55 25, aid 55 26, aid 55 27, aid 55 28, aid 55 29, aid 55 30, aid 55 31, aid 55 32, aid 55 33, aid 55 34, aid 55 35, aid 55 36, aid 55 37, aid 55 38, aid 55 39, aid 55 40, aid 55 41, aid 55 42, aid 55 43, aid 55 44, aid 55 45, aid 55 46, aid 55 47, aid 55 48, aid 55 49, aid 55 50, aid 55 51, aid 55 52, aid 55 53, aid 55 54, aid 55 55, aid 55 56, aid 55 57, aid 55 58, aid 55 59, aid 55 60, aid 55 61, aid 55 62, aid 55 63, aid 55 64, aid 55 65, aid 55 66, aid 55 67, aid 55 68, aid 55 69, aid 55 70, aid 55 71, aid 55 72, aid 55 73, aid 55 74, aid 55 75, aid 55 76, aid 55 77, aid 55 78, aid 55 79, aid 55 80, aid 55 81, aid 55 82, aid 55 83, aid 55 84, aid 55 85, aid 55 86, aid 55 87, aid 55 88, aid 56 0, aid 56 2, aid 57 0, aid 58 0, aid 59 0, aid 59 2, aid 60 0, aid 60 2, aid 61 0, aid 61 2, aid 61 3, aid 61 4, aid 61 5, aid 61 6, aid 61 7, aid 61 8, aid 61 9, aid 61 10, aid 62 0, aid 63 0, aid 63 2, aid 64 0, aid 65 0, aid 66 0, aid 67 0, aid 67 2, aid 68 0, aid 68 2, aid 69 0, aid 69 2, aid 69 3, aid 70 0, aid 70 2, aid 71 0, aid 71 2, aid 71 3, aid 71 4, aid 71 5, aid 71 6, aid 72 0, aid 73 0, aid 73 2, aid 73 3, aid 73 4, aid 73 5, aid 73 6, aid 74 0, aid 74 2, aid 74 3, aid 74 4, aid 74 5, aid 74 6, aid 74 7, aid 74 8, aid 75 0, aid 75 2, aid 75 3, aid 76 0, aid 76 2, aid 77 0, aid 77 2, aid 77 3, aid 78 0]
+
+def law_326co0000000319_2ParaCounts : List ParaCount := [pc 1 0 1, pc 2 0 1, pc 2 2 3, pc 2 3 6, pc 2 4 6, pc 2 5 9, pc 3 0 2, pc 4 0 1, pc 5 0 2, pc 5 2 1, pc 6 0 3, pc 7 0 4, pc 7 2 5, pc 8 0 1, pc 9 0 8, pc 9 2 8, pc 10 0 11, pc 11 0 6, pc 12 0 2, pc 13 0 7, pc 13 2 2, pc 14 0 4, pc 14 2 9, pc 15 0 6, pc 16 0 9, pc 17 0 4, pc 18 0 5, pc 18 2 4, pc 19 0 4, pc 19 2 2, pc 19 3 1, pc 19 4 5, pc 19 5 2, pc 19 6 1, pc 19 7 3, pc 19 8 4, pc 19 9 3, pc 19 10 2, pc 19 11 3, pc 19 12 2, pc 19 13 4, pc 19 14 1, pc 19 15 1, pc 19 16 1, pc 19 17 1, pc 19 18 2, pc 19 19 1, pc 19 20 3, pc 19 21 2, pc 19 22 2, pc 19 23 3, pc 19 24 2, pc 19 25 2, pc 19 26 2, pc 19 27 3, pc 19 28 1, pc 19 29 2, pc 19 30 2, pc 19 31 1, pc 19 32 2, pc 19 33 1, pc 19 34 1, pc 19 35 1, pc 19 36 3, pc 19 37 3, pc 20 0 6, pc 20 2 3, pc 21 0 4, pc 22 0 4, pc 22 2 4, pc 22 3 1, pc 22 4 9, pc 22 5 1, pc 23 0 5, pc 24 0 1, pc 24 2 2, pc 24 3 1, pc 25 0 2, pc 25 2 2, pc 26 0 8, pc 26 2 3, pc 26 3 2, pc 27 0 1, pc 28 0 2, pc 29 0 4, pc 30 0 3, pc 30 2 1, pc 31 0 7, pc 31 2 3, pc 31 3 3, pc 31 4 1, pc 32 0 2, pc 32 2 1, pc 32 3 1, pc 33 0 1, pc 34 0 2, pc 35 0 3, pc 36 0 1, pc 36 2 1, pc 36 3 1, pc 37 0 1, pc 37 2 2, pc 37 3 3, pc 37 4 3, pc 37 5 5, pc 38 0 2, pc 39 0 2, pc 39 2 2, pc 40 0 1, pc 41 0 3, pc 42 0 2, pc 43 0 3, pc 44 0 1, pc 44 2 10, pc 44 3 8, pc 44 4 9, pc 44 5 4, pc 44 6 1, pc 44 7 1, pc 44 8 1, pc 44 9 4, pc 45 0 2, pc 46 0 1, pc 47 0 5, pc 48 0 10, pc 49 0 7, pc 50 0 10, pc 51 0 1, pc 52 0 14, pc 52 2 8, pc 52 3 6, pc 52 4 6, pc 52 5 1, pc 52 6 1, pc 52 7 4, pc 52 8 6, pc 53 0 3, pc 54 0 8, pc 55 0 5, pc 55 2 6, pc 55 3 2, pc 55 4 2, pc 55 5 2, pc 55 6 1, pc 55 7 2, pc 55 8 2, pc 55 9 1, pc 55 10 2, pc 55 11 5, pc 55 12 4, pc 55 13 1, pc 55 14 2, pc 55 15 1, pc 55 16 1, pc 55 17 4, pc 55 18 2, pc 55 19 2, pc 55 20 1, pc 55 21 2, pc 55 22 1, pc 55 23 2, pc 55 24 1, pc 55 25 1, pc 55 26 2, pc 55 27 7, pc 55 28 2, pc 55 29 5, pc 55 30 1, pc 55 31 1, pc 55 32 1, pc 55 33 1, pc 55 34 2, pc 55 35 2, pc 55 36 4, pc 55 37 1, pc 55 38 1, pc 55 39 1, pc 55 40 1, pc 55 41 3, pc 55 42 2, pc 55 43 4, pc 55 44 1, pc 55 45 1, pc 55 46 2, pc 55 47 2, pc 55 48 3, pc 55 49 4, pc 55 50 3, pc 55 51 3, pc 55 52 2, pc 55 53 6, pc 55 54 3, pc 55 55 1, pc 55 56 2, pc 55 57 2, pc 55 58 2, pc 55 59 1, pc 55 60 2, pc 55 61 2, pc 55 62 1, pc 55 63 1, pc 55 64 7, pc 55 65 1, pc 55 66 2, pc 55 67 2, pc 55 68 2, pc 55 69 3, pc 55 70 1, pc 55 71 2, pc 55 72 2, pc 55 73 3, pc 55 74 3, pc 55 75 4, pc 55 76 3, pc 55 77 3, pc 55 78 4, pc 55 79 4, pc 55 80 2, pc 55 81 1, pc 55 82 1, pc 55 83 2, pc 55 84 4, pc 55 85 3, pc 55 86 1, pc 55 87 1, pc 55 88 1, pc 56 0 1, pc 56 2 1, pc 57 0 9, pc 58 0 1, pc 59 0 3, pc 59 2 3, pc 60 0 2, pc 60 2 2, pc 61 0 1, pc 61 2 2, pc 61 3 5, pc 61 4 2, pc 61 5 3, pc 61 6 1, pc 61 7 1, pc 61 8 4, pc 61 9 5, pc 61 10 1, pc 62 0 5, pc 63 0 4, pc 63 2 3, pc 64 0 2, pc 65 0 2, pc 66 0 1, pc 67 0 3, pc 67 2 1, pc 68 0 2, pc 68 2 1, pc 69 0 1, pc 69 2 2, pc 69 3 1, pc 70 0 2, pc 70 2 1, pc 71 0 1, pc 71 2 1, pc 71 3 1, pc 71 4 1, pc 71 5 1, pc 71 6 1, pc 72 0 1, pc 73 0 1, pc 73 2 2, pc 73 3 7, pc 73 4 3, pc 73 5 4, pc 73 6 2, pc 74 0 3, pc 74 2 2, pc 74 3 1, pc 74 4 3, pc 74 5 1, pc 74 6 1, pc 74 7 1, pc 74 8 3, pc 75 0 1, pc 75 2 1, pc 75 3 1, pc 76 0 1, pc 76 2 1, pc 77 0 1, pc 77 2 1, pc 77 3 1, pc 78 0 1]
+
+def law_326co0000000319_2ItemCounts : List ItemCount := [ic 2 0 1 19, ic 2 3 2 5, ic 2 4 2 5, ic 2 5 1 2, ic 2 5 3 2, ic 3 0 1 2, ic 5 0 1 17, ic 6 0 3 5, ic 7 0 1 4, ic 9 0 4 2, ic 9 0 8 3, ic 9 2 2 2, ic 9 2 7 2, ic 12 0 1 3, ic 16 0 2 2, ic 18 2 1 2, ic 19 0 1 2, ic 19 3 1 4, ic 19 4 1 7, ic 19 4 5 5, ic 19 5 1 3, ic 19 14 1 6, ic 19 16 1 3, ic 19 18 1 4, ic 19 18 2 3, ic 19 19 1 5, ic 19 24 1 3, ic 19 25 1 2, ic 19 26 1 14, ic 19 32 1 5, ic 20 0 4 3, ic 22 0 2 2, ic 22 4 1 10, ic 23 0 1 13, ic 24 0 1 24, ic 24 3 1 5, ic 25 2 1 4, ic 31 0 4 4, ic 31 4 1 2, ic 35 0 3 2, ic 44 2 5 4, ic 44 3 4 3, ic 44 4 1 2, ic 44 4 2 5, ic 44 8 1 6, ic 47 0 5 3, ic 50 0 1 5, ic 52 3 4 3, ic 52 4 1 2, ic 52 4 2 5, ic 52 8 1 2, ic 53 0 2 6, ic 53 0 3 3, ic 55 2 1 2, ic 55 2 2 3, ic 55 3 2 2, ic 55 17 1 2, ic 55 18 1 10, ic 55 21 1 3, ic 55 22 1 5, ic 55 23 1 3, ic 55 25 1 3, ic 55 26 1 3, ic 55 27 1 4, ic 55 28 1 2, ic 55 35 1 2, ic 55 42 1 2, ic 55 48 2 10, ic 55 50 1 2, ic 55 51 2 4, ic 55 52 1 3, ic 55 53 1 2, ic 55 56 1 2, ic 55 56 2 2, ic 55 57 1 2, ic 55 60 2 4, ic 55 61 1 5, ic 55 64 5 2, ic 55 64 7 2, ic 55 68 1 8, ic 55 74 1 3, ic 59 0 1 3, ic 60 2 1 4, ic 61 3 2 6, ic 61 4 2 2, ic 61 8 1 3, ic 61 8 2 4, ic 61 9 2 3, ic 64 0 1 2, ic 64 0 2 2, ic 65 0 1 2, ic 67 0 1 4, ic 70 0 1 20, ic 70 2 1 3, ic 71 2 1 2, ic 71 4 1 2, ic 71 5 1 5, ic 72 0 1 12, ic 73 0 1 2, ic 73 2 1 3, ic 73 2 2 3, ic 73 6 1 3, ic 75 2 1 2, ic 76 0 1 2, ic 77 0 1 5, ic 77 2 1 6, ic 78 0 1 2]
+
+def law_326co0000000319_2Refs : List Ref := [
+  mkRef 342 4 1 44 4 4 0,
+  mkRef 342 4 1 51 0 0 0,
+  mkRef 342 4 1 44 2 7 0,
+  mkRef 342 5 2 2 2 1 0,
+  mkRef 342 7 1 40 0 0 0,
+  mkRef 342 7 1 51 0 0 0,
+  mkRef 342 7 1 44 2 7 0,
+]
+
+def law_326co0000000319_2DanglingRefs : List Ref := [
+]
+
+def law_326co0000000319_2RefsOk : Bool := law_326co0000000319_2Refs.all (refOkIn law_326co0000000319_2Articles law_326co0000000319_2ParaCounts law_326co0000000319_2ItemCounts)
+
+theorem law_326co0000000319_2_refs_ok : law_326co0000000319_2RefsOk = true := by native_decide
+theorem law_326co0000000319_2_dangling_refs_not_ok : law_326co0000000319_2DanglingRefs.all (fun r => !(refOkIn law_326co0000000319_2Articles law_326co0000000319_2ParaCounts law_326co0000000319_2ItemCounts r)) = true := by native_decide
+theorem law_326co0000000319_2_refs_count : law_326co0000000319_2Refs.length = 7 := by native_decide
+
+-- 外部参照: 破壊活動防止法 (昭和二十七年法律第二百四十号)
+def law_327ac0000000240Articles : List ArticleId := [aid 1 0, aid 2 0, aid 3 0, aid 4 0, aid 5 0, aid 6 0, aid 7 0, aid 8 0, aid 9 0, aid 10 0, aid 11 0, aid 12 0, aid 13 0, aid 14 0, aid 15 0, aid 16 0, aid 17 0, aid 18 0, aid 19 0, aid 20 0, aid 21 0, aid 22 0, aid 23 0, aid 24 0, aid 25 0, aid 26 0, aid 27 0, aid 28 0, aid 29 0, aid 30 0, aid 31 0, aid 32 0, aid 33 0, aid 34 0, aid 35 0, aid 36 0, aid 36 2, aid 36 3, aid 37 0, aid 38 0, aid 39 0, aid 40 0, aid 41 0, aid 42 0, aid 43 0, aid 44 0, aid 45 0]
+
+def law_327ac0000000240ParaCounts : List ParaCount := [pc 1 0 1, pc 2 0 1, pc 3 0 2, pc 4 0 3, pc 5 0 2, pc 6 0 1, pc 7 0 1, pc 8 0 1, pc 9 0 1, pc 10 0 3, pc 11 0 1, pc 12 0 3, pc 13 0 1, pc 14 0 1, pc 15 0 4, pc 16 0 1, pc 17 0 2, pc 18 0 1, pc 19 0 1, pc 20 0 3, pc 21 0 4, pc 22 0 6, pc 23 0 1, pc 24 0 3, pc 25 0 2, pc 26 0 1, pc 27 0 1, pc 28 0 2, pc 29 0 1, pc 30 0 1, pc 31 0 1, pc 32 0 1, pc 33 0 4, pc 34 0 1, pc 35 0 1, pc 36 0 1, pc 36 2 1, pc 36 3 1, pc 37 0 1, pc 38 0 3, pc 39 0 1, pc 40 0 1, pc 41 0 1, pc 42 0 1, pc 43 0 1, pc 44 0 1, pc 45 0 1]
+
+def law_327ac0000000240ItemCounts : List ItemCount := [ic 4 0 1 2, ic 5 0 1 3, ic 7 0 1 3, ic 22 0 2 4, ic 22 0 5 3, ic 25 0 1 2, ic 38 0 2 3, ic 40 0 1 3]
+
+def law_327ac0000000240Refs : List Ref := [
+  mkRef 262 0 1 45 0 0 0,
+]
+
+def law_327ac0000000240DanglingRefs : List Ref := [
+]
+
+def law_327ac0000000240RefsOk : Bool := law_327ac0000000240Refs.all (refOkIn law_327ac0000000240Articles law_327ac0000000240ParaCounts law_327ac0000000240ItemCounts)
+
+theorem law_327ac0000000240_refs_ok : law_327ac0000000240RefsOk = true := by native_decide
+theorem law_327ac0000000240_dangling_refs_not_ok : law_327ac0000000240DanglingRefs.all (fun r => !(refOkIn law_327ac0000000240Articles law_327ac0000000240ParaCounts law_327ac0000000240ItemCounts r)) = true := by native_decide
+theorem law_327ac0000000240_refs_count : law_327ac0000000240Refs.length = 1 := by native_decide
+
+-- 外部参照: 刑事確定訴訟記録法 (昭和六十二年法律第六十四号)
+def law_362ac0000000064Articles : List ArticleId := [aid 1 0, aid 2 0, aid 3 0, aid 4 0, aid 5 0, aid 6 0, aid 7 0, aid 8 0, aid 9 0, aid 10 0]
+
+def law_362ac0000000064ParaCounts : List ParaCount := [pc 1 0 1, pc 2 0 3, pc 3 0 4, pc 4 0 4, pc 5 0 3, pc 6 0 1, pc 7 0 1, pc 8 0 2, pc 9 0 4, pc 10 0 1]
+
+def law_362ac0000000064ItemCounts : List ItemCount := [ic 4 0 2 6]
+
+def law_362ac0000000064Refs : List Ref := [
+  mkRef 40 0 1 2 0 1 0,
+]
+
+def law_362ac0000000064DanglingRefs : List Ref := [
+]
+
+def law_362ac0000000064RefsOk : Bool := law_362ac0000000064Refs.all (refOkIn law_362ac0000000064Articles law_362ac0000000064ParaCounts law_362ac0000000064ItemCounts)
+
+theorem law_362ac0000000064_refs_ok : law_362ac0000000064RefsOk = true := by native_decide
+theorem law_362ac0000000064_dangling_refs_not_ok : law_362ac0000000064DanglingRefs.all (fun r => !(refOkIn law_362ac0000000064Articles law_362ac0000000064ParaCounts law_362ac0000000064ItemCounts r)) = true := by native_decide
+theorem law_362ac0000000064_refs_count : law_362ac0000000064Refs.length = 1 := by native_decide
+
+-- 外部参照: 暴力団員による不当な行為の防止等に関する法律 (平成三年法律第七十七号)
+def law_403ac0000000077Articles : List ArticleId := [aid 1 0, aid 2 0, aid 3 0, aid 4 0, aid 5 0, aid 6 0, aid 7 0, aid 8 0, aid 9 0, aid 10 0, aid 11 0, aid 12 0, aid 12 2, aid 12 3, aid 12 4, aid 12 5, aid 12 6, aid 13 0, aid 14 0, aid 15 0, aid 15 2, aid 15 3, aid 15 4, aid 16 0, aid 17 0, aid 18 0, aid 19 0, aid 20 0, aid 21 0, aid 22 0, aid 23 0, aid 24 0, aid 25 0, aid 26 0, aid 27 0, aid 28 0, aid 29 0, aid 30 0, aid 30 2, aid 30 3, aid 30 4, aid 30 5, aid 30 6, aid 30 7, aid 30 8, aid 30 9, aid 30 10, aid 30 11, aid 30 12, aid 31 0, aid 31 2, aid 31 3, aid 32 0, aid 32 2, aid 32 3, aid 32 4, aid 32 5, aid 32 6, aid 32 7, aid 32 8, aid 32 9, aid 32 10, aid 32 11, aid 32 12, aid 32 13, aid 32 14, aid 32 15, aid 33 0, aid 34 0, aid 35 0, aid 36 0, aid 37 0, aid 38 0, aid 39 0, aid 39 2, aid 40 0, aid 41 0, aid 42 0, aid 43 0, aid 44 0, aid 45 0, aid 46 0, aid 47 0, aid 48 0, aid 49 0, aid 50 0, aid 51 0, aid 52 0]
+
+def law_403ac0000000077ParaCounts : List ParaCount := [pc 1 0 1, pc 2 0 1, pc 3 0 1, pc 4 0 1, pc 5 0 5, pc 6 0 5, pc 7 0 4, pc 8 0 7, pc 9 0 1, pc 10 0 2, pc 11 0 2, pc 12 0 2, pc 12 2 1, pc 12 3 1, pc 12 4 2, pc 12 5 2, pc 12 6 2, pc 13 0 1, pc 14 0 3, pc 15 0 6, pc 15 2 11, pc 15 3 2, pc 15 4 2, pc 16 0 3, pc 17 0 2, pc 18 0 3, pc 19 0 1, pc 20 0 1, pc 21 0 2, pc 22 0 2, pc 23 0 1, pc 24 0 1, pc 25 0 1, pc 26 0 2, pc 27 0 1, pc 28 0 3, pc 29 0 1, pc 30 0 1, pc 30 2 1, pc 30 3 1, pc 30 4 1, pc 30 5 2, pc 30 6 2, pc 30 7 4, pc 30 8 7, pc 30 9 1, pc 30 10 2, pc 30 11 5, pc 30 12 2, pc 31 0 2, pc 31 2 1, pc 31 3 1, pc 32 0 4, pc 32 2 1, pc 32 3 9, pc 32 4 5, pc 32 5 5, pc 32 6 2, pc 32 7 1, pc 32 8 1, pc 32 9 1, pc 32 10 1, pc 32 11 3, pc 32 12 1, pc 32 13 2, pc 32 14 1, pc 32 15 3, pc 33 0 3, pc 34 0 6, pc 35 0 9, pc 36 0 4, pc 37 0 3, pc 38 0 3, pc 39 0 1, pc 39 2 4, pc 40 0 1, pc 41 0 1, pc 42 0 3, pc 43 0 1, pc 44 0 1, pc 45 0 1, pc 46 0 1, pc 47 0 1, pc 48 0 1, pc 49 0 1, pc 50 0 1, pc 51 0 1, pc 52 0 1]
+
+def law_403ac0000000077ItemCounts : List ItemCount := [ic 2 0 1 8, ic 3 0 1 3, ic 4 0 1 2, ic 8 0 2 2, ic 9 0 1 27, ic 12 2 1 4, ic 12 5 1 5, ic 12 5 2 4, ic 13 0 1 3, ic 15 0 1 3, ic 15 3 1 3, ic 29 0 1 3, ic 30 2 1 2, ic 30 5 1 5, ic 30 6 1 3, ic 30 8 1 2, ic 30 9 1 3, ic 30 11 1 3, ic 31 2 1 2, ic 32 0 1 4, ic 32 3 1 3, ic 32 3 2 11, ic 32 5 3 3, ic 32 5 5 2, ic 32 13 1 3, ic 32 15 2 5, ic 35 0 9 4, ic 39 0 1 15, ic 41 0 1 7, ic 46 0 1 3, ic 47 0 1 17, ic 50 0 1 2]
+
+def law_403ac0000000077Refs : List Ref := [
+  mkRef 301 2 4 3 0 0 0,
+]
+
+def law_403ac0000000077DanglingRefs : List Ref := [
+]
+
+def law_403ac0000000077RefsOk : Bool := law_403ac0000000077Refs.all (refOkIn law_403ac0000000077Articles law_403ac0000000077ParaCounts law_403ac0000000077ItemCounts)
+
+theorem law_403ac0000000077_refs_ok : law_403ac0000000077RefsOk = true := by native_decide
+theorem law_403ac0000000077_dangling_refs_not_ok : law_403ac0000000077DanglingRefs.all (fun r => !(refOkIn law_403ac0000000077Articles law_403ac0000000077ParaCounts law_403ac0000000077ItemCounts r)) = true := by native_decide
+theorem law_403ac0000000077_refs_count : law_403ac0000000077Refs.length = 1 := by native_decide
+
+-- 外部参照: 組織的な犯罪の処罰及び犯罪収益の規制等に関する法律 (平成十一年法律第百三十六号)
+def law_411ac0000000136Articles : List ArticleId := [aid 1 0, aid 2 0, aid 3 0, aid 4 0, aid 5 0, aid 6 0, aid 6 2, aid 7 0, aid 7 2, aid 8 0, aid 9 0, aid 10 0, aid 11 0, aid 12 0, aid 13 0, aid 14 0, aid 15 0, aid 16 0, aid 17 0, aid 18 0, aid 18 2, aid 18 3, aid 18 4, aid 19 0, aid 20 0, aid 21 0, aid 22 0, aid 23 0, aid 24 0, aid 25 0, aid 26 0, aid 27 0, aid 28 0, aid 29 0, aid 30 0, aid 30 2, aid 30 3, aid 31 0, aid 32 0, aid 33 0, aid 34 0, aid 35 0, aid 36 0, aid 37 0, aid 38 0, aid 39 0, aid 40 0, aid 41 0, aid 42 0, aid 43 0, aid 44 0, aid 45 0, aid 46 0, aid 47 0, aid 48 0, aid 49 0, aid 50 0, aid 51 0, aid 52 0, aid 53 0, aid 54 0, aid 59 0, aid 60 0, aid 61 0, aid 62 0, aid 63 0, aid 64 0, aid 64 2, aid 65 0, aid 66 0, aid 67 0, aid 68 0, aid 69 0, aid 70 0, aid 71 0, aid 72 0, aid 73 0, aid 74 0, aid 75 0, aid 76 0]
+
+def law_411ac0000000136ParaCounts : List ParaCount := [pc 1 0 1, pc 2 0 7, pc 3 0 2, pc 4 0 1, pc 5 0 1, pc 6 0 2, pc 6 2 4, pc 7 0 2, pc 7 2 2, pc 8 0 1, pc 9 0 4, pc 10 0 3, pc 11 0 1, pc 12 0 1, pc 13 0 5, pc 14 0 1, pc 15 0 2, pc 16 0 3, pc 17 0 1, pc 18 0 6, pc 18 2 2, pc 18 3 1, pc 18 4 2, pc 19 0 2, pc 20 0 1, pc 21 0 1, pc 22 0 6, pc 23 0 7, pc 24 0 2, pc 25 0 1, pc 26 0 4, pc 27 0 8, pc 28 0 1, pc 29 0 4, pc 30 0 4, pc 30 2 4, pc 30 3 2, pc 31 0 3, pc 32 0 2, pc 33 0 2, pc 34 0 1, pc 35 0 4, pc 36 0 5, pc 37 0 4, pc 38 0 3, pc 39 0 2, pc 40 0 4, pc 41 0 2, pc 42 0 5, pc 43 0 2, pc 44 0 3, pc 45 0 2, pc 46 0 2, pc 47 0 1, pc 48 0 2, pc 49 0 1, pc 50 0 2, pc 51 0 1, pc 52 0 3, pc 53 0 1, pc 54 0 1, pc 59 0 3, pc 60 0 2, pc 61 0 2, pc 62 0 9, pc 63 0 3, pc 64 0 1, pc 64 2 3, pc 65 0 3, pc 66 0 2, pc 67 0 2, pc 68 0 2, pc 69 0 2, pc 70 0 1, pc 71 0 2, pc 72 0 1, pc 73 0 2, pc 74 0 1, pc 75 0 2, pc 76 0 1]
+
+def law_411ac0000000136ItemCounts : List ItemCount := [ic 2 0 2 5, ic 3 0 1 15, ic 6 0 1 2, ic 6 2 1 2, ic 7 0 1 5, ic 7 2 1 2, ic 9 0 1 2, ic 9 0 2 2, ic 13 0 1 7, ic 13 0 2 12, ic 13 0 3 3, ic 13 0 4 4, ic 59 0 1 7, ic 62 0 6 2, ic 64 2 3 2, ic 71 0 1 7]
+
+def law_411ac0000000136Refs : List Ref := [
+  mkRef 350 2 2 3 0 1 1,
+  mkRef 350 2 2 3 0 0 0,
+  mkRef 350 2 2 3 0 1 13,
+  mkRef 350 2 2 3 0 0 0,
+]
+
+def law_411ac0000000136DanglingRefs : List Ref := [
+]
+
+def law_411ac0000000136RefsOk : Bool := law_411ac0000000136Refs.all (refOkIn law_411ac0000000136Articles law_411ac0000000136ParaCounts law_411ac0000000136ItemCounts)
+
+theorem law_411ac0000000136_refs_ok : law_411ac0000000136RefsOk = true := by native_decide
+theorem law_411ac0000000136_dangling_refs_not_ok : law_411ac0000000136DanglingRefs.all (fun r => !(refOkIn law_411ac0000000136Articles law_411ac0000000136ParaCounts law_411ac0000000136ItemCounts r)) = true := by native_decide
+theorem law_411ac0000000136_refs_count : law_411ac0000000136Refs.length = 4 := by native_decide
+
+-- 外部参照: 組織的犯罪処罰法 (平成十一年法律第百三十六号)
+def law_411ac0000000136_2Articles : List ArticleId := [aid 1 0, aid 2 0, aid 3 0, aid 4 0, aid 5 0, aid 6 0, aid 6 2, aid 7 0, aid 7 2, aid 8 0, aid 9 0, aid 10 0, aid 11 0, aid 12 0, aid 13 0, aid 14 0, aid 15 0, aid 16 0, aid 17 0, aid 18 0, aid 18 2, aid 18 3, aid 18 4, aid 19 0, aid 20 0, aid 21 0, aid 22 0, aid 23 0, aid 24 0, aid 25 0, aid 26 0, aid 27 0, aid 28 0, aid 29 0, aid 30 0, aid 30 2, aid 30 3, aid 31 0, aid 32 0, aid 33 0, aid 34 0, aid 35 0, aid 36 0, aid 37 0, aid 38 0, aid 39 0, aid 40 0, aid 41 0, aid 42 0, aid 43 0, aid 44 0, aid 45 0, aid 46 0, aid 47 0, aid 48 0, aid 49 0, aid 50 0, aid 51 0, aid 52 0, aid 53 0, aid 54 0, aid 59 0, aid 60 0, aid 61 0, aid 62 0, aid 63 0, aid 64 0, aid 64 2, aid 65 0, aid 66 0, aid 67 0, aid 68 0, aid 69 0, aid 70 0, aid 71 0, aid 72 0, aid 73 0, aid 74 0, aid 75 0, aid 76 0]
+
+def law_411ac0000000136_2ParaCounts : List ParaCount := [pc 1 0 1, pc 2 0 7, pc 3 0 2, pc 4 0 1, pc 5 0 1, pc 6 0 2, pc 6 2 4, pc 7 0 2, pc 7 2 2, pc 8 0 1, pc 9 0 4, pc 10 0 3, pc 11 0 1, pc 12 0 1, pc 13 0 5, pc 14 0 1, pc 15 0 2, pc 16 0 3, pc 17 0 1, pc 18 0 6, pc 18 2 2, pc 18 3 1, pc 18 4 2, pc 19 0 2, pc 20 0 1, pc 21 0 1, pc 22 0 6, pc 23 0 7, pc 24 0 2, pc 25 0 1, pc 26 0 4, pc 27 0 8, pc 28 0 1, pc 29 0 4, pc 30 0 4, pc 30 2 4, pc 30 3 2, pc 31 0 3, pc 32 0 2, pc 33 0 2, pc 34 0 1, pc 35 0 4, pc 36 0 5, pc 37 0 4, pc 38 0 3, pc 39 0 2, pc 40 0 4, pc 41 0 2, pc 42 0 5, pc 43 0 2, pc 44 0 3, pc 45 0 2, pc 46 0 2, pc 47 0 1, pc 48 0 2, pc 49 0 1, pc 50 0 2, pc 51 0 1, pc 52 0 3, pc 53 0 1, pc 54 0 1, pc 59 0 3, pc 60 0 2, pc 61 0 2, pc 62 0 9, pc 63 0 3, pc 64 0 1, pc 64 2 3, pc 65 0 3, pc 66 0 2, pc 67 0 2, pc 68 0 2, pc 69 0 2, pc 70 0 1, pc 71 0 2, pc 72 0 1, pc 73 0 2, pc 74 0 1, pc 75 0 2, pc 76 0 1]
+
+def law_411ac0000000136_2ItemCounts : List ItemCount := [ic 2 0 2 5, ic 3 0 1 15, ic 6 0 1 2, ic 6 2 1 2, ic 7 0 1 5, ic 7 2 1 2, ic 9 0 1 2, ic 9 0 2 2, ic 13 0 1 7, ic 13 0 2 12, ic 13 0 3 3, ic 13 0 4 4, ic 59 0 1 7, ic 62 0 6 2, ic 64 2 3 2, ic 71 0 1 7]
+
+def law_411ac0000000136_2Refs : List Ref := [
+  mkRef 350 2 2 10 0 0 0,
+  mkRef 350 2 2 11 0 0 0,
+  mkRef 350 2 2 7 0 0 0,
+  mkRef 350 2 2 7 0 1 1,
+  mkRef 350 2 2 7 2 0 0,
+  mkRef 350 5 3 7 0 1 1,
+  mkRef 350 5 3 7 0 0 0,
+  mkRef 350 12 2 7 0 1 1,
+  mkRef 350 12 2 7 0 0 0,
+  mkRef 402 2 2 13 0 3 0,
+  mkRef 402 2 2 16 0 2 0,
+]
+
+def law_411ac0000000136_2DanglingRefs : List Ref := [
+]
+
+def law_411ac0000000136_2RefsOk : Bool := law_411ac0000000136_2Refs.all (refOkIn law_411ac0000000136_2Articles law_411ac0000000136_2ParaCounts law_411ac0000000136_2ItemCounts)
+
+theorem law_411ac0000000136_2_refs_ok : law_411ac0000000136_2RefsOk = true := by native_decide
+theorem law_411ac0000000136_2_dangling_refs_not_ok : law_411ac0000000136_2DanglingRefs.all (fun r => !(refOkIn law_411ac0000000136_2Articles law_411ac0000000136_2ParaCounts law_411ac0000000136_2ItemCounts r)) = true := by native_decide
+theorem law_411ac0000000136_2_refs_count : law_411ac0000000136_2Refs.length = 11 := by native_decide
+
+-- 外部参照: 無差別大量殺人行為を行った団体の規制に関する法律 (平成十一年法律第百四十七号)
+def law_411ac0000000147Articles : List ArticleId := [aid 1 0, aid 2 0, aid 3 0, aid 4 0, aid 5 0, aid 6 0, aid 7 0, aid 8 0, aid 9 0, aid 10 0, aid 11 0, aid 12 0, aid 13 0, aid 14 0, aid 15 0, aid 16 0, aid 17 0, aid 18 0, aid 19 0, aid 20 0, aid 21 0, aid 22 0, aid 23 0, aid 24 0, aid 25 0, aid 26 0, aid 27 0, aid 28 0, aid 29 0, aid 30 0, aid 31 0, aid 32 0, aid 33 0, aid 34 0, aid 35 0, aid 36 0, aid 37 0, aid 38 0, aid 39 0, aid 40 0, aid 41 0, aid 42 0, aid 43 0]
+
+def law_411ac0000000147ParaCounts : List ParaCount := [pc 1 0 1, pc 2 0 1, pc 3 0 2, pc 4 0 2, pc 5 0 6, pc 6 0 2, pc 7 0 4, pc 8 0 2, pc 9 0 3, pc 10 0 2, pc 11 0 3, pc 12 0 3, pc 13 0 1, pc 14 0 7, pc 15 0 2, pc 16 0 1, pc 17 0 3, pc 18 0 2, pc 19 0 3, pc 20 0 3, pc 21 0 2, pc 22 0 2, pc 23 0 1, pc 24 0 4, pc 25 0 1, pc 26 0 6, pc 27 0 2, pc 28 0 1, pc 29 0 1, pc 30 0 1, pc 31 0 1, pc 32 0 1, pc 33 0 1, pc 34 0 1, pc 35 0 1, pc 36 0 1, pc 37 0 2, pc 38 0 1, pc 39 0 1, pc 40 0 1, pc 41 0 1, pc 42 0 1, pc 43 0 1]
+
+def law_411ac0000000147ItemCounts : List ItemCount := [ic 5 0 1 5, ic 5 0 2 5, ic 5 0 3 6, ic 8 0 1 8, ic 8 0 2 5, ic 9 0 2 5, ic 15 0 1 2, ic 17 0 1 3, ic 22 0 1 3, ic 25 0 1 2, ic 26 0 4 3]
+
+def law_411ac0000000147Refs : List Ref := [
+  mkRef 262 0 1 42 0 0 0,
+  mkRef 262 0 1 43 0 0 0,
+]
+
+def law_411ac0000000147DanglingRefs : List Ref := [
+]
+
+def law_411ac0000000147RefsOk : Bool := law_411ac0000000147Refs.all (refOkIn law_411ac0000000147Articles law_411ac0000000147ParaCounts law_411ac0000000147ItemCounts)
+
+theorem law_411ac0000000147_refs_ok : law_411ac0000000147RefsOk = true := by native_decide
+theorem law_411ac0000000147_dangling_refs_not_ok : law_411ac0000000147DanglingRefs.all (fun r => !(refOkIn law_411ac0000000147Articles law_411ac0000000147ParaCounts law_411ac0000000147ItemCounts r)) = true := by native_decide
+theorem law_411ac0000000147_refs_count : law_411ac0000000147Refs.length = 2 := by native_decide
+
+-- 外部参照: 児童ポルノに係る行為等の規制及び処罰並びに児童の保護等に関する法律 (平成十一年法律第五十二号)
+def law_411ac0100000052_2Articles : List ArticleId := [aid 1 0, aid 2 0, aid 3 0, aid 3 2, aid 4 0, aid 5 0, aid 6 0, aid 7 0, aid 8 0, aid 9 0, aid 10 0, aid 11 0, aid 12 0, aid 13 0, aid 14 0, aid 15 0, aid 16 0, aid 16 2, aid 16 3, aid 17 0]
+
+def law_411ac0100000052_2ParaCounts : List ParaCount := [pc 1 0 1, pc 2 0 3, pc 3 0 1, pc 3 2 1, pc 4 0 1, pc 5 0 2, pc 6 0 2, pc 7 0 8, pc 8 0 3, pc 9 0 1, pc 10 0 1, pc 11 0 1, pc 12 0 2, pc 13 0 1, pc 14 0 2, pc 15 0 2, pc 16 0 1, pc 16 2 3, pc 16 3 1, pc 17 0 1]
+
+def law_411ac0100000052_2ItemCounts : List ItemCount := [ic 2 0 2 3, ic 2 0 3 3]
+
+def law_411ac0100000052_2Refs : List Ref := [
+  mkRef 157 6 1 4 0 0 0,
+  mkRef 157 6 1 5 0 0 0,
+  mkRef 157 6 1 6 0 0 0,
+  mkRef 157 6 1 7 0 0 0,
+  mkRef 157 6 1 8 0 0 0,
+]
+
+def law_411ac0100000052_2DanglingRefs : List Ref := [
+]
+
+def law_411ac0100000052_2RefsOk : Bool := law_411ac0100000052_2Refs.all (refOkIn law_411ac0100000052_2Articles law_411ac0100000052_2ParaCounts law_411ac0100000052_2ItemCounts)
+
+theorem law_411ac0100000052_2_refs_ok : law_411ac0100000052_2RefsOk = true := by native_decide
+theorem law_411ac0100000052_2_dangling_refs_not_ok : law_411ac0100000052_2DanglingRefs.all (fun r => !(refOkIn law_411ac0100000052_2Articles law_411ac0100000052_2ParaCounts law_411ac0100000052_2ItemCounts r)) = true := by native_decide
+theorem law_411ac0100000052_2_refs_count : law_411ac0100000052_2Refs.length = 5 := by native_decide
+
+-- 外部参照: 公文書等の管理に関する法律 (平成二十一年法律第六十六号)
+def law_421ac0000000066Articles : List ArticleId := [aid 1 0, aid 2 0, aid 3 0, aid 4 0, aid 5 0, aid 6 0, aid 7 0, aid 8 0, aid 9 0, aid 10 0, aid 11 0, aid 12 0, aid 13 0, aid 14 0, aid 15 0, aid 16 0, aid 17 0, aid 18 0, aid 19 0, aid 20 0, aid 21 0, aid 22 0, aid 23 0, aid 24 0, aid 25 0, aid 26 0, aid 27 0, aid 28 0, aid 29 0, aid 30 0, aid 31 0, aid 32 0, aid 33 0, aid 34 0]
+
+def law_421ac0000000066ParaCounts : List ParaCount := [pc 1 0 1, pc 2 0 8, pc 3 0 1, pc 4 0 1, pc 5 0 5, pc 6 0 2, pc 7 0 2, pc 8 0 4, pc 9 0 4, pc 10 0 4, pc 11 0 5, pc 12 0 2, pc 13 0 2, pc 14 0 4, pc 15 0 4, pc 16 0 3, pc 17 0 1, pc 18 0 4, pc 19 0 1, pc 20 0 2, pc 21 0 4, pc 22 0 1, pc 23 0 1, pc 24 0 1, pc 25 0 1, pc 26 0 2, pc 27 0 4, pc 28 0 4, pc 29 0 1, pc 30 0 1, pc 31 0 1, pc 32 0 2, pc 33 0 2, pc 34 0 1]
+
+def law_421ac0000000066ItemCounts : List ItemCount := [ic 2 0 1 8, ic 2 0 3 2, ic 2 0 4 3, ic 2 0 5 4, ic 2 0 7 4, ic 2 0 8 3, ic 4 0 1 5, ic 10 0 2 7, ic 16 0 1 5, ic 21 0 4 2, ic 27 0 2 5, ic 29 0 1 3]
+
+def law_421ac0000000066Refs : List Ref := [
+  mkRef 53 2 3 14 0 1 0,
+  mkRef 53 2 3 16 0 1 3,
+]
+
+def law_421ac0000000066DanglingRefs : List Ref := [
+]
+
+def law_421ac0000000066RefsOk : Bool := law_421ac0000000066Refs.all (refOkIn law_421ac0000000066Articles law_421ac0000000066ParaCounts law_421ac0000000066ItemCounts)
+
+theorem law_421ac0000000066_refs_ok : law_421ac0000000066RefsOk = true := by native_decide
+theorem law_421ac0000000066_dangling_refs_not_ok : law_421ac0000000066DanglingRefs.all (fun r => !(refOkIn law_421ac0000000066Articles law_421ac0000000066ParaCounts law_421ac0000000066ItemCounts r)) = true := by native_decide
+theorem law_421ac0000000066_refs_count : law_421ac0000000066Refs.length = 2 := by native_decide
+
+-- 外部参照: 自動車の運転により人を死傷させる行為等の処罰に関する法律 (平成二十五年法律第八十六号)
+def law_425ac0000000086Articles : List ArticleId := [aid 1 0, aid 2 0, aid 3 0, aid 4 0, aid 5 0, aid 6 0]
+
+def law_425ac0000000086ParaCounts : List ParaCount := [pc 1 0 2, pc 2 0 1, pc 3 0 2, pc 4 0 1, pc 5 0 1, pc 6 0 4]
+
+def law_425ac0000000086ItemCounts : List ItemCount := [ic 2 0 1 11]
+
+def law_425ac0000000086Refs : List Ref := [
+  mkRef 316 33 1 4 0 0 0,
+  mkRef 316 33 1 5 0 0 0,
+  mkRef 316 33 1 6 0 3 0,
+]
+
+def law_425ac0000000086DanglingRefs : List Ref := [
+]
+
+def law_425ac0000000086RefsOk : Bool := law_425ac0000000086Refs.all (refOkIn law_425ac0000000086Articles law_425ac0000000086ParaCounts law_425ac0000000086ItemCounts)
+
+theorem law_425ac0000000086_refs_ok : law_425ac0000000086RefsOk = true := by native_decide
+theorem law_425ac0000000086_dangling_refs_not_ok : law_425ac0000000086DanglingRefs.all (fun r => !(refOkIn law_425ac0000000086Articles law_425ac0000000086ParaCounts law_425ac0000000086ItemCounts r)) = true := by native_decide
+theorem law_425ac0000000086_refs_count : law_425ac0000000086Refs.length = 3 := by native_decide
+
+-- 外部参照: 性的な姿態を撮影する行為等の処罰及び押収物に記録された性的な姿態の影像に係る電磁的記録の消去等に関する法律 (令和五年法律第六十七号)
+def law_505ac0000000067Articles : List ArticleId := [aid 1 0, aid 2 0, aid 3 0, aid 4 0, aid 5 0, aid 6 0, aid 7 0, aid 8 0, aid 9 0, aid 10 0, aid 11 0, aid 11 2, aid 12 0, aid 12 2, aid 13 0, aid 14 0, aid 15 0, aid 16 0, aid 17 0, aid 18 0, aid 18 2, aid 19 0, aid 20 0, aid 21 0, aid 22 0, aid 23 0, aid 24 0, aid 25 0, aid 25 2, aid 25 3, aid 26 0, aid 27 0, aid 28 0, aid 29 0, aid 30 0, aid 31 0, aid 32 0, aid 33 0, aid 34 0, aid 35 0, aid 36 0, aid 37 0, aid 38 0, aid 39 0, aid 40 0, aid 41 0, aid 42 0, aid 43 0, aid 44 0, aid 45 0]
+
+def law_505ac0000000067ParaCounts : List ParaCount := [pc 1 0 1, pc 2 0 3, pc 3 0 2, pc 4 0 1, pc 5 0 3, pc 6 0 2, pc 7 0 1, pc 8 0 2, pc 9 0 3, pc 10 0 2, pc 11 0 1, pc 11 2 1, pc 12 0 1, pc 12 2 1, pc 13 0 8, pc 14 0 1, pc 15 0 2, pc 16 0 1, pc 17 0 7, pc 18 0 4, pc 18 2 4, pc 19 0 1, pc 20 0 3, pc 21 0 1, pc 22 0 1, pc 23 0 1, pc 24 0 5, pc 25 0 1, pc 25 2 5, pc 25 3 1, pc 26 0 3, pc 27 0 2, pc 28 0 1, pc 29 0 2, pc 30 0 3, pc 31 0 2, pc 32 0 1, pc 33 0 1, pc 34 0 3, pc 35 0 2, pc 36 0 4, pc 37 0 1, pc 38 0 1, pc 39 0 1, pc 40 0 4, pc 41 0 1, pc 42 0 1, pc 43 0 1, pc 44 0 1, pc 45 0 1]
+
+def law_505ac0000000067ItemCounts : List ItemCount := [ic 2 0 1 4, ic 5 0 1 4, ic 8 0 1 2, ic 9 0 1 3, ic 9 0 2 3, ic 9 0 3 3, ic 10 0 1 2, ic 11 0 1 2, ic 11 2 1 2, ic 13 0 1 3, ic 13 0 2 3, ic 17 0 1 4, ic 18 0 2 3, ic 18 2 2 3, ic 20 0 2 4, ic 23 0 1 5, ic 24 0 1 5, ic 25 2 1 3, ic 26 0 1 3, ic 27 0 2 3, ic 29 0 1 4, ic 31 0 2 2, ic 40 0 1 3, ic 44 0 1 2]
+
+def law_505ac0000000067Refs : List Ref := [
+  mkRef 157 6 1 2 0 0 0,
+  mkRef 157 6 1 3 0 0 0,
+  mkRef 157 6 1 4 0 0 0,
+  mkRef 157 6 1 5 0 0 0,
+  mkRef 157 6 1 6 0 0 0,
+]
+
+def law_505ac0000000067DanglingRefs : List Ref := [
+]
+
+def law_505ac0000000067RefsOk : Bool := law_505ac0000000067Refs.all (refOkIn law_505ac0000000067Articles law_505ac0000000067ParaCounts law_505ac0000000067ItemCounts)
+
+theorem law_505ac0000000067_refs_ok : law_505ac0000000067RefsOk = true := by native_decide
+theorem law_505ac0000000067_dangling_refs_not_ok : law_505ac0000000067DanglingRefs.all (fun r => !(refOkIn law_505ac0000000067Articles law_505ac0000000067ParaCounts law_505ac0000000067ItemCounts r)) = true := by native_decide
+theorem law_505ac0000000067_refs_count : law_505ac0000000067Refs.length = 5 := by native_decide
+
 -- 外部参照: 民事訴訟法 (平成八年法律第百九号)
 def minsoArticles : List ArticleId := [aid 1 0, aid 2 0, aid 3 0, aid 3 2, aid 3 3, aid 3 4, aid 3 5, aid 3 6, aid 3 7, aid 3 8, aid 3 9, aid 3 10, aid 3 11, aid 3 12, aid 4 0, aid 5 0, aid 6 0, aid 6 2, aid 7 0, aid 8 0, aid 9 0, aid 10 0, aid 10 2, aid 11 0, aid 12 0, aid 13 0, aid 14 0, aid 15 0, aid 16 0, aid 17 0, aid 18 0, aid 19 0, aid 20 0, aid 20 2, aid 21 0, aid 22 0, aid 23 0, aid 24 0, aid 25 0, aid 26 0, aid 27 0, aid 28 0, aid 29 0, aid 30 0, aid 31 0, aid 32 0, aid 33 0, aid 34 0, aid 35 0, aid 36 0, aid 37 0, aid 38 0, aid 39 0, aid 40 0, aid 41 0, aid 42 0, aid 43 0, aid 44 0, aid 45 0, aid 46 0, aid 47 0, aid 48 0, aid 49 0, aid 50 0, aid 51 0, aid 52 0, aid 53 0, aid 54 0, aid 55 0, aid 56 0, aid 57 0, aid 58 0, aid 59 0, aid 60 0, aid 61 0, aid 62 0, aid 63 0, aid 64 0, aid 65 0, aid 66 0, aid 67 0, aid 68 0, aid 69 0, aid 70 0, aid 71 0, aid 72 0, aid 73 0, aid 74 0, aid 75 0, aid 76 0, aid 77 0, aid 78 0, aid 79 0, aid 80 0, aid 81 0, aid 82 0, aid 83 0, aid 84 0, aid 85 0, aid 86 0, aid 87 0, aid 87 2, aid 88 0, aid 89 0, aid 90 0, aid 91 0, aid 91 2, aid 91 3, aid 92 0, aid 92 2, aid 92 3, aid 92 4, aid 92 5, aid 92 6, aid 92 7, aid 92 8, aid 92 9, aid 93 0, aid 94 0, aid 95 0, aid 96 0, aid 97 0, aid 98 0, aid 99 0, aid 100 0, aid 101 0, aid 102 0, aid 102 2, aid 103 0, aid 104 0, aid 105 0, aid 106 0, aid 107 0, aid 108 0, aid 109 0, aid 109 2, aid 109 3, aid 109 4, aid 110 0, aid 111 0, aid 112 0, aid 113 0, aid 114 0, aid 115 0, aid 116 0, aid 117 0, aid 118 0, aid 119 0, aid 120 0, aid 121 0, aid 122 0, aid 123 0, aid 124 0, aid 125 0, aid 126 0, aid 127 0, aid 128 0, aid 129 0, aid 130 0, aid 131 0, aid 132 0, aid 132 2, aid 132 3, aid 132 4, aid 132 5, aid 132 6, aid 132 7, aid 132 8, aid 132 9, aid 132 10, aid 132 11, aid 132 12, aid 132 13, aid 133 0, aid 133 2, aid 133 3, aid 133 4, aid 134 0, aid 134 2, aid 135 0, aid 136 0, aid 137 0, aid 137 2, aid 138 0, aid 139 0, aid 140 0, aid 141 0, aid 142 0, aid 143 0, aid 144 0, aid 145 0, aid 146 0, aid 147 0, aid 147 2, aid 147 3, aid 148 0, aid 149 0, aid 150 0, aid 151 0, aid 152 0, aid 153 0, aid 154 0, aid 155 0, aid 156 0, aid 156 2, aid 157 0, aid 157 2, aid 158 0, aid 159 0, aid 160 0, aid 160 2, aid 161 0, aid 162 0, aid 163 0, aid 164 0, aid 165 0, aid 166 0, aid 167 0, aid 168 0, aid 169 0, aid 170 0, aid 171 0, aid 172 0, aid 173 0, aid 174 0, aid 175 0, aid 176 0, aid 176 2, aid 177 0, aid 178 0, aid 179 0, aid 180 0, aid 181 0, aid 182 0, aid 183 0, aid 184 0, aid 185 0, aid 186 0, aid 187 0, aid 188 0, aid 189 0, aid 190 0, aid 191 0, aid 192 0, aid 193 0, aid 194 0, aid 195 0, aid 196 0, aid 197 0, aid 198 0, aid 199 0, aid 200 0, aid 201 0, aid 202 0, aid 203 0, aid 203 2, aid 203 3, aid 204 0, aid 205 0, aid 206 0, aid 207 0, aid 208 0, aid 209 0, aid 210 0, aid 211 0, aid 212 0, aid 213 0, aid 214 0, aid 215 0, aid 215 2, aid 215 3, aid 215 4, aid 216 0, aid 217 0, aid 218 0, aid 219 0, aid 220 0, aid 221 0, aid 222 0, aid 223 0, aid 224 0, aid 225 0, aid 226 0, aid 227 0, aid 228 0, aid 229 0, aid 230 0, aid 231 0, aid 231 2, aid 231 3, aid 232 0, aid 232 2, aid 233 0, aid 234 0, aid 235 0, aid 236 0, aid 237 0, aid 238 0, aid 239 0, aid 240 0, aid 241 0, aid 242 0, aid 243 0, aid 244 0, aid 245 0, aid 246 0, aid 247 0, aid 248 0, aid 249 0, aid 250 0, aid 251 0, aid 252 0, aid 253 0, aid 254 0, aid 255 0, aid 256 0, aid 257 0, aid 258 0, aid 259 0, aid 260 0, aid 261 0, aid 262 0, aid 263 0, aid 264 0, aid 265 0, aid 266 0, aid 267 0, aid 267 2, aid 268 0, aid 269 0, aid 269 2, aid 270 0, aid 271 0, aid 272 0, aid 273 0, aid 274 0, aid 275 0, aid 275 2, aid 276 0, aid 277 0, aid 277 2, aid 278 0, aid 279 0, aid 280 0, aid 281 0, aid 282 0, aid 283 0, aid 284 0, aid 285 0, aid 286 0, aid 287 0, aid 288 0, aid 289 0, aid 290 0, aid 291 0, aid 292 0, aid 293 0, aid 294 0, aid 295 0, aid 296 0, aid 297 0, aid 298 0, aid 299 0, aid 300 0, aid 301 0, aid 302 0, aid 303 0, aid 304 0, aid 305 0, aid 306 0, aid 307 0, aid 308 0, aid 309 0, aid 310 0, aid 310 2, aid 311 0, aid 312 0, aid 313 0, aid 314 0, aid 315 0, aid 316 0, aid 317 0, aid 318 0, aid 319 0, aid 320 0, aid 321 0, aid 322 0, aid 323 0, aid 324 0, aid 325 0, aid 326 0, aid 327 0, aid 328 0, aid 329 0, aid 330 0, aid 331 0, aid 332 0, aid 333 0, aid 334 0, aid 335 0, aid 336 0, aid 337 0, aid 338 0, aid 339 0, aid 340 0, aid 341 0, aid 342 0, aid 343 0, aid 344 0, aid 345 0, aid 346 0, aid 347 0, aid 348 0, aid 349 0, aid 350 0, aid 351 0, aid 352 0, aid 353 0, aid 354 0, aid 355 0, aid 356 0, aid 357 0, aid 358 0, aid 359 0, aid 360 0, aid 361 0, aid 362 0, aid 363 0, aid 364 0, aid 365 0, aid 366 0, aid 367 0, aid 368 0, aid 369 0, aid 370 0, aid 371 0, aid 372 0, aid 373 0, aid 374 0, aid 375 0, aid 376 0, aid 377 0, aid 378 0, aid 379 0, aid 380 0, aid 381 0, aid 381 2, aid 381 3, aid 381 4, aid 381 5, aid 381 6, aid 381 7, aid 381 8, aid 382 0, aid 383 0, aid 384 0, aid 385 0, aid 386 0, aid 387 0, aid 388 0, aid 389 0, aid 390 0, aid 391 0, aid 392 0, aid 393 0, aid 394 0, aid 395 0, aid 396 0, aid 397 0, aid 398 0, aid 399 0, aid 400 0, aid 403 0, aid 404 0, aid 405 0]
 
@@ -1533,6 +2587,4 @@ def minsoRefsOk : Bool := minsoRefs.all (refOkIn minsoArticles minsoParaCounts m
 theorem minso_refs_ok : minsoRefsOk = true := by native_decide
 theorem minso_dangling_refs_not_ok : minsoDanglingRefs.all (fun r => !(refOkIn minsoArticles minsoParaCounts minsoItemCounts r)) = true := by native_decide
 theorem minso_refs_count : minsoRefs.length = 1 := by native_decide
-
--- 構造データがなくLean証明対象外の外部参照: 112件
 

@@ -34,6 +34,9 @@ def load_external_laws(paths: List[Path]) -> Dict[str, ExternalLaw]:
         if not law.name:
             law.name = path.stem
         laws[law.name] = law
+        # 略称 (入管法など) でも引けるようにする
+        for alias in data.get("aliases", []) or []:
+            laws[str(alias)] = law
     return laws
 
 
@@ -72,7 +75,10 @@ def cmd_generate(args: argparse.Namespace) -> int:
     print(f"main articles: {report['law']['main_articles']}")
     print(f"internal refs: {counts['internal_refs']} (dangling: {dangling['count']})")
     print(f"external refs: {counts['external_refs']}")
-    print(f"relative refs: {counts['relative_refs']} {report['relative_counts']}")
+    print(
+        f"relative refs: {counts['relative_refs']} {report['relative_counts']} "
+        f"(resolved, dangling: {report['relative_dangling']['count']})"
+    )
     print(f"supplement blocks: {counts['supplement_blocks']}")
     for block in report["supplements"]:
         print(

@@ -96,3 +96,22 @@ theorem refs_count : refs.length = 1 := by native_decide
 theorem dangling_refs_count : danglingRefs.length = 0 := by native_decide
 theorem articles_count : articles.length = 103 := by native_decide
 
+def relativeRefs : List Ref := [
+  mkRef 5 0 1 4 0 1 0,
+  mkRef 9 0 2 9 0 1 0,
+  mkRef 54 0 3 54 0 2 0,
+  mkRef 59 0 3 59 0 2 0,
+  mkRef 61 0 1 60 0 2 0,
+  mkRef 79 0 3 79 0 2 0,
+  mkRef 96 0 2 96 0 1 0,
+  mkRef 100 0 2 100 0 1 0,
+]
+
+def relativeDanglingRefs : List Ref := [
+]
+
+theorem relative_refs_ok : relativeRefs.all refOk = true := by native_decide
+theorem relative_dangling_refs_not_ok : relativeDanglingRefs.all (fun r => !(refOk r)) = true := by native_decide
+theorem relative_refs_count : relativeRefs.length = 8 := by native_decide
+theorem relative_dangling_refs_count : relativeDanglingRefs.length = 0 := by native_decide
+

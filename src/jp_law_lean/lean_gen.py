@@ -217,6 +217,23 @@ def generate_lean(
     )
     lines.append("")
 
+    relative_refs: List[Dict[str, object]] = list(report.get("relative_refs", []))
+    rel_ok = [ref for ref in relative_refs if ref.get("exists", True)]
+    rel_dangling = [ref for ref in relative_refs if not ref.get("exists", True)]
+    _append_ref_list(lines, "relativeRefs", rel_ok)
+    _append_ref_list(lines, "relativeDanglingRefs", rel_dangling)
+    lines.append("theorem relative_refs_ok : relativeRefs.all refOk = true := by native_decide")
+    lines.append(
+        "theorem relative_dangling_refs_not_ok : relativeDanglingRefs.all (fun r => !(refOk r)) = true := by native_decide"
+    )
+    lines.append(
+        f"theorem relative_refs_count : relativeRefs.length = {len(rel_ok)} := by native_decide"
+    )
+    lines.append(
+        f"theorem relative_dangling_refs_count : relativeDanglingRefs.length = {len(rel_dangling)} := by native_decide"
+    )
+    lines.append("")
+
     for law_name, law_refs in sorted(
         external_groups.items(), key=lambda item: identifiers[item[0]]
     ):

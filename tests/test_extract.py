@@ -74,7 +74,10 @@ class ScopeRegressionTest(unittest.TestCase):
         from jp_law_lean.parse import Article, Paragraph
 
         article = Article(num=1, branch=0, paragraphs=[Paragraph(num=1, text=text, item_count=0)])
-        return extract_sentence(text, article, 1, ["民法", "刑法", "刑事訴訟法"])
+        internal, external, relative, _frame = extract_sentence(
+            text, article, 1, ["民法", "刑法", "刑事訴訟法"]
+        )
+        return internal, external, relative
 
     def test_law_name_ending_in_horitsu_is_external(self):
         # 「…に関する法律（…法律第…号）」型の引用は外部参照として切り分ける
@@ -97,6 +100,40 @@ class ScopeRegressionTest(unittest.TestCase):
         internal, external, _ = self._refs(text)
         self.assertEqual([ref["dst"] for ref in external], [11])
         self.assertEqual([ref["dst"] for ref in internal], [342])
+
+    def test_dojo_refers_to_last_enumerated_article(self):
+        # 民訴73条2項型: 列挙の最後の条が「同条」の先行詞になり、間の「前項」に潰されない
+        from jp_law_lean.extract import extract_sentence
+        from jp_law_lean.parse import Article, Paragraph
+
+        text = "第六十一条から第六十六条まで及び第七十一条第八項の規定は前項の申立てについて、同条第二項の規定は前項の申立てについて準用する"
+        article = Article(num=73, branch=0, paragraphs=[Paragraph(num=2, text=text, item_count=0)])
+        _, _, relative, _ = extract_sentence(text, article, 2, [])
+        dojo = [ref for ref in relative if ref["type"] == "同条"]
+        self.assertEqual([(ref["dst"], ref["para"]) for ref in dojo], [(71, 2)])
+
+    def test_doko_follows_zenko_resolution(self):
+        # 商法23条2項型: 「前項の規定に違反して同項第二号」の同項は前項を指す
+        from jp_law_lean.extract import extract_sentence
+        from jp_law_lean.parse import Article, Paragraph
+
+        text = "支配人が前項の規定に違反して同項第二号に掲げる行為をしたときは"
+        article = Article(num=23, branch=0, paragraphs=[Paragraph(num=2, text=text, item_count=0)])
+        _, _, relative, _ = extract_sentence(text, article, 2, [])
+        doko = [ref for ref in relative if ref["type"] == "同項"]
+        self.assertEqual([(ref["dst"], ref["para"], ref["item"]) for ref in doko], [(23, 1, 2)])
+
+    def test_relative_in_quote_uses_quote_frame(self):
+        # 刑訴224条型: 「第207条の2第2項中『前条第五項』」の前条は207条を指す
+        from jp_law_lean.extract import extract_sentence
+        from jp_law_lean.parse import Article, Paragraph
+
+        text = "第二百七条の二第二項中「前条第五項本文の規定に違反して」とあるのは"
+        article = Article(num=224, branch=0, paragraphs=[Paragraph(num=3, text=text, item_count=0)])
+        order = [(207, 0), (207, 2), (224, 0)]
+        _, _, relative, _ = extract_sentence(text, article, 3, [], own_order=order)
+        zenjo = [ref for ref in relative if ref["type"] == "前条"]
+        self.assertEqual([(ref["dst"], ref["para"]) for ref in zenjo], [(207, 5)])
 
 
 if __name__ == "__main__":
