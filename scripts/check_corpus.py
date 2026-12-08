@@ -46,7 +46,7 @@ def structure_of(law_data: dict) -> dict:
 def build_index() -> dict:
     index = {}
     files = sorted(CORPUS.glob("*.json"))
-    files = [f for f in files if f.name not in ("structure-index.json",)]
+    files = [f for f in files if f.name not in ("structure-index.json", "fallback-revisions.json")]
     for i, path in enumerate(files, 1):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -108,7 +108,7 @@ def main() -> int:
 
     law_files = sorted(
         f for f in CORPUS.glob("*.json")
-        if f.name not in ("structure-index.json",)
+        if f.name not in ("structure-index.json", "fallback-revisions.json")
     )
     if args.limit:
         law_files = law_files[: args.limit]
