@@ -143,10 +143,11 @@ class LawStructure:
 
     @property
     def para_counts(self) -> Dict[Tuple[int, int], int]:
-        return {
-            article.key: len(article.paragraphs)
-            for article in self.main_articles
-        }
+        # 第X条のYのZ (孫枝番) は (条, 枝番) に潰れるため、先勝ちで本体を残す
+        counts: Dict[Tuple[int, int], int] = {}
+        for article in self.main_articles:
+            counts.setdefault(article.key, len(article.paragraphs))
+        return counts
 
     @property
     def item_counts(self) -> Dict[Tuple[int, int, int], int]:
@@ -278,7 +279,7 @@ def parse_external_law(data: Dict[str, Any], source_name: str = "") -> ExternalL
     for entry in data.get("articles", []) or []:
         num, branch = parse_article_num(entry.get("num", ""))
         paras = [int(count) for count in entry.get("paras", []) or []]
-        articles[(num, branch)] = paras
+        articles.setdefault((num, branch), paras)
     return ExternalLaw(
         name=str(data.get("title", "")),
         law_id=str(data.get("law_id", "")),

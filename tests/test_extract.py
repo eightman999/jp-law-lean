@@ -138,3 +138,63 @@ class ScopeRegressionTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+from jp_law_lean.parse import Article, Paragraph
+
+
+class AliasAndLintTest(unittest.TestCase):
+    """政令等の略称 (法) と法案リントの回帰テスト。"""
+
+    def test_alias_reference_becomes_external(self):
+        from jp_law_lean.extract import extract_sentence
+        article = Article(num=1, branch=0, paragraphs=[])
+        internal, external, relative, _ = extract_sentence(
+            "法第五十九条第四項の規定によるものとする。",
+            article, 1, ["会社法"], alias_map={"法": "会社法"},
+        )
+        self.assertEqual(internal, [])
+        self.assertEqual(len(external), 1)
+        self.assertEqual(external[0]["ext"], "会社法")
+        self.assertEqual(external[0]["dst"], 59)
+        self.assertEqual(external[0]["para"], 4)
+
+    def test_alias_not_fired_inside_law_name(self):
+        from jp_law_lean.extract import extract_sentence
+        article = Article(num=1, branch=0, paragraphs=[])
+        internal, external, relative, _ = extract_sentence(
+            "金融商品取引法第二十五条第一項に規定する届出書とする。",
+            article, 1, ["会社法", "金融商品取引法"], alias_map={"法": "会社法"},
+        )
+        self.assertEqual(len(external), 1)
+        self.assertEqual(external[0]["ext"], "金融商品取引法")
+
+    def test_alias_definition_detection(self):
+        from jp_law_lean.extract import find_alias_definitions
+        article = Article(num=1, branch=0, paragraphs=[
+            Paragraph(num=1, text="会社法（平成十七年法律第八十六号。以下「法」という。）第二条に規定する。", item_count=0),
+        ])
+        alias_map = find_alias_definitions([article], ["会社法"])
+        self.assertEqual(alias_map.get("法"), "会社法")
+
+    def test_bill_lint_subst_and_add(self):
+        from jp_law_lean.lint import BillLinter
+        from jp_law_lean.parse import LawStructure
+        base_article = Article(num=93, branch=0, paragraphs=[
+            Paragraph(num=1, text="その他テスト文である。", item_count=0),
+            Paragraph(num=2, text="第二項の文。", item_count=0),
+            Paragraph(num=3, text="その他を含む第三項。", item_count=0),
+        ])
+        structure = LawStructure(
+            articles=[base_article],
+            main_articles=[base_article], supplements=[],
+            title="テスト法", law_id="x",
+        )
+        linter = BillLinter(structure)
+        result = linter.lint_part(
+            "第九十三条第三項中「その他」を「、その他」に改め、同条に次の二項を加える。"
+        )
+        self.assertEqual(result.failures, [])
+        self.assertEqual(result.total, 2)
+        bad = linter.lint_part("第九十三条第三項中「存在しない文言」を「x」に改める。")
+        self.assertEqual(len(bad.failures), 1)

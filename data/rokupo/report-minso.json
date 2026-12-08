@@ -16844,8 +16844,8 @@
    "articles": 8,
    "paragraphs": 8,
    "items": 0,
-   "internal_refs": 14,
-   "external_refs": 7,
+   "internal_refs": 12,
+   "external_refs": 9,
    "relative_refs": 0,
    "relative_counts": {}
   },
@@ -16904,10 +16904,11 @@
    "articles": 3,
    "paragraphs": 4,
    "items": 0,
-   "internal_refs": 27,
-   "external_refs": 12,
-   "relative_refs": 1,
+   "internal_refs": 28,
+   "external_refs": 10,
+   "relative_refs": 2,
    "relative_counts": {
+    "同条": 1,
     "同項": 1
    }
   },
@@ -16966,8 +16967,8 @@
    "articles": 4,
    "paragraphs": 4,
    "items": 0,
-   "internal_refs": 38,
-   "external_refs": 22,
+   "internal_refs": 40,
+   "external_refs": 20,
    "relative_refs": 4,
    "relative_counts": {
     "次条": 1,
@@ -17006,8 +17007,8 @@
    "articles": 2,
    "paragraphs": 2,
    "items": 1,
-   "internal_refs": 2,
-   "external_refs": 1,
+   "internal_refs": 3,
+   "external_refs": 0,
    "relative_refs": 0,
    "relative_counts": {}
   },
@@ -17018,10 +17019,11 @@
    "articles": 27,
    "paragraphs": 32,
    "items": 4,
-   "internal_refs": 121,
-   "external_refs": 113,
-   "relative_refs": 2,
+   "internal_refs": 127,
+   "external_refs": 106,
+   "relative_refs": 3,
    "relative_counts": {
+    "同条": 1,
     "前条": 1,
     "次条": 1
    }
@@ -17033,8 +17035,8 @@
    "articles": 2,
    "paragraphs": 2,
    "items": 3,
-   "internal_refs": 65,
-   "external_refs": 27,
+   "internal_refs": 71,
+   "external_refs": 21,
    "relative_refs": 2,
    "relative_counts": {
     "同条": 1,
@@ -17060,8 +17062,8 @@
    "articles": 2,
    "paragraphs": 2,
    "items": 3,
-   "internal_refs": 35,
-   "external_refs": 30,
+   "internal_refs": 40,
+   "external_refs": 25,
    "relative_refs": 2,
    "relative_counts": {
     "次条": 2

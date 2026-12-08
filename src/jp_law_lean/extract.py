@@ -24,7 +24,7 @@ LAW_CHARS = r"一-龥ァ-ヶー"
 # その場合は名前にひらがな (による、に関する等) が入るため、文字種を広げて受ける。
 FULL_NAME_CHARS = r"一-龥ァ-ヶーぁ-ん"
 FULL_LAW_CITE_RE = re.compile(
-    rf"([{FULL_NAME_CHARS}]{{1,60}}法律|[{LAW_CHARS}]{{1,40}}法)（[^）]*法律第[^）]*号[^）]*）"
+    rf"([{FULL_NAME_CHARS}]{{1,60}}法律|[{LAW_CHARS}]{{1,40}}法|[{LAW_CHARS}]{{1,40}}規則)（[^）]*(?:法律|政令|府令|省令|規則)第[^）]*号[^）]*）"
 )
 BARE_LAW_CITE_RE = re.compile(rf"([{LAW_CHARS}]{{1,40}}法)(?=第)")
 IGNORED_LAW_NAMES = {"法", "法律", "この法律"}
@@ -37,22 +37,118 @@ def _canonical_law_name(raw_name: str, known_names: Sequence[str]) -> str:
     for name in sorted(known_names, key=len, reverse=True):
         if raw_name == name or raw_name.endswith(name):
             return name
+    if re.search(r"第|条|項|号|編|章|節", raw_name):
+        return ""  # 列挙の断片を取り込んだものは法名ではない
+    return raw_name
+    if re.search(r"第|条|項|号|編|章|節", raw_name):
+        return ""  # 列挙の断片を取り込んだものは法名ではない
+    
+    for name in sorted(known_names, key=len, reverse=True):
+        if raw_name == name or raw_name.endswith(name):
+            return name
     return raw_name
 
 
-def _external_scopes(sentence: str, known_names: Sequence[str]) -> List[Tuple[int, str]]:
+def _external_scopes(
+    sentence: str,
+    known_names: Sequence[str],
+    alias_map: Optional[Dict[str, str]] = None,
+) -> List[Tuple[int, str]]:
     """文の中で外部法令スコープが始まる位置と法名を返す。"""
     scopes: List[Tuple[int, str]] = []
     for match in FULL_LAW_CITE_RE.finditer(sentence):
         name = _canonical_law_name(match.group(1), known_names)
-        if name not in IGNORED_LAW_NAMES:
+        if name and name not in IGNORED_LAW_NAMES:
             scopes.append((match.end(), name))
     for match in BARE_LAW_CITE_RE.finditer(sentence):
         name = _canonical_law_name(match.group(1), known_names)
-        if name not in IGNORED_LAW_NAMES:
+        if name and name not in IGNORED_LAW_NAMES:
             scopes.append((match.end(1), name))
+    # 既知の「…法律」名の素の引用 (番号括弧を伴わないもの)
+    for match in re.finditer(rf"([{FULL_NAME_CHARS}]{{2,60}}法律)(?=第)", sentence):
+        name = _canonical_law_name(match.group(1), known_names)
+        if name and name in known_names:
+            scopes.append((match.end(1), name))
+    # 既知の規則名 (会社計算規則など) の素の引用
+    for match in re.finditer(rf"([{LAW_CHARS}]{{2,40}}規則)(?=第)", sentence):
+        name = _canonical_law_name(match.group(1), known_names)
+        if name and name in known_names:
+            scopes.append((match.end(1), name))
+    # 定義文そのものの引用: 「会社法（以下「法」という。）第二条…」「会社法（…号。以下「法」という。）第二条…」
+    for match in re.finditer(
+        rf"([{FULL_NAME_CHARS}]{{1,60}}法律|[{LAW_CHARS}]{{1,40}}法)（[^（）]*以下「.{{1,8}}」という[^）]*）(?=第)",
+        sentence,
+    ):
+        name = _canonical_law_name(match.group(1), known_names)
+        if name and name not in IGNORED_LAW_NAMES and (name in known_names or name.endswith("法律")):
+            scopes.append((match.end(), name))
+    # 「以下「法」という」と定義された略称による引用 (政令・省令で多用される)
+    numeral_chars = set("一二三四五六七八九十百千")
+    for alias, target in (alias_map or {}).items():
+        for match in re.finditer(rf"{re.escape(alias)}(?=第)", sentence):
+            # 法令名の末尾の「法」などを略称と誤認しないための判定:
+            # 直前の漢字列が (a) 空、(b) 漢数字だけ (号の符号)、(c) 2文字までの
+            # 一般語 (場合・事項など) なら略称。既知の法名の一部なら対象外。
+            start = match.start()
+            run_start = start
+            while run_start > 0 and re.match(rf"[{LAW_CHARS}]", sentence[run_start - 1]):
+                run_start -= 1
+            run = sentence[run_start:start]
+            if run == "同":
+                continue  # 同法・同条などの一部
+            elif run and all(char in numeral_chars for char in run):
+                pass
+            elif not run:
+                pass
+            elif _canonical_law_name(run + alias, known_names) in known_names:
+                continue
+            elif re.search(r"第|項|号", run):
+                pass  # 前の参照の続き (同条第一項ハ法第…) の断片
+            elif run and run[-1] in numeral_chars:
+                pass  # 見出し語+号符号の末尾 (縦覧等四十九法第…)
+            elif len(run) <= 3:
+                pass
+            else:
+                continue
+            scopes.append((match.end(), target))
     scopes.sort(key=lambda item: item[0])
     return scopes
+
+
+ALIAS_DEF_RE = re.compile(r"以下「(.{1,8})」という")
+
+
+def find_alias_definitions(
+    articles: Iterable,
+    known_names: Sequence[str] = (),
+) -> Dict[str, str]:
+    """「X法（以下「法」という。）」型の略称定義を文書全体から集める。"""
+    alias_map: Dict[str, str] = {}
+    for article in articles:
+        for paragraph in article.paragraphs:
+            text = paragraph.text
+            for match in ALIAS_DEF_RE.finditer(text):
+                alias = match.group(1)
+                window = text[max(0, match.start() - 80):match.start()]
+                # 窓の中の法名候補を全部集め、既知の法名のうち最長のものを採る
+                candidates = []
+                for cand_match in re.finditer(
+                    rf"([{FULL_NAME_CHARS}]{{2,60}}法律|[{FULL_NAME_CHARS}]{{2,60}}法|[{LAW_CHARS}]{{2,40}}規則)",
+                    window,
+                ):
+                    cand = _canonical_law_name(cand_match.group(1), known_names)
+                    if cand:
+                        candidates.append(cand)
+                known_candidates = [c for c in candidates if c in known_names]
+                if known_candidates:
+                    name = max(known_candidates, key=len)
+                elif candidates:
+                    name = max(candidates, key=len)
+                else:
+                    name = None
+                if name and name not in IGNORED_LAW_NAMES:
+                    alias_map.setdefault(alias, name)
+    return alias_map
 
 
 def _strip_parens(text: str) -> str:
@@ -70,13 +166,25 @@ def _strip_parens(text: str) -> str:
 
 
 _CONNECTOR_WORDS = ["並びに", "若しくは", "もしくは", "及び", "又は", "から", "まで", "の規定"]
-_PARA_CONT_RE = re.compile(rf"第{NUM}[項号編章節款目]")
+_PARA_CONT_RE = re.compile(rf"第{NUM}[項号編章節款目][イロハニホヘトチリヌルヲワカヨタレソツネナラムウヰノオクヤマケフコエテアサキユメミシヱヒモセスン]?(?:\({NUM}\))?|各[項号]")
 
 
 def _is_connector_gap(gap: str) -> bool:
     """2つの参照の間が、列挙の接続表現だけでできているかを返す。"""
+    # 閉じていない括弧の中の句点は文の区切り (新しい節) なのでスコープは切れる。
+    # 閉じた括弧の中の句点は _strip_parens で落ちるので問題ない。
+    if gap.count("（") > gap.count("）"):
+        depth = 0
+        for char in gap:
+            if char == "（":
+                depth += 1
+            elif char == "）":
+                depth = max(0, depth - 1)
+            elif char == "。" and depth > 0:
+                return False
     rest = _strip_parens(gap)
     rest = _PARA_CONT_RE.sub("", rest)
+    rest = re.sub(r"[イロハニホヘトチリヌルヲワカヨタレソツネナラムウヰノオクヤマケフコエテアサキユメミシヱヒモセスン]", "", rest)
     for word in _CONNECTOR_WORDS:
         rest = rest.replace(word, "")
     rest = re.sub(r"[、・\s]", "", rest)
@@ -129,6 +237,7 @@ def extract_sentence(
     own_order: Sequence[Tuple[int, int]] = (),
     external_orders: Optional[Dict[str, List[Tuple[int, int]]]] = None,
     alias_last: Optional[Dict[str, object]] = None,
+    alias_map: Optional[Dict[str, str]] = None,
 ) -> Tuple[List[Dict[str, object]], List[Dict[str, object]], List[Dict[str, object]], Dict[str, object]]:
     """1文から明示参照・外部参照・相対参照を抽出する。
 
@@ -140,7 +249,7 @@ def extract_sentence(
                  "pair_key": (article.num, article.branch), "pair_ext": None,
                  "pair_para": para_num, "pair_set": False}
     external_orders = external_orders or {}
-    scopes = _external_scopes(sentence, known_external_names)
+    scopes = _external_scopes(sentence, known_external_names, alias_map)
     # 「同法」は、同じ条の中で直前に名前が出た法令を指す
     if alias_last is not None:
         resolved_scopes = []
@@ -398,6 +507,7 @@ def extract_from_articles(
 ) -> Dict[str, object]:
     """条のリストから参照を抽出する。検証は呼び出し側で行う。"""
     articles = list(articles)
+    alias_map = find_alias_definitions(articles, known_external_names)
     own_order = [(a.num, a.branch) for a in articles]
     external_orders: Dict[str, List[Tuple[int, int]]] = {}
     if external_laws:
@@ -430,6 +540,7 @@ def extract_from_articles(
                     own_order=own_order,
                     external_orders=external_orders,
                     alias_last=alias_last,
+                    alias_map=alias_map,
                 )
                 internal_refs.extend(internal)
                 external_refs.extend(external)

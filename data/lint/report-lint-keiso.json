@@ -1,0 +1,12 @@
+{
+ "bill": "data/lint/bill-211-41.html",
+ "base_revision": "323AC0000000131_20221101_502AC0000000033",
+ "law_title": "刑事訴訟法",
+ "total_checks": 104,
+ "by_kind": {
+  "subst": 40,
+  "add": 63,
+  "delete_text": 1
+ },
+ "failures": []
+}

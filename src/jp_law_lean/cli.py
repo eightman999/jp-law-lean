@@ -10,6 +10,7 @@ from typing import Dict, List, Optional
 
 from .extract import analyze_structure
 from .lean_gen import generate_lean
+from .lint import BillLinter, bill_html_to_text, extract_toc_text
 from .parse import ExternalLaw, parse_external_law, parse_law
 
 
@@ -89,6 +90,53 @@ def cmd_generate(args: argparse.Namespace) -> int:
     return 0 if dangling["count"] == 0 else 1
 
 
+def cmd_lint(args: argparse.Namespace) -> int:
+    """一部改正法案の改正指示を、改正前の現行法に対して検証する。"""
+    import re as _re
+
+    bill_text = bill_html_to_text(Path(args.bill).read_text(encoding="utf-8"))
+    header_pattern = rf"（{_re.escape(args.law_title)}の一部改正）"
+    headers = [m.start() for m in _re.finditer(r"（[^）]{2,30}の一部改正）", bill_text)]
+    start = None
+    for idx, pos in enumerate(headers):
+        if bill_text[pos:pos + len(args.law_title) + 8].startswith(f"（{args.law_title}"):
+            start = pos
+            end = headers[idx + 1] if idx + 1 < len(headers) else len(bill_text)
+            break
+    if start is None:
+        print(f"part not found for law title: {args.law_title}")
+        return 2
+    part = bill_text[start:end]
+
+    law_data = _read_json(Path(args.base))
+    structure = parse_law(law_data)
+    linter = BillLinter(structure, toc_text=extract_toc_text(law_data))
+    result = linter.lint_part(part)
+
+    report = {
+        "bill": args.bill,
+        "base_revision": law_data.get("revision_info", {}).get("law_revision_id", ""),
+        "law_title": args.law_title,
+        "total_checks": result.total,
+        "by_kind": result.by_kind,
+        "failures": [
+            {"kind": f.kind, "instruction": f.instruction, "reason": f.reason}
+            for f in result.failures
+        ],
+    }
+    if args.report:
+        report_path = Path(args.report)
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        with report_path.open("w", encoding="utf-8") as file:
+            json.dump(report, file, ensure_ascii=False, indent=1)
+            file.write("\n")
+    print(f"instructions checked: {result.total} {result.by_kind}")
+    print(f"failures: {len(result.failures)}")
+    for failure in result.failures:
+        print(f"  FAIL [{failure.kind}] {failure.instruction[:80]} -- {failure.reason}")
+    return 0 if not result.failures else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="jp_law_lean",
@@ -111,6 +159,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="external-*.json の自動読込を無効化する",
     )
     generate.set_defaults(func=cmd_generate)
+
+    lint = subparsers.add_parser("lint", help="一部改正法案の改正指示を検証する")
+    lint.add_argument("--bill", required=True, help="衆議院の法案本文HTML")
+    lint.add_argument("--base", required=True, help="改正前の現行法の法令API v2 JSON")
+    lint.add_argument("--law-title", required=True, help="改正対象の法令名 (例: 刑事訴訟法)")
+    lint.add_argument("--report", default=None, help="リント結果JSONの出力先")
+    lint.set_defaults(func=cmd_lint)
     return parser
 
 

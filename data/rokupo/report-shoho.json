@@ -4551,10 +4551,12 @@
    "articles": 1,
    "paragraphs": 1,
    "items": 2,
-   "internal_refs": 2,
-   "external_refs": 4,
-   "relative_refs": 0,
-   "relative_counts": {}
+   "internal_refs": 3,
+   "external_refs": 1,
+   "relative_refs": 2,
+   "relative_counts": {
+    "同項": 2
+   }
   },
   {
    "index": 33,
@@ -4563,10 +4565,11 @@
    "articles": 3,
    "paragraphs": 3,
    "items": 3,
-   "internal_refs": 26,
-   "external_refs": 32,
-   "relative_refs": 2,
+   "internal_refs": 42,
+   "external_refs": 14,
+   "relative_refs": 4,
    "relative_counts": {
+    "同条": 2,
     "次条": 2
    }
   },
@@ -4652,8 +4655,8 @@
    "articles": 21,
    "paragraphs": 47,
    "items": 0,
-   "internal_refs": 39,
-   "external_refs": 96,
+   "internal_refs": 38,
+   "external_refs": 97,
    "relative_refs": 17,
    "relative_counts": {
     "前項": 6,
@@ -4668,8 +4671,8 @@
    "articles": 8,
    "paragraphs": 11,
    "items": 0,
-   "internal_refs": 10,
-   "external_refs": 11,
+   "internal_refs": 8,
+   "external_refs": 13,
    "relative_refs": 5,
    "relative_counts": {
     "前項": 3,
@@ -4684,11 +4687,10 @@
    "articles": 9,
    "paragraphs": 10,
    "items": 0,
-   "internal_refs": 13,
-   "external_refs": 21,
-   "relative_refs": 2,
+   "internal_refs": 11,
+   "external_refs": 24,
+   "relative_refs": 1,
    "relative_counts": {
-    "同項": 1,
     "前項": 1
    }
   },
@@ -4699,8 +4701,8 @@
    "articles": 7,
    "paragraphs": 15,
    "items": 8,
-   "internal_refs": 15,
-   "external_refs": 56,
+   "internal_refs": 13,
+   "external_refs": 58,
    "relative_refs": 7,
    "relative_counts": {
     "前項": 3,
@@ -4726,8 +4728,8 @@
    "articles": 2,
    "paragraphs": 3,
    "items": 0,
-   "internal_refs": 3,
-   "external_refs": 7,
+   "internal_refs": 2,
+   "external_refs": 8,
    "relative_refs": 2,
    "relative_counts": {
     "前条": 2
@@ -4782,8 +4784,8 @@
    "articles": 5,
    "paragraphs": 25,
    "items": 4,
-   "internal_refs": 87,
-   "external_refs": 61,
+   "internal_refs": 92,
+   "external_refs": 56,
    "relative_refs": 8,
    "relative_counts": {
     "同条": 1,
