@@ -1,0 +1,190 @@
+"""コーパス全法令を、法令相互の参照グラフ全体に対して一括チェックする。
+
+2 パス構成:
+  pass 1: data/corpus/*.json から全法令の構造インデックスを作る
+          (data/corpus/structure-index.json)。
+  pass 2: 法令ごとに参照を抽出し、本文に名前が出る法令だけを外部候補にして
+          照合する。結果は results/per-law/{law_id}.json と
+          results/faults.csv / results/summary.json に出す。
+
+使い方:
+  python3 scripts/check_corpus.py [--limit N] [--skip-index]
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from jp_law_lean.extract import analyze_structure
+from jp_law_lean.parse import ExternalLaw, parse_law
+
+ROOT = Path(__file__).resolve().parents[1]
+CORPUS = ROOT / "data" / "corpus"
+RESULTS = ROOT / "results"
+
+
+def structure_of(law_data: dict) -> dict:
+    structure = parse_law(law_data)
+    articles = []
+    for art in structure.main_articles:
+        paras = {str(p.num): {"items": p.item_count} for p in art.paragraphs}
+        articles.append({"num": art.num, "branch": art.branch, "paras": paras})
+    return {
+        "title": structure.title,
+        "law_id": structure.law_id,
+        "articles": articles,
+    }
+
+
+def build_index() -> dict:
+    index = {}
+    files = sorted(CORPUS.glob("*.json"))
+    files = [f for f in files if f.name not in ("structure-index.json",)]
+    for i, path in enumerate(files, 1):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            entry = structure_of(data)
+        except Exception as e:
+            print(f"index skip {path.name}: {e}", flush=True)
+            continue
+        if entry["law_id"]:
+            index[entry["law_id"]] = entry
+        if i % 500 == 0:
+            print(f"index progress: {i}/{len(files)}", flush=True)
+    (CORPUS / "structure-index.json").write_text(
+        json.dumps(index, ensure_ascii=False), encoding="utf-8"
+    )
+    return index
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--skip-index", action="store_true")
+    args = ap.parse_args()
+
+    if args.skip_index:
+        index = json.loads((CORPUS / "structure-index.json").read_text(encoding="utf-8"))
+    else:
+        index = build_index()
+    print(f"index: {len(index)} laws", flush=True)
+
+    # 法令名 -> ExternalLaw (遅延構築) と、本文走査用の名前 alternation
+    by_title = {}
+    for law_id, entry in index.items():
+        by_title.setdefault(entry["title"], entry)
+    titles = sorted((t for t in by_title if t), key=len, reverse=True)
+    title_pattern = re.compile("|".join(re.escape(t) for t in titles))
+
+    ext_cache: dict = {}
+
+    def external_law_for(title: str) -> ExternalLaw:
+        if title not in ext_cache:
+            entry = by_title[title]
+            articles = {}
+            for art in entry["articles"]:
+                paras = {int(n): info["items"] for n, info in art["paras"].items()}
+                items = [paras.get(n, 0) for n in range(1, max(paras, default=0) + 1)]
+                articles[(art["num"], art["branch"])] = items
+            ext_cache[title] = ExternalLaw(
+                name=entry["title"], law_id=entry["law_id"], law_num="",
+                articles=articles,
+            )
+        return ext_cache[title]
+
+    per_law_dir = RESULTS / "per-law"
+    per_law_dir.mkdir(parents=True, exist_ok=True)
+    faults = []
+    summary = {"laws": 0, "articles": 0, "internal": 0, "relative": 0,
+               "external": 0, "external_checked": 0, "external_bad": 0,
+               "dangling_internal": 0, "dangling_relative": 0}
+
+    law_files = sorted(
+        f for f in CORPUS.glob("*.json")
+        if f.name not in ("structure-index.json",)
+    )
+    if args.limit:
+        law_files = law_files[: args.limit]
+
+    started = time.time()
+    for i, path in enumerate(law_files, 1):
+        out_path = per_law_dir / f"{path.stem}.json"
+        if out_path.exists():
+            report = json.loads(out_path.read_text(encoding="utf-8"))
+        else:
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+                structure = parse_law(data)
+            except Exception as e:
+                print(f"check skip {path.name}: {e}", flush=True)
+                continue
+            full_text = "".join(
+                p.text for a in structure.main_articles for p in a.paragraphs
+            )
+            mentioned = set(title_pattern.findall(full_text))
+            mentioned.discard(structure.title)
+            external_laws = {t: external_law_for(t) for t in mentioned}
+            report_full = analyze_structure(structure, external_laws)
+            report = {
+                "law_id": structure.law_id,
+                "title": structure.title,
+                "articles": len(structure.main_articles),
+                "counts": report_full["counts"],
+                "dangling": report_full["dangling"],
+                "relative_dangling": report_full["relative_dangling"],
+                "external_bad": [
+                    e for e in report_full["externals"] if e.get("exists") is False
+                ],
+                "external_unchecked": sum(
+                    1 for e in report_full["externals"] if e.get("exists") is None
+                ),
+            }
+            out_path.write_text(json.dumps(report, ensure_ascii=False), encoding="utf-8")
+
+        summary["laws"] += 1
+        summary["articles"] += report["articles"]
+        c = report["counts"]
+        summary["internal"] += c["internal_refs"]
+        summary["relative"] += c["relative_refs"]
+        summary["external"] += c["external_refs"]
+        summary["external_checked"] += c["external_refs"] - report["external_unchecked"]
+        summary["external_bad"] += len(report["external_bad"])
+        summary["dangling_internal"] += report["dangling"]["count"]
+        summary["dangling_relative"] += report["relative_dangling"]["count"]
+        for d in (report["dangling"]["article"] + report["dangling"]["paragraph"]
+                  + report["dangling"]["item"]):
+            faults.append({"law": report["title"], "law_id": report["law_id"],
+                           "kind": "internal-dangling", "ref": json.dumps(d, ensure_ascii=False)})
+        for d in (report["relative_dangling"]["article"]
+                  + report["relative_dangling"]["paragraph"]
+                  + report["relative_dangling"]["item"]):
+            faults.append({"law": report["title"], "law_id": report["law_id"],
+                           "kind": "relative-dangling", "ref": json.dumps(d, ensure_ascii=False)})
+        for e in report["external_bad"]:
+            faults.append({"law": report["title"], "law_id": report["law_id"],
+                           "kind": "external-bad", "ref": json.dumps(e, ensure_ascii=False)})
+        if i % 100 == 0:
+            elapsed = time.time() - started
+            print(f"check progress: {i}/{len(law_files)} elapsed={elapsed:.0f}s", flush=True)
+
+    (RESULTS / "summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+    with (RESULTS / "faults.csv").open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["law", "law_id", "kind", "ref"])
+        writer.writeheader()
+        writer.writerows(faults)
+    print(json.dumps(summary, ensure_ascii=False), flush=True)
+    print(f"faults: {len(faults)}", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

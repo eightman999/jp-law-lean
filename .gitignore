@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+data/corpus/*.json
+results/per-law/
+data/corpus/fetch-run.log

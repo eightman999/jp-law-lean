@@ -1,0 +1,11 @@
+{
+ "laws": 40,
+ "articles": 1932,
+ "internal": 990,
+ "relative": 805,
+ "external": 252,
+ "external_checked": 133,
+ "external_bad": 51,
+ "dangling_internal": 48,
+ "dangling_relative": 1
+}
