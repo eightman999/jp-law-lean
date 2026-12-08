@@ -1,0 +1,241 @@
+"""抽出済みの参照構造から Lean 4 ファイルを生成する。"""
+
+from __future__ import annotations
+
+import re
+from typing import Dict, Iterable, List, Tuple
+
+from .parse import ExternalLaw, LawStructure
+
+
+def sanitize_identifier(value: str, fallback: str = "external") -> str:
+    """Leanの識別子に使えるASCII小文字名前を作る。"""
+    value = re.sub(r"[^A-Za-z0-9_]", "_", value)
+    value = re.sub(r"_+", "_", value).strip("_").lower()
+    if not value:
+        value = fallback
+    if value[0].isdigit():
+        value = "law_" + value
+    return value
+
+
+def external_identifiers(external_laws: Dict[str, ExternalLaw]) -> Dict[str, str]:
+    """外部法令名から生成するLean側の接頭辞を決める。"""
+    result: Dict[str, str] = {}
+    used = set()
+    for index, (name, law) in enumerate(external_laws.items(), 1):
+        base = sanitize_identifier(law.source_name, fallback=f"external{index}")
+        candidate = base
+        suffix = 2
+        while candidate in used:
+            candidate = f"{base}_{suffix}"
+            suffix += 1
+        used.add(candidate)
+        result[name] = candidate
+    return result
+
+
+def _article_literal(key: Tuple[int, int]) -> str:
+    return f"aid {key[0]} {key[1]}"
+
+
+def _append_structure_tables(
+    lines: List[str],
+    articles: Iterable[Tuple[int, int]],
+    para_counts: Dict[Tuple[int, int], int],
+    item_counts: Dict[Tuple[int, int, int], int],
+    prefix: str = "",
+) -> None:
+    articles = list(articles)
+    article_name = f"{prefix}Articles" if prefix else "articles"
+    para_name = f"{prefix}ParaCounts" if prefix else "paraCounts"
+    item_name = f"{prefix}ItemCounts" if prefix else "itemCounts"
+
+    lines.append(
+        f"def {article_name} : List ArticleId := ["
+        + ", ".join(_article_literal(key) for key in articles)
+        + "]"
+    )
+    lines.append("")
+    para_literals = [
+        f"pc {num} {branch} {para_counts[(num, branch)]}"
+        for num, branch in articles
+    ]
+    lines.append(f"def {para_name} : List ParaCount := [" + ", ".join(para_literals) + "]")
+    lines.append("")
+    item_literals = []
+    for num, branch in articles:
+        for (item_num, item_branch, para), count in item_counts.items():
+            if (item_num, item_branch) == (num, branch) and count > 0:
+                item_literals.append(f"ic {num} {branch} {para} {count}")
+    lines.append(f"def {item_name} : List ItemCount := [" + ", ".join(item_literals) + "]")
+    lines.append("")
+
+
+def _ref_literal(ref: Dict[str, object]) -> str:
+    return (
+        "mkRef "
+        f"{int(ref['src'])} {int(ref.get('src_branch', 0))} {int(ref['para_src'])} "
+        f"{int(ref['dst'])} {int(ref.get('dst_branch', 0))} "
+        f"{int(ref['para'])} {int(ref['item'])}"
+    )
+
+
+def _append_ref_list(
+    lines: List[str],
+    name: str,
+    refs: List[Dict[str, object]],
+) -> None:
+    lines.append(f"def {name} : List Ref := [")
+    for ref in refs:
+        lines.append(f"  {_ref_literal(ref)},")
+    lines.append("]")
+    lines.append("")
+
+
+def generate_lean(
+    structure: LawStructure,
+    report: Dict[str, object],
+    external_laws: Dict[str, ExternalLaw],
+) -> str:
+    """Boolチェッカとnative_decideによるLeanファイル本文を返す。"""
+    refs: List[Dict[str, object]] = list(report.get("refs", []))
+    externals: List[Dict[str, object]] = list(report.get("externals", []))
+    identifiers = external_identifiers(external_laws)
+
+    external_groups: Dict[str, List[Dict[str, object]]] = {}
+    for ref in externals:
+        law_name = str(ref.get("ext") or "")
+        if law_name in external_laws:
+            external_groups.setdefault(law_name, []).append(ref)
+
+    lines: List[str] = []
+    lines.append("set_option maxRecDepth 10000")
+    title = structure.title or "対象法令"
+    lines.append(f"-- {title} 本則の参照構造 - 自動生成")
+    if structure.law_id:
+        lines.append(f"-- law_id: {structure.law_id}")
+    if structure.revision_id:
+        lines.append(f"-- revision: {structure.revision_id}")
+    lines.append("-- 相対参照・附則・準用の意味論は証明対象外")
+    lines.append("")
+    lines.append("structure ArticleId where")
+    lines.append("  num : Nat")
+    lines.append("  branch : Nat  -- 0 = 枝番なし")
+    lines.append("  deriving Repr, DecidableEq")
+    lines.append("")
+    lines.append("structure ParaCount where")
+    lines.append("  article : ArticleId")
+    lines.append("  count : Nat")
+    lines.append("  deriving Repr, DecidableEq")
+    lines.append("")
+    lines.append("structure ItemCount where")
+    lines.append("  article : ArticleId")
+    lines.append("  para : Nat")
+    lines.append("  count : Nat")
+    lines.append("  deriving Repr, DecidableEq")
+    lines.append("")
+    lines.append("structure Ref where")
+    lines.append("  src : ArticleId")
+    lines.append("  srcPara : Nat")
+    lines.append("  dst : ArticleId")
+    lines.append("  dstPara : Nat  -- 0 = 項の指定なし")
+    lines.append("  dstItem : Nat  -- 0 = 号の指定なし")
+    lines.append("  deriving Repr, DecidableEq")
+    lines.append("")
+    lines.append("def aid (num branch : Nat) : ArticleId :=")
+    lines.append("  { num := num, branch := branch }")
+    lines.append("")
+    lines.append("def pc (num branch count : Nat) : ParaCount :=")
+    lines.append("  { article := aid num branch, count := count }")
+    lines.append("")
+    lines.append("def ic (num branch para count : Nat) : ItemCount :=")
+    lines.append("  { article := aid num branch, para := para, count := count }")
+    lines.append("")
+    lines.append("def mkRef (srcNum srcBranch srcPara dstNum dstBranch dstPara dstItem : Nat) : Ref :=")
+    lines.append("  { src := aid srcNum srcBranch,")
+    lines.append("    srcPara := srcPara,")
+    lines.append("    dst := aid dstNum dstBranch,")
+    lines.append("    dstPara := dstPara,")
+    lines.append("    dstItem := dstItem }")
+    lines.append("")
+    lines.append("def sameArticle (a b : ArticleId) : Bool :=")
+    lines.append("  a.num == b.num && a.branch == b.branch")
+    lines.append("")
+    lines.append("def hasArticle (arts : List ArticleId) (article : ArticleId) : Bool :=")
+    lines.append("  arts.any (fun entry => sameArticle entry article)")
+    lines.append("")
+    lines.append("def lookupParaCount (counts : List ParaCount) (article : ArticleId) : Option Nat :=")
+    lines.append("  match counts.find? (fun entry => sameArticle entry.article article) with")
+    lines.append("  | some entry => some entry.count")
+    lines.append("  | none => none")
+    lines.append("")
+    lines.append("def paraExists (counts : List ParaCount) (article : ArticleId) (para : Nat) : Bool :=")
+    lines.append("  (para == 0) ||")
+    lines.append("    (match lookupParaCount counts article with")
+    lines.append("      | some count => Nat.ble para count")
+    lines.append("      | none => false)")
+    lines.append("")
+    lines.append("def itemExists (counts : List ItemCount) (article : ArticleId) (para item : Nat) : Bool :=")
+    lines.append("  (item == 0) ||")
+    lines.append("    counts.any (fun entry =>")
+    lines.append("      sameArticle entry.article article &&")
+    lines.append("      ((para == 0) || (entry.para == para)) &&")
+    lines.append("      Nat.ble item entry.count)")
+    lines.append("")
+    lines.append("def refOkIn (arts : List ArticleId) (paras : List ParaCount) (items : List ItemCount) (r : Ref) : Bool :=")
+    lines.append("  hasArticle arts r.dst &&")
+    lines.append("  paraExists paras r.dst r.dstPara &&")
+    lines.append("  itemExists items r.dst r.dstPara r.dstItem")
+    lines.append("")
+
+    _append_structure_tables(
+        lines,
+        structure.article_keys,
+        structure.para_counts,
+        structure.item_counts,
+    )
+    _append_ref_list(lines, "refs", refs)
+
+    lines.append("def refOk (r : Ref) : Bool := refOkIn articles paraCounts itemCounts r")
+    lines.append("")
+    lines.append("def allRefsOk : Bool := refs.all refOk")
+    lines.append("")
+    lines.append("theorem all_refs_ok : allRefsOk = true := by native_decide")
+    lines.append(f"theorem refs_count : refs.length = {len(refs)} := by native_decide")
+    lines.append(
+        f"theorem articles_count : articles.length = {len(structure.article_keys)} := by native_decide"
+    )
+    lines.append("")
+
+    for law_name, law_refs in sorted(
+        external_groups.items(), key=lambda item: identifiers[item[0]]
+    ):
+        prefix = identifiers[law_name]
+        law = external_laws[law_name]
+        lines.append(f"-- 外部参照: {law_name} ({law.law_num})")
+        _append_structure_tables(
+            lines,
+            law.article_keys,
+            law.para_counts,
+            law.item_counts,
+            prefix=prefix,
+        )
+        refs_name = f"{prefix}Refs"
+        ok_name = f"{prefix}RefsOk"
+        _append_ref_list(lines, refs_name, law_refs)
+        lines.append(
+            f"def {ok_name} : Bool := {refs_name}.all (refOkIn {prefix}Articles {prefix}ParaCounts {prefix}ItemCounts)"
+        )
+        lines.append("")
+        lines.append(f"theorem {prefix}_refs_ok : {ok_name} = true := by native_decide")
+        lines.append(
+            f"theorem {prefix}_refs_count : {refs_name}.length = {len(law_refs)} := by native_decide"
+        )
+        lines.append("")
+
+    unchecked = [ref for ref in externals if str(ref.get("ext") or "") not in external_laws]
+    if unchecked:
+        lines.append(f"-- 構造データがなくLean証明対象外の外部参照: {len(unchecked)}件")
+        lines.append("")
+    return "\n".join(lines) + "\n"

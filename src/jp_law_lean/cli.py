@@ -1,0 +1,118 @@
+"""jp-law-lean のコマンドラインインターフェース。"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import sys
+from typing import Dict, List, Optional
+
+from .extract import analyze_structure
+from .lean_gen import generate_lean
+from .parse import ExternalLaw, parse_external_law, parse_law
+
+
+def _read_json(path: Path) -> dict:
+    with path.open("r", encoding="utf-8") as file:
+        return json.load(file)
+
+
+def _external_source_name(path: Path) -> str:
+    stem = path.stem
+    if stem.startswith("external-"):
+        stem = stem[len("external-") :]
+    return stem
+
+
+def load_external_laws(paths: List[Path]) -> Dict[str, ExternalLaw]:
+    """外部法令の構造JSONを法名をキーに読み込む。"""
+    laws: Dict[str, ExternalLaw] = {}
+    for path in paths:
+        data = _read_json(path)
+        law = parse_external_law(data, source_name=_external_source_name(path))
+        if not law.name:
+            law.name = path.stem
+        laws[law.name] = law
+    return laws
+
+
+def default_external_paths(law_path: Path) -> List[Path]:
+    """対象法令と同じ data ディレクトリにある external-*.json を既定で使う。"""
+    directory = law_path.parent
+    return sorted(directory.glob("external-*.json"))
+
+
+def cmd_generate(args: argparse.Namespace) -> int:
+    law_path = Path(args.law)
+    out_path = Path(args.out)
+    law_data = _read_json(law_path)
+    structure = parse_law(law_data)
+
+    external_paths = [] if args.no_default_externals else default_external_paths(law_path)
+    external_paths.extend(Path(path) for path in args.external)
+    external_paths = list(dict.fromkeys(external_paths))
+    external_laws = load_external_laws(external_paths)
+
+    report = analyze_structure(structure, external_laws)
+    lean_text = generate_lean(structure, report, external_laws)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(lean_text, encoding="utf-8")
+
+    if args.report:
+        report_path = Path(args.report)
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        with report_path.open("w", encoding="utf-8") as file:
+            json.dump(report, file, ensure_ascii=False, indent=1)
+            file.write("\n")
+
+    counts = report["counts"]
+    dangling = report["dangling"]
+    print(f"written: {out_path}")
+    print(f"main articles: {report['law']['main_articles']}")
+    print(f"internal refs: {counts['internal_refs']} (dangling: {dangling['count']})")
+    print(f"external refs: {counts['external_refs']}")
+    print(f"relative refs: {counts['relative_refs']} {report['relative_counts']}")
+    print(f"supplement blocks: {counts['supplement_blocks']}")
+    for block in report["supplements"]:
+        print(
+            "supplement {index}: articles={articles}, paragraphs={paragraphs}, "
+            "items={items}, internal_refs={internal_refs}, "
+            "external_refs={external_refs}, relative_refs={relative_refs}".format(**block)
+        )
+    return 0 if dangling["count"] == 0 else 1
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="jp_law_lean",
+        description="日本の法令JSONから条文参照を抽出し、Lean 4 の存在証明を生成する",
+    )
+    subparsers = parser.add_subparsers(dest="command", required=True)
+    generate = subparsers.add_parser("generate", help="Leanファイルを生成する")
+    generate.add_argument("--law", default="data/law.json", help="法令API v2 JSON")
+    generate.add_argument("--out", default="DenshiShomei.lean", help="出力するLeanファイル")
+    generate.add_argument("--report", default=None, help="抽出レポートJSONの出力先")
+    generate.add_argument(
+        "--external",
+        action="append",
+        default=[],
+        help="外部法令構造JSON。複数指定可。既定では external-*.json を自動読込",
+    )
+    generate.add_argument(
+        "--no-default-externals",
+        action="store_true",
+        help="external-*.json の自動読込を無効化する",
+    )
+    generate.set_defaults(func=cmd_generate)
+    return parser
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    return int(args.func(args))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
