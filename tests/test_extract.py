@@ -305,3 +305,177 @@ class LawVocabularyResolutionTest(unittest.TestCase):
         self.assertEqual(len(external), 1)
         self.assertEqual(external[0]["ext"], "社債、株式等の振替に関する法律")
         self.assertEqual(external[0]["dst"], 58)
+
+
+def _sentence_node(text):
+    return {"tag": "Sentence", "attr": {}, "children": [text]}
+
+
+def _paragraph_node(num, lead, extra_children=None):
+    return {
+        "tag": "Paragraph",
+        "attr": {"Num": str(num)},
+        "children": [
+            {"tag": "ParagraphNum", "attr": {}, "children": [str(num)]},
+            {"tag": "ParagraphSentence", "attr": {}, "children": [_sentence_node(lead)]},
+            *(extra_children or []),
+        ],
+    }
+
+
+def _article_node(num, paragraphs):
+    return {
+        "tag": "Article",
+        "attr": {"Num": str(num)},
+        "children": paragraphs,
+    }
+
+
+def _table_cell(text):
+    return {"tag": "TableColumn", "attr": {}, "children": [_sentence_node(text)]}
+
+
+def _table_row(texts):
+    return {"tag": "TableRow", "attr": {}, "children": [_table_cell(text) for text in texts]}
+
+
+def _reading_table_fixture():
+    table = {
+        "tag": "TableStruct",
+        "attr": {},
+        "children": [
+            {
+                "tag": "Table",
+                "attr": {},
+                "children": [
+                    _table_row(["読み替える規定", "読み替えられる字句", "読み替える字句"]),
+                    _table_row([
+                        "第一条第三号",
+                        "不動産登記法（以下「法」という。）",
+                        "事業性融資の推進等に関する法律第二百二十三条において読み替えて準用する不動産登記法",
+                    ]),
+                    _table_row([
+                        "第一条第四号",
+                        "法第十八条第二号",
+                        "準用不動産登記法第十八条第二号",
+                    ]),
+                    _table_row(["第九十五条の三", "地方自治法第七十四条", "広域連合"]),
+                    _table_row(["第二条", "法第二条", "構造単位テスト令第七条"]),
+                ],
+            }
+        ],
+    }
+    lead = (
+        "不動産登記規則第一条の規定は、企業価値担保権に関する登記について準用する。"
+        "この場合において、次の表の上欄に掲げる同規則の規定中同表の中欄に掲げる字句は、"
+        "それぞれ同表の下欄に掲げる字句に読み替えるものとする。"
+    )
+    return {
+        "law_info": {"law_id": "fixture"},
+        "revision_info": {"law_title": "構造単位テスト令", "law_revision_id": "fixture"},
+        "law_full_text": {
+            "tag": "Law",
+            "attr": {},
+            "children": [
+                {
+                    "tag": "LawBody",
+                    "attr": {},
+                    "children": [
+                        {
+                            "tag": "MainProvision",
+                            "attr": {},
+                            "children": [
+                                _article_node(1, [_paragraph_node(1, "事業性融資の推進等に関する法律（以下「法」という。）第二条に規定する。")]),
+                                _article_node(13, [_paragraph_node(1, lead, [table])]),
+                            ],
+                        }
+                    ],
+                }
+            ],
+        },
+    }
+
+
+class StructuralExtractionTest(unittest.TestCase):
+    """P2: ParagraphSentence / Item / Subitem / TableColumn / Column の構造単位。"""
+
+    @classmethod
+    def setUpClass(cls):
+        from jp_law_lean.parse import ExternalLaw
+
+        cls.structure = parse_law(_reading_table_fixture())
+        cls.external_laws = {
+            "不動産登記規則": ExternalLaw("不動産登記規則", "x1", "", {(1, 0): [5], (2, 0): [5]}),
+            "不動産登記法": ExternalLaw("不動産登記法", "x2", "", {(18, 0): [5]}),
+            "事業性融資の推進等に関する法律": ExternalLaw("事業性融資の推進等に関する法律", "x3", "", {(223, 0): [0]}),
+        }
+        cls.report = analyze_structure(cls.structure, cls.external_laws, extraction_mode="structural")
+        cls.legacy_report = analyze_structure(cls.structure, cls.external_laws, extraction_mode="legacy")
+
+    def test_table_cells_are_separate_units_and_not_concatenated(self):
+        article13 = next(article for article in self.structure.main_articles if article.num == 13)
+        paragraph = article13.paragraphs[0]
+        table_units = [unit for unit in paragraph.units if unit.unit_type == "TableColumn"]
+        self.assertGreaterEqual(len(table_units), 10)
+        self.assertTrue(any(unit.table_row == 4 and unit.table_column == 1 for unit in table_units))
+        self.assertIn("第九十五条の三地方自治法", paragraph.text)
+        self.assertFalse(any("第九十五条の三地方自治法" in unit.text for unit in paragraph.units))
+
+    def test_reading_table_roles_have_row_and_column(self):
+        units = self.report["extraction_units"]
+        by_text = {unit["text"]: unit for unit in units}
+        source = by_text["不動産登記法（以下「法」という。）"]
+        replacement = by_text["事業性融資の推進等に関する法律第二百二十三条において読み替えて準用する不動産登記法"]
+        self.assertEqual((source["table_row"], source["table_column"], source["table_role"]), (2, 2, "準用元法令"))
+        self.assertEqual((replacement["table_row"], replacement["table_column"], replacement["table_role"]), (2, 3, "準用先"))
+        self.assertIn("条13/項1/表1/行2/列2", source["structural_path"])
+
+    def test_reading_target_column_uses_explicit_external_base_law(self):
+        refs = [
+            ref for ref in self.report["externals"]
+            if ref.get("structural_path") == "条13/項1/表1/行2/列1"
+        ]
+        self.assertEqual(len(refs), 1)
+        self.assertEqual(refs[0]["ext"], "不動産登記規則")
+        self.assertEqual(refs[0]["scope_source"], "reading_table_target_column")
+        self.assertEqual((refs[0]["dst"], refs[0]["item"]), (1, 3))
+        self.assertTrue(refs[0]["exists"])
+
+    def test_table_local_alias_overrides_global_alias_inside_table(self):
+        refs = [
+            ref for ref in self.report["externals"]
+            if ref.get("structural_path") == "条13/項1/表1/行3/列2"
+        ]
+        self.assertEqual(len(refs), 1)
+        self.assertEqual(refs[0]["ctx"].strip("。"), "法第十八条第二号")
+        self.assertEqual(refs[0]["ext"], "不動産登記法")
+        self.assertEqual((refs[0]["dst"], refs[0]["item"]), (18, 2))
+
+    def test_legacy_mode_remains_available_for_parallel_diff(self):
+        target_refs = [
+            ref for ref in self.legacy_report["refs"]
+            if ref["src"] == 13 and ref["dst"] == 1
+        ]
+        self.assertTrue(target_refs)
+        structural_internal = [
+            ref for ref in self.report["refs"]
+            if ref.get("structural_path") == "条13/項1/表1/行2/列1"
+        ]
+        self.assertEqual(structural_internal, [])
+
+    def test_named_self_reference_is_not_propagated_to_replacement_base_law(self):
+        refs = [
+            ref for ref in self.report["refs"]
+            if ref.get("structural_path") == "条13/項1/表1/行5/列3"
+        ]
+        self.assertEqual(len(refs), 1)
+        self.assertIsNone(refs[0]["ext"])
+        self.assertEqual(refs[0]["dst"], 7)
+        self.assertTrue(refs[0]["law_name_prefix"])
+        self.assertNotIn("scope_source", refs[0])
+
+    def test_references_carry_structural_path(self):
+        refs = [ref for ref in self.report["refs"] + self.report["externals"] + self.report["relative_refs"]]
+        table_refs = [ref for ref in refs if ref.get("unit_type") == "TableColumn"]
+        self.assertTrue(table_refs)
+        self.assertTrue(all(ref.get("structural_path") for ref in table_refs))

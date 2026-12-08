@@ -7,7 +7,7 @@ from functools import lru_cache
 import re
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
-from .parse import ExternalLaw, LawStructure, SupplementBlock, kanji_num
+from .parse import ExternalLaw, ExtractionUnit, LawStructure, SupplementBlock, article_key, kanji_num
 
 
 NUM = r"[〇零一二三四五六七八九十百千0-9]+"
@@ -257,27 +257,40 @@ def _alias_name_spans(
     return sorted(spans, key=lambda item: item[0])
 
 
+def alias_definitions_in_text(text: str, known_names: Sequence[str] = ()) -> Dict[str, str]:
+    """1つの構造単位内にある略称定義を抽出する。"""
+    result: Dict[str, str] = {}
+    for match in ALIAS_DEF_RE.finditer(text):
+        alias = match.group(1)
+        window = text[max(0, match.start() - 100):match.start()]
+        spans = _alias_name_spans(window, known_names)
+        if not spans:
+            continue
+        # 略称マーカにいちばん近い正式名称を採る。同位置なら長い名称を優先する。
+        start, end, name, _scope_pos = max(
+            spans,
+            key=lambda span: (span[1], span[1] - span[0]),
+        )
+        if name and name not in IGNORED_LAW_NAMES:
+            result[alias] = name
+    return result
+
+
 def find_alias_definitions(
     articles: Iterable,
     known_names: Sequence[str] = (),
+    structured: bool = False,
 ) -> Dict[str, str]:
     """「X法（以下「法」という。）」型の略称定義を文書全体から集める。"""
     alias_map: Dict[str, str] = {}
     for article in articles:
         for paragraph in article.paragraphs:
-            text = paragraph.text
-            for match in ALIAS_DEF_RE.finditer(text):
-                alias = match.group(1)
-                window = text[max(0, match.start() - 100):match.start()]
-                spans = _alias_name_spans(window, known_names)
-                if not spans:
-                    continue
-                # 略称マーカにいちばん近い正式名称を採る。同位置なら長い名称を優先する。
-                start, end, name, _scope_pos = max(
-                    spans,
-                    key=lambda span: (span[1], span[1] - span[0]),
-                )
-                if name and name not in IGNORED_LAW_NAMES:
+            if structured and getattr(paragraph, "units", None):
+                texts = [unit.text for unit in paragraph.units]
+            else:
+                texts = [paragraph.text]
+            for text in texts:
+                for alias, name in alias_definitions_in_text(text, known_names).items():
                     alias_map.setdefault(alias, name)
     return alias_map
 
@@ -326,6 +339,16 @@ def _context(sentence: str, start: int, end: int) -> str:
     return sentence[max(0, start - 20) : end + 5]
 
 
+def _has_law_name_prefix(sentence: str, start: int) -> bool:
+    """参照直前が法令名・法令略称で終わるかを返す。
+
+    読替表の列スコープは bare reference にだけ伝播し、`この法律第…` や
+    `○○規則第…` のような名前つき参照を列の基準法令へ移さないために使う。
+    """
+    prefix = sentence[max(0, start - 160):start]
+    return bool(re.search(r"(?:法律|法|令|規則|命令|条例|憲法)[\s　]*$", prefix))
+
+
 def _reference_record(
     article,
     para_num: int,
@@ -347,6 +370,7 @@ def _reference_record(
         "ext": None,
         "kind": kind,
         "ctx": _context(sentence, match.start(), match.end()),
+        "law_name_prefix": _has_law_name_prefix(sentence, match.start()),
     }
 
 
@@ -369,6 +393,8 @@ def extract_sentence(
     external_orders: Optional[Dict[str, List[Tuple[int, int]]]] = None,
     alias_last: Optional[Dict[str, object]] = None,
     alias_map: Optional[Dict[str, str]] = None,
+    unit: Optional[ExtractionUnit] = None,
+    structural_scope: Optional[Dict[str, object]] = None,
 ) -> Tuple[List[Dict[str, object]], List[Dict[str, object]], List[Dict[str, object]], Dict[str, object]]:
     """1文から明示参照・外部参照・相対参照を抽出する。
 
@@ -433,6 +459,7 @@ def extract_sentence(
                 "ext": None,
                 "kind": "range",
                 "ctx": _context(sentence, range_match.start(), range_match.end()),
+                "law_name_prefix": _has_law_name_prefix(sentence, range_match.start()),
             }
             events.append((range_match.start(), order_counter, range_match.end(), "explicit", record))
             order_counter += 1
@@ -510,6 +537,12 @@ def extract_sentence(
                     external_name = active_scope[1]
                 else:
                     active_scope = None
+            if not external_name and structural_scope and structural_scope.get("mode") == "after_preparation":
+                token_position = sentence.rfind("準用する", 0, position)
+                if token_position >= 0:
+                    external_name = str(structural_scope.get("ext") or "") or None
+                    if external_name:
+                        record["scope_source"] = "reading_table_replacement_after_junyo"
             if external_name:
                 record["ext"] = external_name
                 external_refs.append(record)
@@ -540,6 +573,23 @@ def extract_sentence(
                 external_refs.append(resolved)
             else:
                 relative_refs.append(resolved)
+    if unit is not None:
+        metadata = {
+            "unit_type": unit.unit_type,
+            "structural_path": unit.structural_path,
+            "table_index": unit.table_index,
+            "table_row": unit.table_row,
+            "table_column": unit.table_column,
+            "column_index": unit.column_index,
+            "table_role": unit.table_role,
+        }
+        if unit.item_num:
+            metadata["item_num"] = unit.item_num
+        if unit.subitem_nums:
+            metadata["subitem_nums"] = list(unit.subitem_nums)
+        for refs in (internal_refs, external_refs, relative_refs):
+            for ref in refs:
+                ref.update(metadata)
     return internal_refs, external_refs, relative_refs, state
 
 
@@ -641,14 +691,156 @@ def _split_sentences(text: str) -> List[str]:
     return sentences
 
 
+def _law_category_matches(name: str, category: str) -> bool:
+    if category in {"法", "法律"}:
+        return name.endswith(("法", "法律"))
+    if category in {"令", "政令", "省令", "施行令"}:
+        return name.endswith("令")
+    if category == "規則":
+        return name.endswith("規則")
+    return name.endswith(category)
+
+
+def _nearest_prior_law(
+    text: str,
+    position: int,
+    known_names: Sequence[str],
+    category: str = "",
+) -> Optional[str]:
+    """位置より前にある最後の既知法令名を返す。同法/同規則の限定解決用。"""
+    spans = _vocabulary_law_spans(text[:position], known_names) if known_names else []
+    if not spans:
+        spans = _legacy_law_spans(text[:position], known_names)
+    candidates = [span for span in spans if not category or _law_category_matches(span[2], category)]
+    if not candidates:
+        return None
+    return max(candidates, key=lambda span: (span[1], span[1] - span[0]))[2]
+
+
+def reading_table_target_law(
+    lead_text: str,
+    known_names: Sequence[str],
+) -> Optional[str]:
+    """読替表の上欄が外部法令の規定だと本文で明示されている場合だけその法令名を返す。
+
+    `上欄に掲げる規定` のように限定語が無い表は対象外にする。これにより、
+    内部規定を読み替える表まで外部スコープへ推測伝播させない。
+    """
+    matches = list(re.finditer(r"上欄に掲げる([^。、]{0,30}?)の規定", lead_text))
+    if not matches:
+        return None
+    match = matches[-1]
+    modifier = (match.group(1) or "").strip()
+    if not modifier:
+        return None
+    if modifier.startswith("同"):
+        category = modifier[1:]
+        return _nearest_prior_law(lead_text, match.start(), known_names, category)
+    spans = _vocabulary_law_spans(modifier, known_names) if known_names else []
+    if spans:
+        return max(spans, key=lambda span: (span[1], span[1] - span[0]))[2]
+    if modifier in known_names:
+        return modifier
+    return None
+
+
+def reading_table_application_law(
+    lead_text: str,
+    known_names: Sequence[str],
+    alias_map: Optional[Dict[str, str]] = None,
+) -> Optional[str]:
+    """準用対象として本文に明示された外部法令を、読替表の中欄用に返す。
+
+    `X法第…について準用する` / `X法…の規定を準用する場合` の直前にある
+    既知法令名、または `法` / `令` など定義済み略称だけを使う。本文に
+    名前も略称も無い表には伝播しない。
+    """
+    candidates: List[Tuple[int, str]] = []
+    for match in re.finditer(r"([一-龥ァ-ヶー]{1,24})の規定を準用する場合", lead_text):
+        token = match.group(1)
+        target: Optional[str] = None
+        if alias_map and token in alias_map:
+            target = alias_map[token]
+        elif token in known_names:
+            target = token
+        elif token.startswith("同"):
+            target = _nearest_prior_law(lead_text, match.start(), known_names, token[1:])
+        if target:
+            candidates.append((match.start(), target))
+
+    positions: List[int] = []
+    for pattern in (r"について準用する", r"を準用する場合"):
+        positions.extend(match.start() for match in re.finditer(pattern, lead_text))
+    for position in positions:
+        window_start = max(0, position - 240)
+        window = lead_text[window_start:position]
+        target = _nearest_prior_law(window, len(window), known_names)
+        if target:
+            candidates.append((position, target))
+    if not candidates:
+        return None
+    return max(candidates, key=lambda item: item[0])[1]
+
+
+def reading_table_header_target_law(
+    header_text: str,
+    known_names: Sequence[str],
+    alias_map: Optional[Dict[str, str]] = None,
+) -> Optional[str]:
+    """`読み替える法の規定` 型の表頭から対象法令を厳密に読み取る。"""
+    match = re.search(r"読み替える([一-龥ァ-ヶー]{1,24})の規定", header_text)
+    if not match:
+        return None
+    token = match.group(1)
+    if alias_map and token in alias_map:
+        return alias_map[token]
+    if token in known_names:
+        return token
+    if token.startswith("同"):
+        return None  # 表頭だけでは同法の先行詞を確定できない
+    return None
+
+
+def _apply_inherited_external_scope(
+    internal_refs: List[Dict[str, object]],
+    external_refs: List[Dict[str, object]],
+    inherited_ext: Optional[str],
+    scope_source: str,
+) -> None:
+    """構造的に確定した外部スコープを、bare 参照だけへ限定適用する。
+
+    同じ文に明示外部参照がある場合はスコープ境界が曖昧になるため移動しない。
+    """
+    if not inherited_ext or not internal_refs or external_refs:
+        return
+    movable = [ref for ref in internal_refs if not ref.get("law_name_prefix")]
+    if not movable:
+        return
+    movable_ids = {id(ref) for ref in movable}
+    for ref in movable:
+        ref["ext"] = inherited_ext
+        ref["scope_source"] = scope_source
+    external_refs.extend(movable)
+    internal_refs[:] = [ref for ref in internal_refs if id(ref) not in movable_ids]
+
+
 def extract_from_articles(
     articles: Iterable,
     known_external_names: Sequence[str] = (),
     external_laws: Optional[Dict[str, ExternalLaw]] = None,
+    extraction_mode: str = "structural",
 ) -> Dict[str, object]:
-    """条のリストから参照を抽出する。検証は呼び出し側で行う。"""
+    """条のリストから参照を抽出する。検証は呼び出し側で行う。
+
+    extraction_mode="legacy" は従来どおり項以下を平坦化した文字列を使う。
+    "structural" は ParagraphSentence / Item / Subitem / TableColumn / Column
+    ごとに文を切り、unit metadata を参照レコードへ残す。
+    """
+    if extraction_mode not in {"legacy", "structural"}:
+        raise ValueError(f"unsupported extraction_mode: {extraction_mode}")
     articles = list(articles)
-    alias_map = find_alias_definitions(articles, known_external_names)
+    structural = extraction_mode == "structural"
+    alias_map = find_alias_definitions(articles, known_external_names, structured=structural)
     own_order = [(a.num, a.branch) for a in articles]
     external_orders: Dict[str, List[Tuple[int, int]]] = {}
     if external_laws:
@@ -657,8 +849,10 @@ def extract_from_articles(
     internal_refs: List[Dict[str, object]] = []
     external_refs: List[Dict[str, object]] = []
     relative_refs: List[Dict[str, object]] = []
+    extraction_units: List[Dict[str, object]] = []
     for article in articles:
         alias_last: Dict[str, object] = {"last": None}
+        article_label = getattr(article, "raw_num", "") or article_key(article.num, article.branch)
         for paragraph in article.paragraphs:
             frame: Dict[str, object] = {
                 "key": (article.num, article.branch),
@@ -669,28 +863,103 @@ def extract_from_articles(
                 "pair_para": paragraph.num,
                 "pair_set": False,
             }
-            for sentence in _split_sentences(paragraph.text):
-                if not sentence:
-                    continue
-                internal, external, relative, frame = extract_sentence(
-                    sentence,
-                    article,
-                    paragraph.num,
-                    known_external_names,
-                    state=frame,
-                    own_order=own_order,
-                    external_orders=external_orders,
-                    alias_last=alias_last,
-                    alias_map=alias_map,
-                )
-                internal_refs.extend(internal)
-                external_refs.extend(external)
-                relative_refs.extend(relative)
-    return {
+            if structural and getattr(paragraph, "units", None):
+                units = list(paragraph.units)
+            else:
+                units = [
+                    ExtractionUnit(
+                        text=paragraph.text,
+                        unit_type="Paragraph",
+                        structural_path=f"条{article_label}/項{paragraph.num}",
+                        paragraph_num=paragraph.num,
+                    )
+                ]
+            lead_text = "".join(
+                unit.text for unit in units if unit.unit_type == "ParagraphSentence"
+            )
+            reading_target_law = (
+                reading_table_target_law(lead_text, known_external_names)
+                if structural else None
+            )
+            reading_base_law = (
+                reading_target_law
+                or (reading_table_application_law(lead_text, known_external_names, alias_map) if structural else None)
+            )
+            header_target_laws: Dict[int, str] = {}
+            if structural:
+                for unit in units:
+                    if (
+                        unit.unit_type == "TableColumn"
+                        and unit.table_row == 1
+                        and unit.table_column == 1
+                        and unit.table_role == "読替対象"
+                    ):
+                        target = reading_table_header_target_law(
+                            unit.text, known_external_names, alias_map
+                        )
+                        if target:
+                            header_target_laws[unit.table_index] = target
+            table_aliases: Dict[Tuple[int, int, int, int], Dict[str, str]] = {}
+            for unit in units:
+                if structural:
+                    extraction_units.append(unit.as_dict())
+                effective_alias_map = alias_map
+                if structural and unit.table_index:
+                    table_key = (article.num, article.branch, paragraph.num, unit.table_index)
+                    local_aliases = table_aliases.setdefault(table_key, {})
+                    # 表内で定義される略称は同じ表の後続セルにだけ局所適用し、
+                    # 条文冒頭の全局略称を表の外まで上書きしない。
+                    local_aliases.update(alias_definitions_in_text(unit.text, known_external_names))
+                    effective_alias_map = {**alias_map, **local_aliases}
+                inherited_ext = None
+                scope_source = "reading_table_target_column"
+                structural_scope = None
+                if structural and unit.table_role == "読替対象":
+                    inherited_ext = header_target_laws.get(unit.table_index) or reading_target_law
+                elif structural and unit.table_role == "準用元法令":
+                    inherited_ext = reading_base_law
+                    scope_source = "reading_table_source_column"
+                elif structural and unit.table_role == "準用先":
+                    inherited_ext = reading_base_law
+                    scope_source = "reading_table_replacement_column"
+                    if reading_base_law:
+                        structural_scope = {
+                            "ext": reading_base_law,
+                            "mode": "after_preparation",
+                        }
+                for sentence in _split_sentences(unit.text):
+                    if not sentence:
+                        continue
+                    internal, external, relative, frame = extract_sentence(
+                        sentence,
+                        article,
+                        paragraph.num,
+                        known_external_names,
+                        state=frame,
+                        own_order=own_order,
+                        external_orders=external_orders,
+                        alias_last=alias_last,
+                        alias_map=effective_alias_map,
+                        unit=unit if structural else None,
+                        structural_scope=structural_scope,
+                    )
+                    _apply_inherited_external_scope(
+                        internal,
+                        external,
+                        inherited_ext,
+                        scope_source,
+                    )
+                    internal_refs.extend(internal)
+                    external_refs.extend(external)
+                    relative_refs.extend(relative)
+    result: Dict[str, object] = {
         "internal_refs": internal_refs,
         "external_refs": external_refs,
         "relative_refs": relative_refs,
     }
+    if structural:
+        result["extraction_units"] = extraction_units
+    return result
 
 
 def existence_for_ref(
@@ -818,9 +1087,10 @@ def _dangling(refs: Iterable[Dict[str, object]]) -> Dict[str, object]:
 def summarize_supplement(
     block: SupplementBlock,
     known_external_names: Sequence[str] = (),
+    extraction_mode: str = "structural",
 ) -> Dict[str, object]:
     """附則ブロックの構造と参照数を集計する。証明対象にはしない。"""
-    extraction = extract_from_articles(block.articles, known_external_names)
+    extraction = extract_from_articles(block.articles, known_external_names, extraction_mode=extraction_mode)
     paragraphs = sum(len(article.paragraphs) for article in block.articles)
     items = sum(
         paragraph.item_count
@@ -844,21 +1114,22 @@ def summarize_supplement(
 def analyze_structure(
     structure: LawStructure,
     external_laws: Optional[Dict[str, ExternalLaw]] = None,
+    extraction_mode: str = "structural",
 ) -> Dict[str, object]:
     """本則を検証対象、附則を集計対象として参照レポートを作る。"""
     external_laws = external_laws or {}
     # external_laws には backward compatibility のため略称 key も登録される。
     # 語彙マッチと出力は正式名に正規化し、略称は局所略称定義の解決だけに使う。
     known_names = sorted({law.name for law in external_laws.values()})
-    extraction = extract_from_articles(structure.main_articles, known_names, external_laws)
+    extraction = extract_from_articles(structure.main_articles, known_names, external_laws, extraction_mode=extraction_mode)
     refs = attach_internal_existence(extraction["internal_refs"], structure)
     externals = attach_external_existence(extraction["external_refs"], external_laws)
     relative_refs = attach_internal_existence(extraction["relative_refs"], structure)
     supplements = [
-        summarize_supplement(block, known_names)
+        summarize_supplement(block, known_names, extraction_mode=extraction_mode)
         for block in structure.supplements
     ]
-    return {
+    report: Dict[str, object] = {
         "law": {
             "title": structure.title,
             "law_id": structure.law_id,
@@ -879,3 +1150,6 @@ def analyze_structure(
             "supplement_blocks": len(supplements),
         },
     }
+    if "extraction_units" in extraction:
+        report["extraction_units"] = extraction["extraction_units"]
+    return report

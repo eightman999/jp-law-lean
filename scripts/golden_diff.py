@@ -139,6 +139,8 @@ def diff_counters(before: Counter, after: Counter) -> dict:
             label = "external-to-internal"
         elif rem[0] != add[0]:
             label = f"{rem[0]}-to-{add[0]}"
+        elif rem[:-1] == add[:-1]:
+            label = "context-boundary-adjusted"
         else:
             label = "same-kind-changed"
         pairs.append({"label": label, "before": rem, "after": add})

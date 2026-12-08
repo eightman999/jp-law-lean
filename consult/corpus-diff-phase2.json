@@ -1,0 +1,1409 @@
+{
+ "laws_compared": 9582,
+ "changed_laws": 585,
+ "reduced_laws": 390,
+ "increased_laws": 195,
+ "kind_totals": {
+  "internal-dangling": {
+   "before": 74326,
+   "after": 67539,
+   "delta": -6787
+  },
+  "relative-dangling": {
+   "before": 12974,
+   "after": 13004,
+   "delta": 30
+  },
+  "external-bad": {
+   "before": 23327,
+   "after": 22140,
+   "delta": -1187
+  }
+ },
+ "reference_totals": {
+  "internal_refs": {
+   "before": 399219,
+   "after": 392880,
+   "delta": -6339
+  },
+  "relative_refs": {
+   "before": 248429,
+   "after": 248493,
+   "delta": 64
+  },
+  "external_refs": {
+   "before": 590043,
+   "after": 596289,
+   "delta": 6246
+  }
+ },
+ "fault_totals": {
+  "before": 110627,
+  "after": 102683,
+  "delta": -7944
+ },
+ "top_reductions": [
+  {
+   "law_id": "412CO0000000480",
+   "law": "投資信託及び投資法人に関する法律施行令",
+   "before": 755,
+   "after": 59,
+   "delta": -696,
+   "before_by_kind": {
+    "internal-dangling": 708,
+    "relative-dangling": 32,
+    "external-bad": 15
+   },
+   "after_by_kind": {
+    "internal-dangling": 13,
+    "relative-dangling": 31,
+    "external-bad": 15
+   }
+  },
+  {
+   "law_id": "322CO0000000016",
+   "law": "地方自治法施行令",
+   "before": 1850,
+   "after": 1273,
+   "delta": -577,
+   "before_by_kind": {
+    "internal-dangling": 1510,
+    "relative-dangling": 96,
+    "external-bad": 244
+   },
+   "after_by_kind": {
+    "internal-dangling": 966,
+    "relative-dangling": 95,
+    "external-bad": 212
+   }
+  },
+  {
+   "law_id": "412CO0000000479",
+   "law": "資産の流動化に関する法律施行令",
+   "before": 556,
+   "after": 127,
+   "delta": -429,
+   "before_by_kind": {
+    "internal-dangling": 497,
+    "relative-dangling": 41,
+    "external-bad": 18
+   },
+   "after_by_kind": {
+    "internal-dangling": 78,
+    "relative-dangling": 40,
+    "external-bad": 9
+   }
+  },
+  {
+   "law_id": "323CO0000000326",
+   "law": "医療法施行令",
+   "before": 466,
+   "after": 69,
+   "delta": -397,
+   "before_by_kind": {
+    "internal-dangling": 402,
+    "relative-dangling": 35,
+    "external-bad": 29
+   },
+   "after_by_kind": {
+    "internal-dangling": 25,
+    "relative-dangling": 30,
+    "external-bad": 14
+   }
+  },
+  {
+   "law_id": "340CO0000000321",
+   "law": "金融商品取引法施行令",
+   "before": 881,
+   "after": 518,
+   "delta": -363,
+   "before_by_kind": {
+    "internal-dangling": 724,
+    "relative-dangling": 59,
+    "external-bad": 98
+   },
+   "after_by_kind": {
+    "internal-dangling": 369,
+    "relative-dangling": 54,
+    "external-bad": 95
+   }
+  },
+  {
+   "law_id": "407CO0000000425",
+   "law": "保険業法施行令",
+   "before": 494,
+   "after": 134,
+   "delta": -360,
+   "before_by_kind": {
+    "internal-dangling": 407,
+    "relative-dangling": 42,
+    "external-bad": 45
+   },
+   "after_by_kind": {
+    "internal-dangling": 61,
+    "relative-dangling": 42,
+    "external-bad": 31
+   }
+  },
+  {
+   "law_id": "358CO0000000181",
+   "law": "貸金業法施行令",
+   "before": 492,
+   "after": 169,
+   "delta": -323,
+   "before_by_kind": {
+    "internal-dangling": 450,
+    "relative-dangling": 42,
+    "external-bad": 0
+   },
+   "after_by_kind": {
+    "internal-dangling": 127,
+    "relative-dangling": 42,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "417CO0000000055",
+   "law": "市町村の合併の特例に関する法律施行令",
+   "before": 474,
+   "after": 249,
+   "delta": -225,
+   "before_by_kind": {
+    "internal-dangling": 434,
+    "relative-dangling": 21,
+    "external-bad": 19
+   },
+   "after_by_kind": {
+    "internal-dangling": 208,
+    "relative-dangling": 20,
+    "external-bad": 21
+   }
+  },
+  {
+   "law_id": "421CO0000000158",
+   "law": "技術研究組合法施行令",
+   "before": 224,
+   "after": 33,
+   "delta": -191,
+   "before_by_kind": {
+    "internal-dangling": 147,
+    "relative-dangling": 22,
+    "external-bad": 55
+   },
+   "after_by_kind": {
+    "internal-dangling": 7,
+    "relative-dangling": 24,
+    "external-bad": 2
+   }
+  },
+  {
+   "law_id": "333CO0000000362",
+   "law": "国民健康保険法施行令",
+   "before": 1313,
+   "after": 1128,
+   "delta": -185,
+   "before_by_kind": {
+    "internal-dangling": 777,
+    "relative-dangling": 237,
+    "external-bad": 299
+   },
+   "after_by_kind": {
+    "internal-dangling": 583,
+    "relative-dangling": 231,
+    "external-bad": 314
+   }
+  },
+  {
+   "law_id": "333CO0000000043",
+   "law": "中小企業等協同組合法施行令",
+   "before": 234,
+   "after": 53,
+   "delta": -181,
+   "before_by_kind": {
+    "internal-dangling": 165,
+    "relative-dangling": 15,
+    "external-bad": 54
+   },
+   "after_by_kind": {
+    "internal-dangling": 19,
+    "relative-dangling": 15,
+    "external-bad": 19
+   }
+  },
+  {
+   "law_id": "419CO0000000318",
+   "law": "高齢者の医療の確保に関する法律施行令",
+   "before": 1033,
+   "after": 853,
+   "delta": -180,
+   "before_by_kind": {
+    "internal-dangling": 793,
+    "relative-dangling": 230,
+    "external-bad": 10
+   },
+   "after_by_kind": {
+    "internal-dangling": 618,
+    "relative-dangling": 227,
+    "external-bad": 8
+   }
+  },
+  {
+   "law_id": "357CO0000000042",
+   "law": "長期信用銀行法施行令",
+   "before": 357,
+   "after": 190,
+   "delta": -167,
+   "before_by_kind": {
+    "internal-dangling": 237,
+    "relative-dangling": 13,
+    "external-bad": 107
+   },
+   "after_by_kind": {
+    "internal-dangling": 49,
+    "relative-dangling": 13,
+    "external-bad": 128
+   }
+  },
+  {
+   "law_id": "418CO0000000192",
+   "law": "刑事収容施設及び被収容者等の処遇に関する法律施行令",
+   "before": 263,
+   "after": 99,
+   "delta": -164,
+   "before_by_kind": {
+    "internal-dangling": 243,
+    "relative-dangling": 20,
+    "external-bad": 0
+   },
+   "after_by_kind": {
+    "internal-dangling": 79,
+    "relative-dangling": 20,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "425CO0000000042",
+   "law": "大都市地域における特別区の設置に関する法律施行令",
+   "before": 396,
+   "after": 257,
+   "delta": -139,
+   "before_by_kind": {
+    "internal-dangling": 359,
+    "relative-dangling": 14,
+    "external-bad": 23
+   },
+   "after_by_kind": {
+    "internal-dangling": 217,
+    "relative-dangling": 13,
+    "external-bad": 27
+   }
+  },
+  {
+   "law_id": "346CO0000000111",
+   "law": "預金保険法施行令",
+   "before": 274,
+   "after": 137,
+   "delta": -137,
+   "before_by_kind": {
+    "internal-dangling": 204,
+    "relative-dangling": 19,
+    "external-bad": 51
+   },
+   "after_by_kind": {
+    "internal-dangling": 68,
+    "relative-dangling": 19,
+    "external-bad": 50
+   }
+  },
+  {
+   "law_id": "337CO0000000321",
+   "law": "商店街振興組合法施行令",
+   "before": 157,
+   "after": 21,
+   "delta": -136,
+   "before_by_kind": {
+    "internal-dangling": 122,
+    "relative-dangling": 13,
+    "external-bad": 22
+   },
+   "after_by_kind": {
+    "internal-dangling": 8,
+    "relative-dangling": 13,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "325M50004000040",
+   "law": "建築基準法施行規則",
+   "before": 211,
+   "after": 93,
+   "delta": -118,
+   "before_by_kind": {
+    "internal-dangling": 147,
+    "relative-dangling": 18,
+    "external-bad": 46
+   },
+   "after_by_kind": {
+    "internal-dangling": 53,
+    "relative-dangling": 18,
+    "external-bad": 22
+   }
+  },
+  {
+   "law_id": "343CO0000000143",
+   "law": "金融機関の合併及び転換に関する法律施行令",
+   "before": 185,
+   "after": 72,
+   "delta": -113,
+   "before_by_kind": {
+    "internal-dangling": 169,
+    "relative-dangling": 16,
+    "external-bad": 0
+   },
+   "after_by_kind": {
+    "internal-dangling": 56,
+    "relative-dangling": 16,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "343CO0000000142",
+   "law": "信用金庫法施行令",
+   "before": 175,
+   "after": 71,
+   "delta": -104,
+   "before_by_kind": {
+    "internal-dangling": 142,
+    "relative-dangling": 11,
+    "external-bad": 22
+   },
+   "after_by_kind": {
+    "internal-dangling": 42,
+    "relative-dangling": 11,
+    "external-bad": 18
+   }
+  },
+  {
+   "law_id": "357CO0000000046",
+   "law": "労働金庫法施行令",
+   "before": 124,
+   "after": 30,
+   "delta": -94,
+   "before_by_kind": {
+    "internal-dangling": 106,
+    "relative-dangling": 3,
+    "external-bad": 15
+   },
+   "after_by_kind": {
+    "internal-dangling": 18,
+    "relative-dangling": 3,
+    "external-bad": 9
+   }
+  },
+  {
+   "law_id": "508M60000010025",
+   "law": "企業価値担保登記規則",
+   "before": 159,
+   "after": 69,
+   "delta": -90,
+   "before_by_kind": {
+    "internal-dangling": 111,
+    "relative-dangling": 1,
+    "external-bad": 47
+   },
+   "after_by_kind": {
+    "internal-dangling": 67,
+    "relative-dangling": 2,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "503AC1000000080",
+   "law": "中小事業主が行う事業に従事する者等の労働災害等に係る共済事業に関する法律",
+   "before": 114,
+   "after": 25,
+   "delta": -89,
+   "before_by_kind": {
+    "internal-dangling": 93,
+    "relative-dangling": 6,
+    "external-bad": 15
+   },
+   "after_by_kind": {
+    "internal-dangling": 13,
+    "relative-dangling": 6,
+    "external-bad": 6
+   }
+  },
+  {
+   "law_id": "431CO0000000072",
+   "law": "特定複合観光施設区域整備法施行令",
+   "before": 225,
+   "after": 138,
+   "delta": -87,
+   "before_by_kind": {
+    "internal-dangling": 196,
+    "relative-dangling": 27,
+    "external-bad": 2
+   },
+   "after_by_kind": {
+    "internal-dangling": 109,
+    "relative-dangling": 27,
+    "external-bad": 2
+   }
+  },
+  {
+   "law_id": "507CO0000000243",
+   "law": "事業性融資の推進等に関する法律施行令",
+   "before": 181,
+   "after": 98,
+   "delta": -83,
+   "before_by_kind": {
+    "internal-dangling": 168,
+    "relative-dangling": 2,
+    "external-bad": 11
+   },
+   "after_by_kind": {
+    "internal-dangling": 89,
+    "relative-dangling": 2,
+    "external-bad": 7
+   }
+  },
+  {
+   "law_id": "325CO0000000280",
+   "law": "商品先物取引法施行令",
+   "before": 116,
+   "after": 37,
+   "delta": -79,
+   "before_by_kind": {
+    "internal-dangling": 94,
+    "relative-dangling": 9,
+    "external-bad": 13
+   },
+   "after_by_kind": {
+    "internal-dangling": 17,
+    "relative-dangling": 9,
+    "external-bad": 11
+   }
+  },
+  {
+   "law_id": "504CO0000000209",
+   "law": "労働者協同組合法施行令",
+   "before": 138,
+   "after": 64,
+   "delta": -74,
+   "before_by_kind": {
+    "internal-dangling": 101,
+    "relative-dangling": 9,
+    "external-bad": 28
+   },
+   "after_by_kind": {
+    "internal-dangling": 53,
+    "relative-dangling": 11,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "412AC0000000101",
+   "law": "金融サービスの提供及び利用環境の整備等に関する法律",
+   "before": 130,
+   "after": 58,
+   "delta": -72,
+   "before_by_kind": {
+    "internal-dangling": 111,
+    "relative-dangling": 7,
+    "external-bad": 12
+   },
+   "after_by_kind": {
+    "internal-dangling": 32,
+    "relative-dangling": 7,
+    "external-bad": 19
+   }
+  },
+  {
+   "law_id": "357CO0000000040",
+   "law": "銀行法施行令",
+   "before": 138,
+   "after": 69,
+   "delta": -69,
+   "before_by_kind": {
+    "internal-dangling": 120,
+    "relative-dangling": 10,
+    "external-bad": 8
+   },
+   "after_by_kind": {
+    "internal-dangling": 51,
+    "relative-dangling": 10,
+    "external-bad": 8
+   }
+  },
+  {
+   "law_id": "357CO0000000044",
+   "law": "協同組合による金融事業に関する法律施行令",
+   "before": 123,
+   "after": 55,
+   "delta": -68,
+   "before_by_kind": {
+    "internal-dangling": 105,
+    "relative-dangling": 8,
+    "external-bad": 10
+   },
+   "after_by_kind": {
+    "internal-dangling": 38,
+    "relative-dangling": 8,
+    "external-bad": 9
+   }
+  },
+  {
+   "law_id": "508CO0000000106",
+   "law": "防衛特別所得税に関する政令",
+   "before": 678,
+   "after": 612,
+   "delta": -66,
+   "before_by_kind": {
+    "internal-dangling": 223,
+    "relative-dangling": 12,
+    "external-bad": 443
+   },
+   "after_by_kind": {
+    "internal-dangling": 151,
+    "relative-dangling": 11,
+    "external-bad": 450
+   }
+  },
+  {
+   "law_id": "326M50000800091",
+   "law": "船舶職員及び小型船舶操縦者法施行規則",
+   "before": 75,
+   "after": 12,
+   "delta": -63,
+   "before_by_kind": {
+    "internal-dangling": 4,
+    "relative-dangling": 10,
+    "external-bad": 61
+   },
+   "after_by_kind": {
+    "internal-dangling": 0,
+    "relative-dangling": 10,
+    "external-bad": 2
+   }
+  },
+  {
+   "law_id": "337AC0000000144",
+   "law": "外国居住者等の所得に対する相互主義による所得税等の非課税等に関する法律",
+   "before": 375,
+   "after": 315,
+   "delta": -60,
+   "before_by_kind": {
+    "internal-dangling": 298,
+    "relative-dangling": 52,
+    "external-bad": 25
+   },
+   "after_by_kind": {
+    "internal-dangling": 234,
+    "relative-dangling": 52,
+    "external-bad": 29
+   }
+  },
+  {
+   "law_id": "423CO0000000308",
+   "law": "平成二十三年度における子ども手当の支給等に関する特別措置法施行令",
+   "before": 158,
+   "after": 99,
+   "delta": -59,
+   "before_by_kind": {
+    "internal-dangling": 103,
+    "relative-dangling": 9,
+    "external-bad": 46
+   },
+   "after_by_kind": {
+    "internal-dangling": 11,
+    "relative-dangling": 9,
+    "external-bad": 79
+   }
+  },
+  {
+   "law_id": "328AC0000000245",
+   "law": "私立学校教職員共済法",
+   "before": 85,
+   "after": 26,
+   "delta": -59,
+   "before_by_kind": {
+    "internal-dangling": 80,
+    "relative-dangling": 3,
+    "external-bad": 2
+   },
+   "after_by_kind": {
+    "internal-dangling": 14,
+    "relative-dangling": 3,
+    "external-bad": 9
+   }
+  },
+  {
+   "law_id": "408CO0000000216",
+   "law": "塩事業法施行令",
+   "before": 96,
+   "after": 38,
+   "delta": -58,
+   "before_by_kind": {
+    "internal-dangling": 94,
+    "relative-dangling": 2,
+    "external-bad": 0
+   },
+   "after_by_kind": {
+    "internal-dangling": 36,
+    "relative-dangling": 2,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "335CO0000000259",
+   "law": "放射性同位元素等の規制に関する法律施行令",
+   "before": 147,
+   "after": 89,
+   "delta": -58,
+   "before_by_kind": {
+    "internal-dangling": 139,
+    "relative-dangling": 8,
+    "external-bad": 0
+   },
+   "after_by_kind": {
+    "internal-dangling": 81,
+    "relative-dangling": 8,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "413AC0000000057",
+   "law": "自動車運転代行業の業務の適正化に関する法律",
+   "before": 91,
+   "after": 33,
+   "delta": -58,
+   "before_by_kind": {
+    "internal-dangling": 88,
+    "relative-dangling": 2,
+    "external-bad": 1
+   },
+   "after_by_kind": {
+    "internal-dangling": 29,
+    "relative-dangling": 2,
+    "external-bad": 2
+   }
+  },
+  {
+   "law_id": "412AC0000000075",
+   "law": "犯罪被害者等の権利利益の保護を図るための刑事手続に付随する措置に関する法律",
+   "before": 121,
+   "after": 66,
+   "delta": -55,
+   "before_by_kind": {
+    "internal-dangling": 116,
+    "relative-dangling": 5,
+    "external-bad": 0
+   },
+   "after_by_kind": {
+    "internal-dangling": 61,
+    "relative-dangling": 5,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "322AC1000000136",
+   "law": "最高裁判所裁判官国民審査法",
+   "before": 95,
+   "after": 43,
+   "delta": -52,
+   "before_by_kind": {
+    "internal-dangling": 74,
+    "relative-dangling": 21,
+    "external-bad": 0
+   },
+   "after_by_kind": {
+    "internal-dangling": 22,
+    "relative-dangling": 21,
+    "external-bad": 0
+   }
+  }
+ ],
+ "top_increases": [
+  {
+   "law_id": "426CO0000000074",
+   "law": "公的年金制度の健全性及び信頼性の確保のための厚生年金保険法等の一部を改正する法律の施行に伴う経過措置に関する政令",
+   "before": 1709,
+   "after": 1805,
+   "delta": 96,
+   "before_by_kind": {
+    "internal-dangling": 740,
+    "relative-dangling": 81,
+    "external-bad": 888
+   },
+   "after_by_kind": {
+    "internal-dangling": 824,
+    "relative-dangling": 88,
+    "external-bad": 893
+   }
+  },
+  {
+   "law_id": "325M50080000014",
+   "law": "電波法施行規則",
+   "before": 596,
+   "after": 685,
+   "delta": 89,
+   "before_by_kind": {
+    "internal-dangling": 558,
+    "relative-dangling": 38,
+    "external-bad": 0
+   },
+   "after_by_kind": {
+    "internal-dangling": 640,
+    "relative-dangling": 45,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "336CO0000000285",
+   "law": "公共用地の取得に関する特別措置法施行令",
+   "before": 116,
+   "after": 200,
+   "delta": 84,
+   "before_by_kind": {
+    "internal-dangling": 100,
+    "relative-dangling": 0,
+    "external-bad": 16
+   },
+   "after_by_kind": {
+    "internal-dangling": 194,
+    "relative-dangling": 0,
+    "external-bad": 6
+   }
+  },
+  {
+   "law_id": "427M60000040074",
+   "law": "被用者年金制度の一元化等を図るための厚生年金保険法等の一部を改正する法律の施行及び国家公務員の退職給付の給付水準の見直し等のための国家公務員退職手当法等の一部を改正する法律の一部の施行に伴う国家公務員共済組合法による長期給付等に関する経過措置に関する省令",
+   "before": 699,
+   "after": 766,
+   "delta": 67,
+   "before_by_kind": {
+    "internal-dangling": 633,
+    "relative-dangling": 41,
+    "external-bad": 25
+   },
+   "after_by_kind": {
+    "internal-dangling": 712,
+    "relative-dangling": 41,
+    "external-bad": 13
+   }
+  },
+  {
+   "law_id": "332M50000100015",
+   "law": "保険医療機関及び保険医療養担当規則",
+   "before": 29,
+   "after": 71,
+   "delta": 42,
+   "before_by_kind": {
+    "internal-dangling": 24,
+    "relative-dangling": 3,
+    "external-bad": 2
+   },
+   "after_by_kind": {
+    "internal-dangling": 58,
+    "relative-dangling": 4,
+    "external-bad": 9
+   }
+  },
+  {
+   "law_id": "427CO0000000345",
+   "law": "被用者年金制度の一元化等を図るための厚生年金保険法等の一部を改正する法律の施行及び国家公務員の退職給付の給付水準の見直し等のための国家公務員退職手当法等の一部を改正する法律の一部の施行に伴う国家公務員共済組合法による長期給付等に関する経過措置に関する政令",
+   "before": 1379,
+   "after": 1419,
+   "delta": 40,
+   "before_by_kind": {
+    "internal-dangling": 1024,
+    "relative-dangling": 141,
+    "external-bad": 214
+   },
+   "after_by_kind": {
+    "internal-dangling": 1026,
+    "relative-dangling": 140,
+    "external-bad": 253
+   }
+  },
+  {
+   "law_id": "361CO0000000054",
+   "law": "国民年金法等の一部を改正する法律の施行に伴う経過措置に関する政令",
+   "before": 984,
+   "after": 1021,
+   "delta": 37,
+   "before_by_kind": {
+    "internal-dangling": 722,
+    "relative-dangling": 91,
+    "external-bad": 171
+   },
+   "after_by_kind": {
+    "internal-dangling": 768,
+    "relative-dangling": 91,
+    "external-bad": 162
+   }
+  },
+  {
+   "law_id": "426M60000100020",
+   "law": "公的年金制度の健全性及び信頼性の確保のための厚生年金保険法等の一部を改正する法律の施行に伴う厚生労働省関係省令の整備等及び経過措置に関する省令",
+   "before": 1138,
+   "after": 1170,
+   "delta": 32,
+   "before_by_kind": {
+    "internal-dangling": 844,
+    "relative-dangling": 38,
+    "external-bad": 256
+   },
+   "after_by_kind": {
+    "internal-dangling": 889,
+    "relative-dangling": 38,
+    "external-bad": 243
+   }
+  },
+  {
+   "law_id": "502CO0000000011",
+   "law": "新型コロナウイルス感染症を指定感染症として定める等の政令",
+   "before": 72,
+   "after": 103,
+   "delta": 31,
+   "before_by_kind": {
+    "internal-dangling": 62,
+    "relative-dangling": 5,
+    "external-bad": 5
+   },
+   "after_by_kind": {
+    "internal-dangling": 94,
+    "relative-dangling": 5,
+    "external-bad": 4
+   }
+  },
+  {
+   "law_id": "344M50000048001",
+   "law": "租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律の施行に関する省令",
+   "before": 408,
+   "after": 439,
+   "delta": 31,
+   "before_by_kind": {
+    "internal-dangling": 335,
+    "relative-dangling": 54,
+    "external-bad": 19
+   },
+   "after_by_kind": {
+    "internal-dangling": 358,
+    "relative-dangling": 62,
+    "external-bad": 19
+   }
+  },
+  {
+   "law_id": "322M40002000012",
+   "law": "職業安定法施行規則",
+   "before": 298,
+   "after": 329,
+   "delta": 31,
+   "before_by_kind": {
+    "internal-dangling": 278,
+    "relative-dangling": 18,
+    "external-bad": 2
+   },
+   "after_by_kind": {
+    "internal-dangling": 302,
+    "relative-dangling": 25,
+    "external-bad": 2
+   }
+  },
+  {
+   "law_id": "423AC0000000117",
+   "law": "東日本大震災からの復興のための施策を実施するために必要な財源の確保に関する特別措置法",
+   "before": 290,
+   "after": 316,
+   "delta": 26,
+   "before_by_kind": {
+    "internal-dangling": 186,
+    "relative-dangling": 14,
+    "external-bad": 90
+   },
+   "after_by_kind": {
+    "internal-dangling": 223,
+    "relative-dangling": 14,
+    "external-bad": 79
+   }
+  },
+  {
+   "law_id": "409CO0000000085",
+   "law": "厚生年金保険法等の一部を改正する法律の施行に伴う経過措置に関する政令",
+   "before": 684,
+   "after": 708,
+   "delta": 24,
+   "before_by_kind": {
+    "internal-dangling": 562,
+    "relative-dangling": 35,
+    "external-bad": 87
+   },
+   "after_by_kind": {
+    "internal-dangling": 555,
+    "relative-dangling": 34,
+    "external-bad": 119
+   }
+  },
+  {
+   "law_id": "321M30000F50001",
+   "law": "企業再建整備法施行規則",
+   "before": 101,
+   "after": 122,
+   "delta": 21,
+   "before_by_kind": {
+    "internal-dangling": 86,
+    "relative-dangling": 11,
+    "external-bad": 4
+   },
+   "after_by_kind": {
+    "internal-dangling": 104,
+    "relative-dangling": 14,
+    "external-bad": 4
+   }
+  },
+  {
+   "law_id": "332M50000100016",
+   "law": "保険薬局及び保険薬剤師療養担当規則",
+   "before": 16,
+   "after": 34,
+   "delta": 18,
+   "before_by_kind": {
+    "internal-dangling": 13,
+    "relative-dangling": 3,
+    "external-bad": 0
+   },
+   "after_by_kind": {
+    "internal-dangling": 22,
+    "relative-dangling": 4,
+    "external-bad": 8
+   }
+  },
+  {
+   "law_id": "333M50000040022",
+   "law": "たばこ耕作組合法施行規則",
+   "before": 25,
+   "after": 41,
+   "delta": 16,
+   "before_by_kind": {
+    "internal-dangling": 25,
+    "relative-dangling": 0,
+    "external-bad": 0
+   },
+   "after_by_kind": {
+    "internal-dangling": 41,
+    "relative-dangling": 0,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "321M30000640001",
+   "law": "金融機関再建整備法施行規則",
+   "before": 62,
+   "after": 78,
+   "delta": 16,
+   "before_by_kind": {
+    "internal-dangling": 57,
+    "relative-dangling": 5,
+    "external-bad": 0
+   },
+   "after_by_kind": {
+    "internal-dangling": 70,
+    "relative-dangling": 8,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "424AC1000000006",
+   "law": "東日本大震災の被災者に対する援助のための日本司法支援センターの業務の特例に関する法律",
+   "before": 48,
+   "after": 63,
+   "delta": 15,
+   "before_by_kind": {
+    "internal-dangling": 40,
+    "relative-dangling": 8,
+    "external-bad": 0
+   },
+   "after_by_kind": {
+    "internal-dangling": 54,
+    "relative-dangling": 9,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "406M50000050005",
+   "law": "輸出差止申立て等又は輸入差止申立て等に係る損害賠償供託金に関する規則",
+   "before": 95,
+   "after": 109,
+   "delta": 14,
+   "before_by_kind": {
+    "internal-dangling": 54,
+    "relative-dangling": 25,
+    "external-bad": 16
+   },
+   "after_by_kind": {
+    "internal-dangling": 84,
+    "relative-dangling": 25,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "428M60000048005",
+   "law": "外国居住者等の所得に対する相互主義による所得税等の非課税等に関する法律施行規則",
+   "before": 318,
+   "after": 331,
+   "delta": 13,
+   "before_by_kind": {
+    "internal-dangling": 152,
+    "relative-dangling": 54,
+    "external-bad": 112
+   },
+   "after_by_kind": {
+    "internal-dangling": 175,
+    "relative-dangling": 50,
+    "external-bad": 106
+   }
+  },
+  {
+   "law_id": "351AC0000000033",
+   "law": "建設労働者の雇用の改善等に関する法律",
+   "before": 50,
+   "after": 63,
+   "delta": 13,
+   "before_by_kind": {
+    "internal-dangling": 46,
+    "relative-dangling": 4,
+    "external-bad": 0
+   },
+   "after_by_kind": {
+    "internal-dangling": 57,
+    "relative-dangling": 6,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "403AC0000000002",
+   "law": "湾岸地域における平和回復活動を支援するため平成二年度において緊急に講ずべき財政上の措置に必要な財源の確保に係る臨時措置に関する法律",
+   "before": 34,
+   "after": 47,
+   "delta": 13,
+   "before_by_kind": {
+    "internal-dangling": 26,
+    "relative-dangling": 2,
+    "external-bad": 6
+   },
+   "after_by_kind": {
+    "internal-dangling": 39,
+    "relative-dangling": 2,
+    "external-bad": 6
+   }
+  },
+  {
+   "law_id": "410CO0000000345",
+   "law": "たばこ特別税に関する政令",
+   "before": 7,
+   "after": 19,
+   "delta": 12,
+   "before_by_kind": {
+    "internal-dangling": 7,
+    "relative-dangling": 0,
+    "external-bad": 0
+   },
+   "after_by_kind": {
+    "internal-dangling": 19,
+    "relative-dangling": 0,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "507CO0000000193",
+   "law": "刑法等の一部を改正する法律及び刑法等の一部を改正する法律の施行に伴う関係法律の整理等に関する法律の施行に伴う関係政令の整理等及び経過措置に関する政令",
+   "before": 79,
+   "after": 91,
+   "delta": 12,
+   "before_by_kind": {
+    "internal-dangling": 62,
+    "relative-dangling": 5,
+    "external-bad": 12
+   },
+   "after_by_kind": {
+    "internal-dangling": 81,
+    "relative-dangling": 5,
+    "external-bad": 5
+   }
+  },
+  {
+   "law_id": "361CO0000000058",
+   "law": "地方公務員等共済組合法等の一部を改正する法律の施行に伴う経過措置に関する政令",
+   "before": 723,
+   "after": 735,
+   "delta": 12,
+   "before_by_kind": {
+    "internal-dangling": 443,
+    "relative-dangling": 85,
+    "external-bad": 195
+   },
+   "after_by_kind": {
+    "internal-dangling": 438,
+    "relative-dangling": 85,
+    "external-bad": 212
+   }
+  },
+  {
+   "law_id": "328CO0000000198",
+   "law": "武器等製造法施行令",
+   "before": 15,
+   "after": 27,
+   "delta": 12,
+   "before_by_kind": {
+    "internal-dangling": 15,
+    "relative-dangling": 0,
+    "external-bad": 0
+   },
+   "after_by_kind": {
+    "internal-dangling": 27,
+    "relative-dangling": 0,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "424CO0000000017",
+   "law": "復興特別法人税に関する政令",
+   "before": 80,
+   "after": 91,
+   "delta": 11,
+   "before_by_kind": {
+    "internal-dangling": 32,
+    "relative-dangling": 7,
+    "external-bad": 41
+   },
+   "after_by_kind": {
+    "internal-dangling": 56,
+    "relative-dangling": 7,
+    "external-bad": 28
+   }
+  },
+  {
+   "law_id": "503AC1000000082",
+   "law": "特定患者等の郵便等を用いて行う投票方法の特例に関する法律",
+   "before": 22,
+   "after": 33,
+   "delta": 11,
+   "before_by_kind": {
+    "internal-dangling": 16,
+    "relative-dangling": 0,
+    "external-bad": 6
+   },
+   "after_by_kind": {
+    "internal-dangling": 29,
+    "relative-dangling": 0,
+    "external-bad": 4
+   }
+  },
+  {
+   "law_id": "410AC0000000137",
+   "law": "一般会計における債務の承継等に伴い必要な財源の確保に係る特別措置に関する法律",
+   "before": 7,
+   "after": 17,
+   "delta": 10,
+   "before_by_kind": {
+    "internal-dangling": 6,
+    "relative-dangling": 0,
+    "external-bad": 1
+   },
+   "after_by_kind": {
+    "internal-dangling": 16,
+    "relative-dangling": 0,
+    "external-bad": 1
+   }
+  },
+  {
+   "law_id": "504AC0000000068",
+   "law": "刑法等の一部を改正する法律の施行に伴う関係法律の整理等に関する法律",
+   "before": 148,
+   "after": 158,
+   "delta": 10,
+   "before_by_kind": {
+    "internal-dangling": 122,
+    "relative-dangling": 5,
+    "external-bad": 21
+   },
+   "after_by_kind": {
+    "internal-dangling": 133,
+    "relative-dangling": 5,
+    "external-bad": 20
+   }
+  },
+  {
+   "law_id": "414CO0000000349",
+   "law": "国際受刑者移送法施行令",
+   "before": 89,
+   "after": 99,
+   "delta": 10,
+   "before_by_kind": {
+    "internal-dangling": 79,
+    "relative-dangling": 9,
+    "external-bad": 1
+   },
+   "after_by_kind": {
+    "internal-dangling": 90,
+    "relative-dangling": 9,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "429M60000008079",
+   "law": "地方独立行政法人法別表及び地方独立行政法人法施行令第五条第一項の総務省令で定める事務を定める省令",
+   "before": 115,
+   "after": 125,
+   "delta": 10,
+   "before_by_kind": {
+    "internal-dangling": 40,
+    "relative-dangling": 30,
+    "external-bad": 45
+   },
+   "after_by_kind": {
+    "internal-dangling": 40,
+    "relative-dangling": 30,
+    "external-bad": 55
+   }
+  },
+  {
+   "law_id": "415CO0000000160",
+   "law": "平成十五年度における国民年金法による年金の額等の改定の特例に関する法律に基づく厚生労働省関係法令による年金等の額の改定等に関する政令",
+   "before": 164,
+   "after": 174,
+   "delta": 10,
+   "before_by_kind": {
+    "internal-dangling": 130,
+    "relative-dangling": 21,
+    "external-bad": 13
+   },
+   "after_by_kind": {
+    "internal-dangling": 143,
+    "relative-dangling": 21,
+    "external-bad": 10
+   }
+  },
+  {
+   "law_id": "505AC1000000089",
+   "law": "特定不法行為等に係る被害者の迅速かつ円滑な救済に資するための日本司法支援センターの業務の特例並びに宗教法人による財産の処分及び管理の特例に関する法律",
+   "before": 53,
+   "after": 63,
+   "delta": 10,
+   "before_by_kind": {
+    "internal-dangling": 43,
+    "relative-dangling": 9,
+    "external-bad": 1
+   },
+   "after_by_kind": {
+    "internal-dangling": 53,
+    "relative-dangling": 9,
+    "external-bad": 1
+   }
+  },
+  {
+   "law_id": "413CO0000000424",
+   "law": "確定給付企業年金法施行令",
+   "before": 57,
+   "after": 67,
+   "delta": 10,
+   "before_by_kind": {
+    "internal-dangling": 52,
+    "relative-dangling": 3,
+    "external-bad": 2
+   },
+   "after_by_kind": {
+    "internal-dangling": 64,
+    "relative-dangling": 3,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "508CO0000000087",
+   "law": "公立義務教育諸学校の学級編制及び教職員定数の標準に関する法律の一部を改正する法律の施行に伴う経過措置に関する政令",
+   "before": 10,
+   "after": 19,
+   "delta": 9,
+   "before_by_kind": {
+    "internal-dangling": 10,
+    "relative-dangling": 0,
+    "external-bad": 0
+   },
+   "after_by_kind": {
+    "internal-dangling": 19,
+    "relative-dangling": 0,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "409M50000040021",
+   "law": "厚生年金保険法等の一部を改正する法律等の施行に伴う存続組合及び指定基金に係る特例業務等に関する省令",
+   "before": 500,
+   "after": 509,
+   "delta": 9,
+   "before_by_kind": {
+    "internal-dangling": 430,
+    "relative-dangling": 15,
+    "external-bad": 55
+   },
+   "after_by_kind": {
+    "internal-dangling": 490,
+    "relative-dangling": 18,
+    "external-bad": 1
+   }
+  },
+  {
+   "law_id": "406M50400000001",
+   "law": "届出自動車教習所が行う教習の課程の指定に関する規則",
+   "before": 31,
+   "after": 40,
+   "delta": 9,
+   "before_by_kind": {
+    "internal-dangling": 31,
+    "relative-dangling": 0,
+    "external-bad": 0
+   },
+   "after_by_kind": {
+    "internal-dangling": 40,
+    "relative-dangling": 0,
+    "external-bad": 0
+   }
+  },
+  {
+   "law_id": "422M60000002004",
+   "law": "資金移動業者に関する内閣府令",
+   "before": 92,
+   "after": 101,
+   "delta": 9,
+   "before_by_kind": {
+    "internal-dangling": 76,
+    "relative-dangling": 8,
+    "external-bad": 8
+   },
+   "after_by_kind": {
+    "internal-dangling": 91,
+    "relative-dangling": 8,
+    "external-bad": 2
+   }
+  },
+  {
+   "law_id": "503CO0000000128",
+   "law": "電子計算機を使用して作成する国税関係帳簿書類の保存方法等の特例に関する法律施行令",
+   "before": 30,
+   "after": 39,
+   "delta": 9,
+   "before_by_kind": {
+    "internal-dangling": 10,
+    "relative-dangling": 7,
+    "external-bad": 13
+   },
+   "after_by_kind": {
+    "internal-dangling": 17,
+    "relative-dangling": 13,
+    "external-bad": 9
+   }
+  }
+ ]
+}

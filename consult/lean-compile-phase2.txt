@@ -1,0 +1,13 @@
+# Lean 4.33.1 compile results (Phase 2)
+
+command: /home/hatch/.elan/bin/elan run leanprover/lean4:v4.33.1 lean <file>
+
+DenshiShomei.lean PASS
+lean/KaishahoKisoku.lean PASS
+lean/KaishahoSeirei.lean PASS
+lean/Keiho.lean PASS
+lean/Keiso.lean PASS
+lean/Kenpo.lean PASS
+lean/Minpo.lean PASS
+lean/Minso.lean PASS
+lean/Shoho.lean PASS

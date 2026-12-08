@@ -73,6 +73,7 @@ def main() -> int:
     ap.add_argument("--law-id", action="append", default=[], help="指定 law_id だけをチェックする")
     ap.add_argument("--law-id-file", default=None, help="チェック対象 law_id を1行1件で列挙したファイル")
     ap.add_argument("--no-write", action="store_true", help="summary/faults CSV を書かない")
+    ap.add_argument("--extraction-mode", choices=("legacy", "structural"), default="structural")
     args = ap.parse_args()
 
     if args.skip_index:
@@ -141,7 +142,7 @@ def main() -> int:
             mentioned = title_searcher.find_any(full_text)
             mentioned.discard(structure.title)
             external_laws = {t: external_law_for(t) for t in mentioned}
-            report_full = analyze_structure(structure, external_laws)
+            report_full = analyze_structure(structure, external_laws, extraction_mode=args.extraction_mode)
             report = {
                 "law_id": structure.law_id,
                 "title": structure.title,

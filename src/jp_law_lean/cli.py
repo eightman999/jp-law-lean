@@ -58,7 +58,7 @@ def cmd_generate(args: argparse.Namespace) -> int:
     external_paths = list(dict.fromkeys(external_paths))
     external_laws = load_external_laws(external_paths)
 
-    report = analyze_structure(structure, external_laws)
+    report = analyze_structure(structure, external_laws, extraction_mode=args.extraction_mode)
     lean_text = generate_lean(structure, report, external_laws)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(lean_text, encoding="utf-8")
@@ -157,6 +157,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--no-default-externals",
         action="store_true",
         help="external-*.json の自動読込を無効化する",
+    )
+    generate.add_argument(
+        "--extraction-mode",
+        choices=("legacy", "structural"),
+        default="structural",
+        help="参照抽出モード (既定: structural)",
     )
     generate.set_defaults(func=cmd_generate)
 
