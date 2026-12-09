@@ -1,11 +1,14 @@
 {
  "laws": 9582,
  "articles": 248573,
- "internal": 399573,
- "relative": 246706,
- "external": 604684,
- "external_checked": 568651,
- "external_bad": 15571,
- "dangling_internal": 64128,
- "dangling_relative": 8938
+ "internal": 367408,
+ "relative": 243277,
+ "external": 599972,
+ "external_checked": 567209,
+ "external_bad": 13457,
+ "dangling_internal": 46587,
+ "dangling_relative": 6610,
+ "supplement_refs": 28669,
+ "unchecked_structural": 28169,
+ "versioned_outdated": 12194
 }

@@ -221,6 +221,29 @@ class SupplementBlock:
     articles: List[Article] = field(default_factory=list)
     label: str = ""
     law_num: str = ""
+    extract: bool = False
+
+    @property
+    def article_keys(self) -> List[ArticleKey]:
+        return [article.key for article in self.articles if not article.deleted]
+
+    @property
+    def para_counts(self) -> Dict[ArticleKey, int]:
+        counts: Dict[ArticleKey, int] = {}
+        for article in self.articles:
+            if not article.deleted:
+                counts.setdefault(article.key, len(article.paragraphs))
+        return counts
+
+    @property
+    def item_counts(self) -> Dict[Tuple[int, ...], int]:
+        counts: Dict[Tuple[int, ...], int] = {}
+        for article in self.articles:
+            if article.deleted:
+                continue
+            for paragraph in article.paragraphs:
+                counts[article.key + (paragraph.num,)] = paragraph.item_count
+        return counts
 
 
 @dataclass
@@ -231,6 +254,7 @@ class LawStructure:
     title: str = ""
     law_id: str = ""
     revision_id: str = ""
+    law_num: str = ""
 
     @property
     def article_keys(self) -> List[ArticleKey]:
@@ -612,10 +636,14 @@ def parse_law(data: Dict[str, Any]) -> LawStructure:
         tag = node.get("tag")
         if tag == "SupplProvision":
             attr = node.get("attr", {}) or {}
+            label = text_of(_direct_children(node, "SupplProvisionLabel"))
+            if not label:
+                label = text_of(_direct_children(node, "SupplProvisionTitle"))
             block = SupplementBlock(
                 index=len(supplements) + 1,
-                label=text_of(_direct_children(node, "SupplProvisionTitle")),
+                label=label,
                 law_num=str(attr.get("AmendLawNum", attr.get("Num", ""))),
+                extract=str(attr.get("Extract", "")).lower() == "true",
             )
             supplements.append(block)
             for child in _children(node):
@@ -646,7 +674,39 @@ def parse_law(data: Dict[str, Any]) -> LawStructure:
         title=str(revision.get("law_title", "")),
         law_id=str(law_info.get("law_id", "")),
         revision_id=str(revision.get("law_revision_id", "")),
+        law_num=str(law_info.get("law_num", "")),
     )
+
+
+@dataclass
+class ExternalSupplement:
+    index: int
+    articles: Dict[ArticleKey, List[int]]
+    label: str = ""
+    law_num: str = ""
+    extract: bool = False
+
+    def __post_init__(self) -> None:
+        normalized: Dict[ArticleKey, List[int]] = {}
+        for key, paras in self.articles.items():
+            normalized.setdefault(normalize_article_key(key), paras)
+        self.articles = normalized
+
+    @property
+    def article_keys(self) -> List[ArticleKey]:
+        return list(self.articles.keys())
+
+    @property
+    def para_counts(self) -> Dict[ArticleKey, int]:
+        return {key: len(paras) for key, paras in self.articles.items()}
+
+    @property
+    def item_counts(self) -> Dict[Tuple[int, ...], int]:
+        counts: Dict[Tuple[int, ...], int] = {}
+        for key, paras in self.articles.items():
+            for para_index, item_count in enumerate(paras, 1):
+                counts[key + (para_index,)] = item_count
+        return counts
 
 
 @dataclass
@@ -656,6 +716,7 @@ class ExternalLaw:
     law_num: str
     articles: Dict[ArticleKey, List[int]]
     source_name: str = ""
+    supplements: List[ExternalSupplement] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         normalized: Dict[ArticleKey, List[int]] = {}
@@ -692,10 +753,30 @@ def parse_external_law(data: Dict[str, Any], source_name: str = "") -> ExternalL
         key = parse_article_num(raw_num)
         paras = [int(count) for count in entry.get("paras", []) or []]
         articles.setdefault(key, paras)
+    supplements: List[ExternalSupplement] = []
+    for index, entry in enumerate(data.get("supplements", []) or [], 1):
+        supplement_articles: Dict[ArticleKey, List[int]] = {}
+        for article_entry in entry.get("articles", []) or []:
+            raw_num = str(article_entry.get("num", ""))
+            if ":" in raw_num or article_entry.get("deleted"):
+                continue
+            key = parse_article_num(raw_num)
+            paras = [int(count) for count in article_entry.get("paras", []) or []]
+            supplement_articles.setdefault(key, paras)
+        supplements.append(
+            ExternalSupplement(
+                index=int(entry.get("index", index)),
+                articles=supplement_articles,
+                label=str(entry.get("label", "")),
+                law_num=str(entry.get("law_num", "")),
+                extract=bool(entry.get("extract", False)),
+            )
+        )
     return ExternalLaw(
         name=str(data.get("title", "")),
         law_id=str(data.get("law_id", "")),
         law_num=str(data.get("law_num", "")),
         articles=articles,
         source_name=source_name,
+        supplements=supplements,
     )

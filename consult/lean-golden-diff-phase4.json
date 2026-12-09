@@ -1,0 +1,4044 @@
+{
+  "denshi": {
+    "file": "DenshiShomei.lean",
+    "generated_chars": 19737,
+    "comparison": {
+      "main_exact": true,
+      "table_diffs": {
+        "articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 47,
+          "after_entries": 47,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "gyofukuArticles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 87,
+          "after_entries": 87,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "keihoArticles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 301,
+          "after_entries": 290,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "gyofukuParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 87,
+          "after_entries": 87,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "keihoParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 301,
+          "after_entries": 290,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "paraCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 47,
+          "after_entries": 47,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "gyofukuItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 16,
+          "after_entries": 16,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "itemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 14,
+          "after_entries": 14,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "keihoItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 26,
+          "after_entries": 26,
+          "before_deep": 0,
+          "after_deep": 0
+        }
+      },
+      "ref_diffs": {
+        "danglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "gyofukuDanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "gyofukuRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 3,
+          "after_entries": 3,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "keihoDanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "keihoRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 138,
+          "after_entries": 138,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "relativeDanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "relativeRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 59,
+          "after_entries": 59,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        }
+      }
+    },
+    "summary": {
+      "main_exact": true,
+      "ref_lists_exact": 8,
+      "ref_lists": 8,
+      "table_count": 9
+    }
+  },
+  "kenpo": {
+    "file": "lean/Kenpo.lean",
+    "generated_chars": 5684,
+    "comparison": {
+      "main_exact": true,
+      "table_diffs": {
+        "articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 103,
+          "after_entries": 103,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "paraCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 103,
+          "after_entries": 103,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "itemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 2,
+          "after_entries": 2,
+          "before_deep": 0,
+          "after_deep": 0
+        }
+      },
+      "ref_diffs": {
+        "danglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "relativeDanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "relativeRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 8,
+          "after_entries": 8,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        }
+      }
+    },
+    "summary": {
+      "main_exact": true,
+      "ref_lists_exact": 4,
+      "ref_lists": 4,
+      "table_count": 3
+    }
+  },
+  "minpo": {
+    "file": "lean/Minpo.lean",
+    "generated_chars": 108746,
+    "comparison": {
+      "main_exact": false,
+      "table_diffs": {
+        "articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 1173,
+          "after_entries": 1152,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_141ac0000000053Articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 86,
+          "after_entries": 83,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_354ac0000000004Articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 250,
+          "after_entries": 248,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_403ac0000000090Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 61,
+          "after_entries": 61,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_414ac0000000099Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 52,
+          "after_entries": 52,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_415ac0000000138Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 62,
+          "after_entries": 62,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_416ac0000000151Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 44,
+          "after_entries": 44,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_419ac0000000102Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 104,
+          "after_entries": 104,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_423ac0000000051Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 123,
+          "after_entries": 123,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "minsoArticles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 475,
+          "after_entries": 474,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_141ac0000000053ParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 86,
+          "after_entries": 83,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_354ac0000000004ParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 250,
+          "after_entries": 248,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_403ac0000000090ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 61,
+          "after_entries": 61,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_414ac0000000099ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 52,
+          "after_entries": 52,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_415ac0000000138ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 62,
+          "after_entries": 62,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_416ac0000000151ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 44,
+          "after_entries": 44,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_419ac0000000102ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 104,
+          "after_entries": 104,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_423ac0000000051ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 123,
+          "after_entries": 123,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "minsoParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 475,
+          "after_entries": 474,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "paraCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 1173,
+          "after_entries": 1152,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "itemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 110,
+          "after_entries": 110,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_141ac0000000053ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 19,
+          "after_entries": 19,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_354ac0000000004ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 59,
+          "after_entries": 59,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_403ac0000000090ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 2,
+          "after_entries": 2,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_414ac0000000099ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 20,
+          "after_entries": 20,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_415ac0000000138ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 23,
+          "after_entries": 23,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_416ac0000000151ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 21,
+          "after_entries": 21,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_419ac0000000102ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 56,
+          "after_entries": 56,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_423ac0000000051ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 28,
+          "after_entries": 28,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "minsoItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 61,
+          "after_entries": 61,
+          "before_deep": 0,
+          "after_deep": 0
+        }
+      },
+      "ref_diffs": {
+        "danglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_141ac0000000053DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_141ac0000000053Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 2,
+          "after_entries": 2,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_354ac0000000004DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_354ac0000000004Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 9,
+          "after_entries": 9,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_403ac0000000090DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_403ac0000000090Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 2,
+          "after_entries": 2,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_414ac0000000099DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_414ac0000000099Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_415ac0000000138DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_415ac0000000138Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_416ac0000000151DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_416ac0000000151Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_419ac0000000102DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_419ac0000000102Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_423ac0000000051DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_423ac0000000051Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 2,
+          "after_entries": 2,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "minsoDanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "minsoRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "refs": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 659,
+          "after_entries": 672,
+          "shallow_missing": 0,
+          "shallow_added": 13,
+          "missing_sample": [],
+          "added_sample": [
+            [
+              [
+                "dst",
+                [
+                  520,
+                  9
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  520,
+                  18
+                ]
+              ],
+              [
+                "srcPara",
+                1
+              ]
+            ],
+            [
+              [
+                "dst",
+                [
+                  520,
+                  10
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  520,
+                  18
+                ]
+              ],
+              [
+                "srcPara",
+                1
+              ]
+            ],
+            [
+              [
+                "dst",
+                [
+                  520,
+                  11
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  520,
+                  18
+                ]
+              ],
+              [
+                "srcPara",
+                1
+              ]
+            ],
+            [
+              [
+                "dst",
+                [
+                  644,
+                  2
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  671
+                ]
+              ],
+              [
+                "srcPara",
+                1
+              ]
+            ],
+            [
+              [
+                "dst",
+                [
+                  648,
+                  2
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  671
+                ]
+              ],
+              [
+                "srcPara",
+                1
+              ]
+            ]
+          ]
+        },
+        "relativeDanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "relativeRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 599,
+          "after_entries": 599,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        }
+      }
+    },
+    "summary": {
+      "main_exact": false,
+      "ref_lists_exact": 21,
+      "ref_lists": 22,
+      "table_count": 30
+    }
+  },
+  "shoho": {
+    "file": "lean/Shoho.lean",
+    "generated_chars": 84198,
+    "comparison": {
+      "main_exact": false,
+      "table_diffs": {
+        "articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 264,
+          "after_entries": 253,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_322ac0000000067Articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 473,
+          "after_entries": 513,
+          "before_deep": 0,
+          "after_deep": 47
+        },
+        "law_327ac0000000231Articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 352,
+          "after_entries": 361,
+          "before_deep": 0,
+          "after_deep": 12
+        },
+        "law_420ac0000000056Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 96,
+          "after_entries": 96,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "minpoArticles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 1173,
+          "after_entries": 1152,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "shohoArticles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 264,
+          "after_entries": 253,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_322ac0000000067ParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 473,
+          "after_entries": 513,
+          "before_deep": 0,
+          "after_deep": 47
+        },
+        "law_327ac0000000231ParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 352,
+          "after_entries": 361,
+          "before_deep": 0,
+          "after_deep": 12
+        },
+        "law_420ac0000000056ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 96,
+          "after_entries": 96,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "minpoParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 1173,
+          "after_entries": 1152,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "paraCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 264,
+          "after_entries": 253,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "shohoParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 264,
+          "after_entries": 253,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "itemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 30,
+          "after_entries": 30,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_322ac0000000067ItemCounts": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 77,
+          "after_entries": 88,
+          "before_deep": 0,
+          "after_deep": 11
+        },
+        "law_327ac0000000231ItemCounts": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 121,
+          "after_entries": 125,
+          "before_deep": 0,
+          "after_deep": 4
+        },
+        "law_420ac0000000056ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 31,
+          "after_entries": 31,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "minpoItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 110,
+          "after_entries": 110,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "shohoItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 30,
+          "after_entries": 30,
+          "before_deep": 0,
+          "after_deep": 0
+        }
+      },
+      "ref_diffs": {
+        "danglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_322ac0000000067DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_322ac0000000067Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_327ac0000000231DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_327ac0000000231Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_420ac0000000056DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_420ac0000000056Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 7,
+          "after_entries": 7,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "minpoDanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "minpoRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 4,
+          "after_entries": 4,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 96,
+          "after_entries": 96,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "relativeDanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "relativeRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 123,
+          "after_entries": 123,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "shohoDanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "shohoRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        }
+      }
+    },
+    "summary": {
+      "main_exact": false,
+      "ref_lists_exact": 14,
+      "ref_lists": 14,
+      "table_count": 18
+    }
+  },
+  "keiho": {
+    "file": "lean/Keiho.lean",
+    "generated_chars": 20710,
+    "comparison": {
+      "main_exact": false,
+      "table_diffs": {
+        "articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 301,
+          "after_entries": 290,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "paraCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 301,
+          "after_entries": 290,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "itemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 26,
+          "after_entries": 26,
+          "before_deep": 0,
+          "after_deep": 0
+        }
+      },
+      "ref_diffs": {
+        "danglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "refs": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 206,
+          "after_entries": 222,
+          "shallow_missing": 0,
+          "shallow_added": 16,
+          "missing_sample": [],
+          "added_sample": [
+            [
+              [
+                "dst",
+                [
+                  163,
+                  3
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  2
+                ]
+              ],
+              [
+                "srcPara",
+                1
+              ]
+            ],
+            [
+              [
+                "dst",
+                [
+                  163,
+                  4
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  2
+                ]
+              ],
+              [
+                "srcPara",
+                1
+              ]
+            ],
+            [
+              [
+                "dst",
+                [
+                  225,
+                  2
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  3
+                ]
+              ],
+              [
+                "srcPara",
+                1
+              ]
+            ],
+            [
+              [
+                "dst",
+                [
+                  226,
+                  2
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  3
+                ]
+              ],
+              [
+                "srcPara",
+                1
+              ]
+            ],
+            [
+              [
+                "dst",
+                [
+                  226,
+                  3
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  3
+                ]
+              ],
+              [
+                "srcPara",
+                1
+              ]
+            ]
+          ]
+        },
+        "relativeDanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "relativeRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 155,
+          "after_entries": 155,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        }
+      }
+    },
+    "summary": {
+      "main_exact": false,
+      "ref_lists_exact": 3,
+      "ref_lists": 4,
+      "table_count": 3
+    }
+  },
+  "minso": {
+    "file": "lean/Minso.lean",
+    "generated_chars": 163072,
+    "comparison": {
+      "main_exact": false,
+      "table_diffs": {
+        "articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 475,
+          "after_entries": 474,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "keisoArticles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 724,
+          "after_entries": 723,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_322ac0000000067Articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 473,
+          "after_entries": 513,
+          "before_deep": 0,
+          "after_deep": 47
+        },
+        "law_322ac0000000194Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 12,
+          "after_entries": 12,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_405ac0000000047Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 45,
+          "after_entries": 45,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_413ac0000000075Articles": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 357,
+          "after_entries": 365,
+          "before_deep": 0,
+          "after_deep": 8
+        },
+        "law_414ac0000000099Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 52,
+          "after_entries": 52,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_414ac0000000122Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 33,
+          "after_entries": 33,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_417ac0000000086Articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 1078,
+          "after_entries": 1077,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_502ac0000000022Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 19,
+          "after_entries": 19,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "minpoArticles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 1173,
+          "after_entries": 1152,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "keisoParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 724,
+          "after_entries": 723,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_322ac0000000067ParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 473,
+          "after_entries": 513,
+          "before_deep": 0,
+          "after_deep": 47
+        },
+        "law_322ac0000000194ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 12,
+          "after_entries": 12,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_405ac0000000047ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 45,
+          "after_entries": 45,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_413ac0000000075ParaCounts": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 357,
+          "after_entries": 365,
+          "before_deep": 0,
+          "after_deep": 8
+        },
+        "law_414ac0000000099ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 52,
+          "after_entries": 52,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_414ac0000000122ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 33,
+          "after_entries": 33,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_417ac0000000086ParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 1078,
+          "after_entries": 1077,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_502ac0000000022ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 19,
+          "after_entries": 19,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "minpoParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 1173,
+          "after_entries": 1152,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "paraCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 475,
+          "after_entries": 474,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "itemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 61,
+          "after_entries": 61,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "keisoItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 93,
+          "after_entries": 93,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_322ac0000000067ItemCounts": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 77,
+          "after_entries": 88,
+          "before_deep": 0,
+          "after_deep": 11
+        },
+        "law_322ac0000000194ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_405ac0000000047ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 19,
+          "after_entries": 19,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_413ac0000000075ItemCounts": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 239,
+          "after_entries": 245,
+          "before_deep": 0,
+          "after_deep": 6
+        },
+        "law_414ac0000000099ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 20,
+          "after_entries": 20,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_414ac0000000122ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 3,
+          "after_entries": 3,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_417ac0000000086ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 525,
+          "after_entries": 525,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_502ac0000000022ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 5,
+          "after_entries": 5,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "minpoItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 110,
+          "after_entries": 110,
+          "before_deep": 0,
+          "after_deep": 0
+        }
+      },
+      "ref_diffs": {
+        "danglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "keisoDanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "keisoRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 4,
+          "after_entries": 4,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_322ac0000000067DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_322ac0000000067Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_322ac0000000194DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_322ac0000000194Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 6,
+          "after_entries": 6,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_405ac0000000047DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_405ac0000000047Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 2,
+          "after_entries": 2,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_413ac0000000075DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_413ac0000000075Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_414ac0000000099DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_414ac0000000099Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 3,
+          "after_entries": 3,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_414ac0000000122DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_414ac0000000122Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_417ac0000000086DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_417ac0000000086Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_502ac0000000022DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_502ac0000000022Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "minpoDanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "minpoRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 5,
+          "after_entries": 5,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "refs": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 471,
+          "after_entries": 476,
+          "shallow_missing": 0,
+          "shallow_added": 5,
+          "missing_sample": [],
+          "added_sample": [
+            [
+              [
+                "dst",
+                [
+                  3,
+                  3
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  3,
+                  10
+                ]
+              ],
+              [
+                "srcPara",
+                1
+              ]
+            ],
+            [
+              [
+                "dst",
+                [
+                  156,
+                  2
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  170
+                ]
+              ],
+              [
+                "srcPara",
+                5
+              ]
+            ],
+            [
+              [
+                "dst",
+                [
+                  157,
+                  2
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  170
+                ]
+              ],
+              [
+                "srcPara",
+                5
+              ]
+            ],
+            [
+              [
+                "dst",
+                [
+                  203,
+                  2
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  210
+                ]
+              ],
+              [
+                "srcPara",
+                1
+              ]
+            ],
+            [
+              [
+                "dst",
+                [
+                  203,
+                  3
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  210
+                ]
+              ],
+              [
+                "srcPara",
+                1
+              ]
+            ]
+          ]
+        },
+        "relativeDanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "relativeRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 456,
+          "after_entries": 456,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        }
+      }
+    },
+    "summary": {
+      "main_exact": false,
+      "ref_lists_exact": 23,
+      "ref_lists": 24,
+      "table_count": 33
+    }
+  },
+  "keiso": {
+    "file": "lean/Keiso.lean",
+    "generated_chars": 171647,
+    "comparison": {
+      "main_exact": false,
+      "table_diffs": {
+        "articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 724,
+          "after_entries": 723,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "keihoArticles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 301,
+          "after_entries": 290,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "kenpoArticles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 103,
+          "after_entries": 103,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_305ac0000000009Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 4,
+          "after_entries": 4,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_322ac0000000164Articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 294,
+          "after_entries": 392,
+          "before_deep": 0,
+          "after_deep": 99
+        },
+        "law_323ac0000000147Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 77,
+          "after_entries": 77,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_325ac0000000001Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 28,
+          "after_entries": 28,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_325ac1000000100Articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 416,
+          "after_entries": 407,
+          "before_deep": 0,
+          "after_deep": 2
+        },
+        "law_326co0000000319Articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 289,
+          "after_entries": 315,
+          "before_deep": 0,
+          "after_deep": 27
+        },
+        "law_327ac0000000240Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 47,
+          "after_entries": 47,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_362ac0000000064Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 10,
+          "after_entries": 10,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_403ac0000000077Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 88,
+          "after_entries": 88,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_411ac0000000136Articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 80,
+          "after_entries": 79,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_411ac0000000147Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 43,
+          "after_entries": 43,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_411ac0100000052Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 20,
+          "after_entries": 20,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_421ac0000000066Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 34,
+          "after_entries": 34,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_425ac0000000086Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 6,
+          "after_entries": 6,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_505ac0000000067Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 50,
+          "after_entries": 50,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "minsoArticles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 475,
+          "after_entries": 474,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "keihoParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 301,
+          "after_entries": 290,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "kenpoParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 103,
+          "after_entries": 103,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_305ac0000000009ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 4,
+          "after_entries": 4,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_322ac0000000164ParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 294,
+          "after_entries": 392,
+          "before_deep": 0,
+          "after_deep": 99
+        },
+        "law_323ac0000000147ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 77,
+          "after_entries": 77,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_325ac0000000001ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 28,
+          "after_entries": 28,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_325ac1000000100ParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 416,
+          "after_entries": 407,
+          "before_deep": 0,
+          "after_deep": 2
+        },
+        "law_326co0000000319ParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 289,
+          "after_entries": 315,
+          "before_deep": 0,
+          "after_deep": 27
+        },
+        "law_327ac0000000240ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 47,
+          "after_entries": 47,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_362ac0000000064ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 10,
+          "after_entries": 10,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_403ac0000000077ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 88,
+          "after_entries": 88,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_411ac0000000136ParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 80,
+          "after_entries": 79,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_411ac0000000147ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 43,
+          "after_entries": 43,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_411ac0100000052ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 20,
+          "after_entries": 20,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_421ac0000000066ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 34,
+          "after_entries": 34,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_425ac0000000086ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 6,
+          "after_entries": 6,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_505ac0000000067ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 50,
+          "after_entries": 50,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "minsoParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 475,
+          "after_entries": 474,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "paraCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 724,
+          "after_entries": 723,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "itemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 93,
+          "after_entries": 93,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "keihoItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 26,
+          "after_entries": 26,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "kenpoItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 2,
+          "after_entries": 2,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_305ac0000000009ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 2,
+          "after_entries": 2,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_322ac0000000164ItemCounts": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 97,
+          "after_entries": 123,
+          "before_deep": 0,
+          "after_deep": 26
+        },
+        "law_323ac0000000147ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 13,
+          "after_entries": 13,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_325ac0000000001ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_325ac1000000100ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 117,
+          "after_entries": 117,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_326co0000000319ItemCounts": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 106,
+          "after_entries": 124,
+          "before_deep": 0,
+          "after_deep": 18
+        },
+        "law_327ac0000000240ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 8,
+          "after_entries": 8,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_362ac0000000064ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_403ac0000000077ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 32,
+          "after_entries": 32,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_411ac0000000136ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 16,
+          "after_entries": 16,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_411ac0000000147ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 11,
+          "after_entries": 11,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_411ac0100000052ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 2,
+          "after_entries": 2,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_421ac0000000066ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 12,
+          "after_entries": 12,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_425ac0000000086ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_505ac0000000067ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 24,
+          "after_entries": 24,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "minsoItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 61,
+          "after_entries": 61,
+          "before_deep": 0,
+          "after_deep": 0
+        }
+      },
+      "ref_diffs": {
+        "danglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 2,
+          "after_entries": 2,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "keihoDanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "keihoRefs": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 130,
+          "after_entries": 148,
+          "shallow_missing": 0,
+          "shallow_added": 18,
+          "missing_sample": [],
+          "added_sample": [
+            [
+              [
+                "dst",
+                [
+                  225,
+                  2
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  316,
+                  33
+                ]
+              ],
+              [
+                "srcPara",
+                1
+              ]
+            ],
+            [
+              [
+                "dst",
+                [
+                  226,
+                  2
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  316,
+                  33
+                ]
+              ],
+              [
+                "srcPara",
+                1
+              ]
+            ],
+            [
+              [
+                "dst",
+                [
+                  226,
+                  3
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  316,
+                  33
+                ]
+              ],
+              [
+                "srcPara",
+                1
+              ]
+            ],
+            [
+              [
+                "dst",
+                [
+                  96,
+                  2
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  350,
+                  2
+                ]
+              ],
+              [
+                "srcPara",
+                2
+              ]
+            ],
+            [
+              [
+                "dst",
+                [
+                  96,
+                  3
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  350,
+                  2
+                ]
+              ],
+              [
+                "srcPara",
+                2
+              ]
+            ]
+          ]
+        },
+        "kenpoDanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "kenpoRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_305ac0000000009DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_305ac0000000009Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_322ac0000000164DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_322ac0000000164Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 16,
+          "after_entries": 16,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_323ac0000000147DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_323ac0000000147Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 5,
+          "after_entries": 5,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_325ac0000000001DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_325ac0000000001Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_325ac1000000100DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_325ac1000000100Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_326co0000000319DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_326co0000000319Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 8,
+          "after_entries": 8,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_327ac0000000240DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_327ac0000000240Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_362ac0000000064DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_362ac0000000064Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_403ac0000000077DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_403ac0000000077Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_411ac0000000136DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_411ac0000000136Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 15,
+          "after_entries": 15,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_411ac0000000147DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_411ac0000000147Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 2,
+          "after_entries": 2,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_411ac0100000052DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_411ac0100000052Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 25,
+          "after_entries": 25,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_421ac0000000066DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_421ac0000000066Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 2,
+          "after_entries": 2,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_425ac0000000086DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_425ac0000000086Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 3,
+          "after_entries": 3,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_505ac0000000067DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_505ac0000000067Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 25,
+          "after_entries": 25,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "minsoDanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "minsoRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "refs": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 1262,
+          "after_entries": 1300,
+          "shallow_missing": 0,
+          "shallow_added": 38,
+          "missing_sample": [],
+          "added_sample": [
+            [
+              [
+                "dst",
+                [
+                  112
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  142
+                ]
+              ],
+              [
+                "srcPara",
+                1
+              ]
+            ],
+            [
+              [
+                "dst",
+                [
+                  113
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  142
+                ]
+              ],
+              [
+                "srcPara",
+                1
+              ]
+            ],
+            [
+              [
+                "dst",
+                [
+                  123,
+                  2
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  222
+                ]
+              ],
+              [
+                "srcPara",
+                1
+              ]
+            ],
+            [
+              [
+                "dst",
+                [
+                  301,
+                  2
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  307,
+                  3
+                ]
+              ],
+              [
+                "srcPara",
+                1
+              ]
+            ],
+            [
+              [
+                "dst",
+                [
+                  271,
+                  4
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  312,
+                  2
+                ]
+              ],
+              [
+                "srcPara",
+                4
+              ]
+            ]
+          ]
+        },
+        "relativeDanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "relativeRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 618,
+          "after_entries": 618,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        }
+      }
+    },
+    "summary": {
+      "main_exact": false,
+      "ref_lists_exact": 38,
+      "ref_lists": 40,
+      "table_count": 57
+    }
+  },
+  "kaishaho-seirei": {
+    "file": "lean/KaishahoSeirei.lean",
+    "generated_chars": 38009,
+    "comparison": {
+      "main_exact": true,
+      "table_diffs": {
+        "articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 4,
+          "after_entries": 4,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_417ac0000000086Articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 1078,
+          "after_entries": 1077,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_417ac0000000086ParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 1078,
+          "after_entries": 1077,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "paraCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 4,
+          "after_entries": 4,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "itemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 2,
+          "after_entries": 2,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_417ac0000000086ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 525,
+          "after_entries": 525,
+          "before_deep": 0,
+          "after_deep": 0
+        }
+      },
+      "ref_diffs": {
+        "danglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_417ac0000000086DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_417ac0000000086Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 35,
+          "after_entries": 35,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "relativeDanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "relativeRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 6,
+          "after_entries": 6,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        }
+      }
+    },
+    "summary": {
+      "main_exact": true,
+      "ref_lists_exact": 6,
+      "ref_lists": 6,
+      "table_count": 6
+    }
+  },
+  "kaishaho-kisoku": {
+    "file": "lean/KaishahoKisoku.lean",
+    "generated_chars": 250854,
+    "comparison": {
+      "main_exact": false,
+      "table_diffs": {
+        "articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 303,
+          "after_entries": 300,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_322ac0000000132Articles": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 316,
+          "after_entries": 326,
+          "before_deep": 0,
+          "after_deep": 10
+        },
+        "law_323ac0000000025Articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 1023,
+          "after_entries": 1097,
+          "before_deep": 0,
+          "after_deep": 79
+        },
+        "law_323ac0000000103Articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 171,
+          "after_entries": 222,
+          "before_deep": 0,
+          "after_deep": 55
+        },
+        "law_323ac0000000242Articles": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 312,
+          "after_entries": 316,
+          "before_deep": 0,
+          "after_deep": 4
+        },
+        "law_324ac0000000181Articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 218,
+          "after_entries": 238,
+          "before_deep": 0,
+          "after_deep": 25
+        },
+        "law_326ac1000000237Articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 115,
+          "after_entries": 128,
+          "before_deep": 0,
+          "after_deep": 14
+        },
+        "law_327ac0000000187Articles": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 50,
+          "after_entries": 59,
+          "before_deep": 0,
+          "after_deep": 9
+        },
+        "law_407ac0000000105Articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 713,
+          "after_entries": 769,
+          "before_deep": 0,
+          "after_deep": 61
+        },
+        "law_410ac0000000105Articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 320,
+          "after_entries": 318,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_416ac0000000149_2Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 9,
+          "after_entries": 9,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_417ac0000000086Articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 1078,
+          "after_entries": 1077,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_418ac0000000108Articles": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 272,
+          "after_entries": 272,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_418m60000010013Articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 179,
+          "after_entries": 179,
+          "before_deep": 0,
+          "after_deep": 1
+        },
+        "law_419ac0000000074Articles": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 129,
+          "after_entries": 126,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_322ac0000000132ParaCounts": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 316,
+          "after_entries": 326,
+          "before_deep": 0,
+          "after_deep": 10
+        },
+        "law_323ac0000000025ParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 1023,
+          "after_entries": 1097,
+          "before_deep": 0,
+          "after_deep": 79
+        },
+        "law_323ac0000000103ParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 171,
+          "after_entries": 222,
+          "before_deep": 0,
+          "after_deep": 55
+        },
+        "law_323ac0000000242ParaCounts": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 312,
+          "after_entries": 316,
+          "before_deep": 0,
+          "after_deep": 4
+        },
+        "law_324ac0000000181ParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 218,
+          "after_entries": 238,
+          "before_deep": 0,
+          "after_deep": 25
+        },
+        "law_326ac1000000237ParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 115,
+          "after_entries": 128,
+          "before_deep": 0,
+          "after_deep": 14
+        },
+        "law_327ac0000000187ParaCounts": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 50,
+          "after_entries": 59,
+          "before_deep": 0,
+          "after_deep": 9
+        },
+        "law_407ac0000000105ParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 713,
+          "after_entries": 769,
+          "before_deep": 0,
+          "after_deep": 61
+        },
+        "law_410ac0000000105ParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 320,
+          "after_entries": 318,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_416ac0000000149_2ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 9,
+          "after_entries": 9,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_417ac0000000086ParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 1078,
+          "after_entries": 1077,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_418ac0000000108ParaCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 272,
+          "after_entries": 272,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_418m60000010013ParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 179,
+          "after_entries": 179,
+          "before_deep": 0,
+          "after_deep": 1
+        },
+        "law_419ac0000000074ParaCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 129,
+          "after_entries": 126,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "paraCounts": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 303,
+          "after_entries": 300,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "itemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 313,
+          "after_entries": 313,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_322ac0000000132ItemCounts": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 115,
+          "after_entries": 120,
+          "before_deep": 0,
+          "after_deep": 5
+        },
+        "law_323ac0000000025ItemCounts": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 462,
+          "after_entries": 489,
+          "before_deep": 0,
+          "after_deep": 27
+        },
+        "law_323ac0000000103ItemCounts": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 50,
+          "after_entries": 64,
+          "before_deep": 0,
+          "after_deep": 14
+        },
+        "law_323ac0000000242ItemCounts": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 131,
+          "after_entries": 132,
+          "before_deep": 0,
+          "after_deep": 1
+        },
+        "law_324ac0000000181ItemCounts": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 89,
+          "after_entries": 97,
+          "before_deep": 0,
+          "after_deep": 8
+        },
+        "law_326ac1000000237ItemCounts": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 23,
+          "after_entries": 26,
+          "before_deep": 0,
+          "after_deep": 3
+        },
+        "law_327ac0000000187ItemCounts": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 32,
+          "after_entries": 37,
+          "before_deep": 0,
+          "after_deep": 5
+        },
+        "law_407ac0000000105ItemCounts": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 360,
+          "after_entries": 385,
+          "before_deep": 0,
+          "after_deep": 25
+        },
+        "law_410ac0000000105ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 134,
+          "after_entries": 134,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_416ac0000000149_2ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_417ac0000000086ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 525,
+          "after_entries": 525,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_418ac0000000108ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 97,
+          "after_entries": 97,
+          "before_deep": 0,
+          "after_deep": 0
+        },
+        "law_418m60000010013ItemCounts": {
+          "exact": false,
+          "shallow_exact": true,
+          "before_entries": 167,
+          "after_entries": 168,
+          "before_deep": 0,
+          "after_deep": 1
+        },
+        "law_419ac0000000074ItemCounts": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 54,
+          "after_entries": 54,
+          "before_deep": 0,
+          "after_deep": 0
+        }
+      },
+      "ref_diffs": {
+        "danglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1,
+          "after_entries": 1,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_322ac0000000132DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_322ac0000000132Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 2,
+          "after_entries": 2,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_323ac0000000025DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_323ac0000000025Refs": {
+          "exact": false,
+          "shallow_exact": false,
+          "before_entries": 29,
+          "after_entries": 29,
+          "shallow_missing": 1,
+          "shallow_added": 0,
+          "missing_sample": [
+            [
+              [
+                "dst",
+                [
+                  27,
+                  22
+                ]
+              ],
+              [
+                "dstItem",
+                0
+              ],
+              [
+                "dstPara",
+                0
+              ],
+              [
+                "src",
+                [
+                  2
+                ]
+              ],
+              [
+                "srcPara",
+                3
+              ]
+            ]
+          ],
+          "added_sample": []
+        },
+        "law_323ac0000000103DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_323ac0000000103Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 4,
+          "after_entries": 4,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_323ac0000000242DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_323ac0000000242Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 4,
+          "after_entries": 4,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_324ac0000000181DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_324ac0000000181Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 2,
+          "after_entries": 2,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_326ac1000000237DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_326ac1000000237Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 2,
+          "after_entries": 2,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_327ac0000000187DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_327ac0000000187Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 3,
+          "after_entries": 3,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_407ac0000000105DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_407ac0000000105Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 3,
+          "after_entries": 3,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_410ac0000000105DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_410ac0000000105Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 2,
+          "after_entries": 2,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_416ac0000000149_2DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_416ac0000000149_2Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 7,
+          "after_entries": 7,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_417ac0000000086DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_417ac0000000086Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 1762,
+          "after_entries": 1762,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_418ac0000000108DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_418ac0000000108Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 3,
+          "after_entries": 3,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_418m60000010013DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_418m60000010013Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 16,
+          "after_entries": 16,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_419ac0000000074DanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "law_419ac0000000074Refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 2,
+          "after_entries": 2,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "refs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 177,
+          "after_entries": 177,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "relativeDanglingRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 0,
+          "after_entries": 0,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        },
+        "relativeRefs": {
+          "exact": true,
+          "shallow_exact": true,
+          "before_entries": 130,
+          "after_entries": 130,
+          "shallow_missing": 0,
+          "shallow_added": 0,
+          "missing_sample": [],
+          "added_sample": []
+        }
+      }
+    },
+    "summary": {
+      "main_exact": false,
+      "ref_lists_exact": 31,
+      "ref_lists": 32,
+      "table_count": 45
+    }
+  }
+}

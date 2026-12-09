@@ -111,8 +111,14 @@ def generate_lean(
     external_laws: Dict[str, ExternalLaw],
 ) -> str:
     """Boolチェッカとnative_decideによるLeanファイル本文を返す。"""
-    refs: List[Dict[str, object]] = list(report.get("refs", []))
-    externals: List[Dict[str, object]] = list(report.get("externals", []))
+    refs: List[Dict[str, object]] = [
+        ref for ref in report.get("refs", [])
+        if str(ref.get("dst_namespace") or "main") == "main"
+    ]
+    externals: List[Dict[str, object]] = [
+        ref for ref in report.get("externals", [])
+        if str(ref.get("dst_namespace") or "main") == "main"
+    ]
     identifiers = external_identifiers(external_laws)
 
     external_groups: Dict[str, List[Dict[str, object]]] = {}
@@ -228,7 +234,10 @@ def generate_lean(
     )
     lines.append("")
 
-    relative_refs: List[Dict[str, object]] = list(report.get("relative_refs", []))
+    relative_refs: List[Dict[str, object]] = [
+        ref for ref in report.get("relative_refs", [])
+        if str(ref.get("dst_namespace") or "main") == "main"
+    ]
     rel_ok = [ref for ref in relative_refs if ref.get("exists", True)]
     rel_dangling = [ref for ref in relative_refs if not ref.get("exists", True)]
     _append_ref_list(lines, "relativeRefs", rel_ok)

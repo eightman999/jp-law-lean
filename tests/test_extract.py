@@ -639,3 +639,265 @@ class StructuralExtractionTest(unittest.TestCase):
         table_refs = [ref for ref in refs if ref.get("unit_type") == "TableColumn"]
         self.assertTrue(table_refs)
         self.assertTrue(all(ref.get("structural_path") for ref in table_refs))
+
+
+def _supplement_node(law_num, children, label="附　則", extract=False):
+    attr = {"AmendLawNum": law_num}
+    if extract:
+        attr["Extract"] = "true"
+    return {
+        "tag": "SupplProvision",
+        "attr": attr,
+        "children": [
+            {"tag": "SupplProvisionLabel", "attr": {}, "children": [label]},
+            *children,
+        ],
+    }
+
+
+def _phase4_law_fixture(main_text, supplement_nodes):
+    return {
+        "law_info": {"law_id": "phase4", "law_num": "令和元年法律第一号"},
+        "revision_info": {"law_title": "附則テスト法", "law_revision_id": "phase4"},
+        "law_full_text": {
+            "tag": "Law",
+            "attr": {},
+            "children": [{
+                "tag": "LawBody",
+                "attr": {},
+                "children": [
+                    {"tag": "MainProvision", "attr": {}, "children": [
+                        _article_node("1", [_paragraph_node(1, main_text)]),
+                    ]},
+                    *supplement_nodes,
+                ],
+            }],
+        },
+    }
+
+
+class SupplementNamespaceTest(unittest.TestCase):
+    """P4: 附則 namespace と版依存参照の分離。"""
+
+    def _structure(self, main_text, supplement_nodes):
+        return parse_law(_phase4_law_fixture(main_text, supplement_nodes))
+
+    def test_supplement_label_law_num_and_extract_flag_are_parsed(self):
+        structure = self._structure("附則第二条を参照する。", [
+            _supplement_node("平成二十五年法律第六十三号", [
+                _article_node("2", [_paragraph_node(1, "附則の条。")])
+            ], extract=True),
+        ])
+        block = structure.supplements[0]
+        self.assertEqual(block.label, "附　則")
+        self.assertEqual(block.law_num, "平成二十五年法律第六十三号")
+        self.assertTrue(block.extract)
+
+    def test_unique_supplement_reference_is_validated_in_supplement_namespace(self):
+        structure = self._structure("附則第二条第一項を参照する。", [
+            _supplement_node("平成二十五年法律第六十三号", [
+                _article_node("2", [_paragraph_node(1, "附則の条。")])
+            ]),
+        ])
+        report = analyze_structure(structure, {})
+        self.assertEqual(report["dangling"]["count"], 0)
+        self.assertEqual(len(report["refs"]), 1)
+        ref = report["refs"][0]
+        self.assertEqual(ref["dst_namespace"], "suppl")
+        self.assertEqual(ref["dst_suppl_law_num"], "平成二十五年法律第六十三号")
+        self.assertTrue(ref["exists"])
+        self.assertEqual(report["counts"]["unchecked_structural_refs"], 0)
+
+    def test_supplement_reference_is_not_reported_as_main_article(self):
+        structure = self._structure("附則第二条を参照する。", [
+            _supplement_node("平成二十五年法律第六十三号", [
+                _article_node("2", [_paragraph_node(1, "附則の条。")])
+            ]),
+        ])
+        report = analyze_structure(structure, {})
+        self.assertTrue(report["refs"])
+        self.assertFalse(any(
+            ref["dst_key"] == "2" and ref.get("dst_namespace", "main") == "main" and "附則" in str(ref.get("ctx"))
+            for ref in report["refs"]
+        ))
+
+    def test_ambiguous_multiple_supplements_are_unchecked_structural_not_fault(self):
+        structure = self._structure("附則第二条を参照する。", [
+            _supplement_node("平成二十五年法律第六十三号", [
+                _article_node("2", [_paragraph_node(1, "附則の条。")])
+            ]),
+            _supplement_node("令和元年法律第二号", [
+                _article_node("2", [_paragraph_node(1, "別の附則の条。")])
+            ]),
+        ])
+        report = analyze_structure(structure, {})
+        self.assertEqual(report["refs"], [])
+        self.assertEqual(report["dangling"]["count"], 0)
+        self.assertEqual(len(report["unchecked_structural_refs"]), 1)
+        ref = report["unchecked_structural_refs"][0]
+        self.assertEqual(ref["classification"], "unchecked-structural")
+        self.assertEqual(ref["dst_namespace"], "suppl")
+        self.assertEqual(ref["suppl_resolution"], "ambiguous-supplement")
+
+    def test_amendment_law_number_uniquely_selects_supplement(self):
+        structure = self._structure("平成二十五年法律第六十三号附則第二条を参照する。", [
+            _supplement_node("平成二五年法律第六三号", [
+                _article_node("2", [_paragraph_node(1, "附則の条。")])
+            ]),
+            _supplement_node("令和元年法律第二号", [
+                _article_node("2", [_paragraph_node(1, "別の附則の条。")])
+            ]),
+        ])
+        report = analyze_structure(structure, {})
+        self.assertEqual(len(report["refs"]), 1)
+        ref = report["refs"][0]
+        self.assertEqual(ref["dst_namespace"], "suppl")
+        self.assertEqual(ref["dst_suppl_index"], 1)
+        self.assertTrue(ref["exists"])
+
+    def test_supplement_namespace_continues_across_connector_enumeration(self):
+        structure = self._structure("附則第二条及び第三条を参照する。", [
+            _supplement_node("平成二十五年法律第六十三号", [
+                _article_node("2", [_paragraph_node(1, "附則の条。")]),
+                _article_node("3", [_paragraph_node(1, "附則の次条。")]),
+            ]),
+        ])
+        report = analyze_structure(structure, {})
+        self.assertEqual(len(report["refs"]), 2)
+        self.assertEqual([ref["dst"] for ref in report["refs"]], [2, 3])
+        self.assertEqual([ref["dst_namespace"] for ref in report["refs"]], ["suppl", "suppl"])
+
+    def test_alias_law_supplement_is_external_supplement_reference(self):
+        from jp_law_lean.extract import extract_sentence
+        from jp_law_lean.parse import ExternalLaw, ExternalSupplement
+
+        target = ExternalLaw(
+            "外部テスト法", "x", "令和元年法律第二号", {(5,): [0]},
+            supplements=[
+                ExternalSupplement(1, {(2,): [0]}, law_num="令和元年法律第二号")
+            ],
+        )
+        article = Article(num=1, branch=0, paragraphs=[])
+        internal, external, _, _ = extract_sentence(
+            "法附則第二条を参照する。",
+            article,
+            1,
+            ["外部テスト法"],
+            alias_map={"法": "外部テスト法"},
+        )
+        self.assertEqual(internal, [])
+        self.assertEqual(len(external), 1)
+        self.assertEqual(external[0]["ext"], "外部テスト法")
+        self.assertEqual(external[0]["dst_namespace"], "suppl")
+
+    def test_dono_law_supplement_gets_supplement_namespace(self):
+        from jp_law_lean.extract import extract_sentence
+
+        article = Article(num=1, branch=0, paragraphs=[])
+        internal, external, _, _ = extract_sentence(
+            "外部テスト法第五条及び同法附則第二条を参照する。",
+            article,
+            1,
+            ["外部テスト法"],
+            alias_last={"last": None},
+        )
+        self.assertEqual(internal, [])
+        self.assertEqual([(ref["dst"], ref.get("dst_namespace")) for ref in external], [(5, "main"), (2, "suppl")])
+        self.assertTrue(all(ref["ext"] == "外部テスト法" for ref in external))
+
+
+    def test_external_supplement_reference_is_validated_against_supplement_structure(self):
+        from jp_law_lean.parse import ExternalLaw, ExternalSupplement
+
+        structure = self._structure(
+            "外部テスト法（以下「法」という。）第五条に規定する。法附則第二条を参照する。",
+            [],
+        )
+        target = ExternalLaw(
+            "外部テスト法", "x", "令和元年法律第二号", {(5,): [0]},
+            supplements=[
+                ExternalSupplement(1, {(2,): [0]}, law_num="令和元年法律第二号")
+            ],
+        )
+        report = analyze_structure(structure, {"外部テスト法": target})
+        supplement_refs = [
+            ref for ref in report["externals"]
+            if ref.get("dst_namespace") == "suppl"
+        ]
+        self.assertEqual(len(supplement_refs), 1)
+        self.assertTrue(supplement_refs[0]["exists"])
+        self.assertEqual(supplement_refs[0]["dst_suppl_law_num"], "令和元年法律第二号")
+        self.assertEqual(report["counts"]["unchecked_structural_refs"], 0)
+
+    def test_amendment_act_empty_law_num_supplement_is_own_supplement(self):
+        from jp_law_lean.parse import ExternalLaw, ExternalSupplement
+
+        structure = self._structure(
+            "外部テスト法の一部を改正する法律（以下「法」という。）第五条に規定する。法附則第二条を参照する。",
+            [],
+        )
+        target = ExternalLaw(
+            "外部テスト法の一部を改正する法律", "x", "平成二十五年法律第六十三号", {(5,): [0]},
+            supplements=[
+                ExternalSupplement(1, {(2,): [0]}, law_num=""),
+                ExternalSupplement(2, {(2,): [0]}, law_num="令和元年法律第二号"),
+            ],
+        )
+        report = analyze_structure(structure, {"外部テスト法の一部を改正する法律": target})
+        supplement_refs = [
+            ref for ref in report["externals"]
+            if ref.get("dst_namespace") == "suppl"
+        ]
+        self.assertEqual(len(supplement_refs), 1)
+        self.assertEqual(supplement_refs[0]["dst_suppl_index"], 1)
+        self.assertEqual(supplement_refs[0]["suppl_resolution"], "amendment-act-own-supplement")
+
+    def test_versioned_supplement_reference_is_separated(self):
+        structure = self._structure("改正前の法附則第五条を参照する。", [])
+        report = analyze_structure(structure, {})
+        self.assertEqual(report["refs"], [])
+        self.assertEqual(report["unchecked_structural_refs"], [])
+        self.assertEqual(len(report["versioned_refs"]), 1)
+        self.assertEqual(report["versioned_refs"][0]["versioned_marker"], "改正前")
+        self.assertEqual(report["versioned_refs"][0]["dst_namespace"], "suppl")
+
+    def test_old_orthography_versioned_reference_is_separated(self):
+        structure = self._structure("改正前ノ刑法第十三条を参照する。", [])
+        report = analyze_structure(structure, {})
+        self.assertEqual(report["refs"], [])
+        self.assertEqual(len(report["versioned_refs"]), 1)
+        self.assertEqual(report["versioned_refs"][0]["versioned_marker"], "改正前")
+
+    def test_old_connector_continues_supplement_namespace(self):
+        structure = self._structure("附則第二条乃至第三条若ハ第四条を参照する。", [
+            _supplement_node("平成二十五年法律第六十三号", [
+                _article_node("2", [_paragraph_node(1, "附則の条。")]),
+                _article_node("3", [_paragraph_node(1, "附則の次条。")]),
+                _article_node("4", [_paragraph_node(1, "附則のさらに次条。")]),
+            ]),
+        ])
+        report = analyze_structure(structure, {})
+        self.assertTrue(report["refs"])
+        self.assertTrue(all(ref["dst_namespace"] == "suppl" for ref in report["refs"]))
+
+    def test_alias_parenthetical_versioned_reference_is_separated(self):
+        structure = self._structure("改正前のこの法律（以下「旧法」という。）第五条を参照する。", [])
+        report = analyze_structure(structure, {})
+        self.assertEqual(report["refs"], [])
+        self.assertEqual(len(report["versioned_refs"]), 1)
+        self.assertEqual(report["versioned_refs"][0]["versioned_marker"], "改正前")
+
+    def test_versioned_old_law_references_are_separated(self):
+        structure = self._structure(
+            "旧法第三条、改正前外部テスト法第四条及び従前の例による外部テスト法第五条を参照する。",
+            [],
+        )
+        report = analyze_structure(structure, {})
+        self.assertEqual(report["refs"], [])
+        self.assertEqual(report["externals"], [])
+        self.assertEqual(report["dangling"]["count"], 0)
+        self.assertGreaterEqual(len(report["versioned_refs"]), 1)
+        self.assertTrue(all(
+            ref["classification"] == "versioned-outdated-candidate"
+            for ref in report["versioned_refs"]
+        ))

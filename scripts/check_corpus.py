@@ -23,7 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from jp_law_lean.extract import analyze_structure
-from jp_law_lean.parse import ExternalLaw, article_key, normalize_article_key, parse_law
+from jp_law_lean.parse import ExternalLaw, ExternalSupplement, article_key, normalize_article_key, parse_law
 from jp_law_lean.textsearch import AhoCorasick
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,22 +33,37 @@ RESULTS = ROOT / "results"
 
 def structure_of(law_data: dict) -> dict:
     structure = parse_law(law_data)
-    articles = []
-    for art in structure.main_articles:
-        if art.deleted:
-            continue
-        paras = {str(p.num): {"items": p.item_count} for p in art.paragraphs}
-        articles.append({
-            "num": art.num,
-            "branch": art.branch,
-            "path": list(art.key),
-            "key": article_key(art.key),
-            "paras": paras,
-        })
+
+    def article_entries(articles) -> list:
+        entries = []
+        for art in articles:
+            if art.deleted:
+                continue
+            paras = {str(p.num): {"items": p.item_count} for p in art.paragraphs}
+            entries.append({
+                "num": art.num,
+                "branch": art.branch,
+                "path": list(art.key),
+                "key": article_key(art.key),
+                "paras": paras,
+            })
+        return entries
+
     return {
         "title": structure.title,
         "law_id": structure.law_id,
-        "articles": articles,
+        "law_num": structure.law_num,
+        "articles": article_entries(structure.main_articles),
+        "supplements": [
+            {
+                "index": block.index,
+                "label": block.label,
+                "law_num": block.law_num,
+                "extract": block.extract,
+                "articles": article_entries(block.articles),
+            }
+            for block in structure.supplements
+        ],
         "deleted_articles": sum(1 for art in structure.main_articles if art.deleted),
         "deleted_range_placeholders": sum(
             1 for art in structure.main_articles if art.deleted and ":" in art.raw_num
@@ -106,18 +121,34 @@ def main() -> int:
     def external_law_for(title: str) -> ExternalLaw:
         if title not in ext_cache:
             entry = by_title[title]
-            articles = {}
-            for art in entry["articles"]:
-                paras = {int(n): info["items"] for n, info in art["paras"].items()}
-                items = [paras.get(n, 0) for n in range(1, max(paras, default=0) + 1)]
-                if "path" in art:
-                    key = normalize_article_key(art["path"])
-                else:
-                    key = normalize_article_key((art["num"], art.get("branch", 0)))
-                articles[key] = items
+
+            def articles_from(entries) -> dict:
+                articles = {}
+                for art in entries:
+                    paras = {int(n): info["items"] for n, info in art["paras"].items()}
+                    items = [paras.get(n, 0) for n in range(1, max(paras, default=0) + 1)]
+                    if "path" in art:
+                        key = normalize_article_key(art["path"])
+                    else:
+                        key = normalize_article_key((art["num"], art.get("branch", 0)))
+                    articles[key] = items
+                return articles
+
+            supplements = [
+                ExternalSupplement(
+                    index=int(block.get("index", index)),
+                    articles=articles_from(block.get("articles", [])),
+                    label=str(block.get("label", "")),
+                    law_num=str(block.get("law_num", "")),
+                    extract=bool(block.get("extract", False)),
+                )
+                for index, block in enumerate(entry.get("supplements", []), 1)
+            ]
             ext_cache[title] = ExternalLaw(
-                name=entry["title"], law_id=entry["law_id"], law_num="",
-                articles=articles,
+                name=entry["title"], law_id=entry["law_id"],
+                law_num=str(entry.get("law_num", "")),
+                articles=articles_from(entry["articles"]),
+                supplements=supplements,
             )
         return ext_cache[title]
 
@@ -126,7 +157,8 @@ def main() -> int:
     faults = []
     summary = {"laws": 0, "articles": 0, "internal": 0, "relative": 0,
                "external": 0, "external_checked": 0, "external_bad": 0,
-               "dangling_internal": 0, "dangling_relative": 0}
+               "dangling_internal": 0, "dangling_relative": 0,
+               "supplement_refs": 0, "unchecked_structural": 0, "versioned_outdated": 0}
 
     law_files = sorted(
         f for f in CORPUS.glob("*.json")
@@ -159,6 +191,13 @@ def main() -> int:
             mentioned.discard(structure.title)
             external_laws = {t: external_law_for(t) for t in mentioned}
             report_full = analyze_structure(structure, external_laws, extraction_mode=args.extraction_mode)
+            supplement_refs = [
+                ref
+                for ref in (
+                    report_full["refs"] + report_full["externals"] + report_full["relative_refs"]
+                )
+                if str(ref.get("dst_namespace") or "main") == "suppl"
+            ]
             report = {
                 "law_id": structure.law_id,
                 "title": structure.title,
@@ -172,6 +211,9 @@ def main() -> int:
                 "external_unchecked": sum(
                     1 for e in report_full["externals"] if e.get("exists") is None
                 ),
+                "supplement_refs": supplement_refs,
+                "unchecked_structural_refs": report_full["unchecked_structural_refs"],
+                "versioned_refs": report_full["versioned_refs"],
             }
             out_path.write_text(json.dumps(report, ensure_ascii=False), encoding="utf-8")
 
@@ -185,6 +227,9 @@ def main() -> int:
         summary["external_bad"] += len(report["external_bad"])
         summary["dangling_internal"] += report["dangling"]["count"]
         summary["dangling_relative"] += report["relative_dangling"]["count"]
+        summary["supplement_refs"] += report["counts"].get("supplement_refs", 0)
+        summary["unchecked_structural"] += report["counts"].get("unchecked_structural_refs", 0)
+        summary["versioned_outdated"] += report["counts"].get("versioned_outdated_refs", 0)
         for d in (report["dangling"]["article"] + report["dangling"]["paragraph"]
                   + report["dangling"]["item"]):
             faults.append({"law": report["title"], "law_id": report["law_id"],

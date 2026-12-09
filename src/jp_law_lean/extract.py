@@ -62,7 +62,7 @@ FULL_NAME_CHARS = r"一-龥ァ-ヶーぁ-ん"
 FULL_LAW_CITE_RE = re.compile(
     rf"([{FULL_NAME_CHARS}]{{1,60}}法律|[{LAW_CHARS}]{{1,40}}法|[{LAW_CHARS}]{{1,40}}規則)（[^）]*(?:法律|政令|府令|省令|規則)第[^）]*号[^）]*）"
 )
-BARE_LAW_CITE_RE = re.compile(rf"([{LAW_CHARS}]{{1,40}}法)(?=第)")
+BARE_LAW_CITE_RE = re.compile(rf"([{LAW_CHARS}]{{1,40}}法)(?=(?:附則)?第)")
 IGNORED_LAW_NAMES = {"法", "法律", "この法律"}
 
 
@@ -81,6 +81,8 @@ def _canonical_law_name(raw_name: str, known_names: Sequence[str]) -> str:
             return name
     if re.search(r"第|条|項|号|編|章|節", raw_name):
         return ""  # 列挙の断片を取り込んだものは法名ではない
+    if re.match(r"^(明治|大正|昭和|平成|令和)[〇零一二三四五六七八九十百千0-9元]+年(?:法律|政令|府令|省令|庁令|規則|命令|条例)$", raw_name):
+        return ""
     return raw_name
 
 
@@ -169,16 +171,16 @@ def _legacy_law_spans(
         name = _canonical_law_name(match.group(1), known_names)
         if name and name not in IGNORED_LAW_NAMES:
             candidates.append((match.start(1), match.end(1), name, match.end(1)))
-    for match in re.finditer(rf"([{FULL_NAME_CHARS}]{{2,60}}法律)(?=第)", sentence):
+    for match in re.finditer(rf"([{FULL_NAME_CHARS}]{{2,60}}法律)(?=(?:附則)?第)", sentence):
         name = _canonical_law_name(match.group(1), known_names)
         if name and (not known_names or name in known_names):
             candidates.append((match.start(1), match.end(1), name, match.end(1)))
-    for match in re.finditer(rf"([{LAW_CHARS}]{{2,40}}規則)(?=第)", sentence):
+    for match in re.finditer(rf"([{LAW_CHARS}]{{2,40}}規則)(?=(?:附則)?第)", sentence):
         name = _canonical_law_name(match.group(1), known_names)
         if name and (not known_names or name in known_names):
             candidates.append((match.start(1), match.end(1), name, match.end(1)))
     for match in re.finditer(
-        rf"([{FULL_NAME_CHARS}]{{1,60}}法律|[{LAW_CHARS}]{{1,40}}法)（[^（）]*以下「.{{1,8}}」という[^）]*）(?=第)",
+        rf"([{FULL_NAME_CHARS}]{{1,60}}法律|[{LAW_CHARS}]{{1,40}}法)（[^（）]*以下「.{{1,24}}」という[^）]*）(?=(?:附則)?第)",
         sentence,
     ):
         name = _canonical_law_name(match.group(1), known_names)
@@ -213,7 +215,7 @@ def _external_scopes(
     for alias, target in sorted((alias_map or {}).items(), key=lambda item: len(item[0]), reverse=True):
         if not alias or alias in {"同法", "同令"}:
             continue
-        for match in re.finditer(rf"{re.escape(alias)}(?=第)", sentence):
+        for match in re.finditer(rf"{re.escape(alias)}(?=(?:附則)?第)", sentence):
             start = match.start()
             if start > 0 and sentence[start - 1] == "同":
                 continue
@@ -254,7 +256,7 @@ def _external_scopes(
         scopes.append((scope_pos, target))
 
     occupied = law_spans + selected_aliases
-    for match in re.finditer(r"(同法|同令)(?=第)", sentence):
+    for match in re.finditer(r"(同法|同令)(?=(?:附則)?第)", sentence):
         if any(_overlaps(match.start(), match.end(), span) for span in occupied):
             continue
         scopes.append((match.end(), match.group(1)))
@@ -262,7 +264,7 @@ def _external_scopes(
     scopes = sorted(set(scopes), key=lambda item: item[0])
     return scopes
 
-ALIAS_DEF_RE = re.compile(r"以下「(.{1,8})」という")
+ALIAS_DEF_RE = re.compile(r"以下「([^」]{1,24})」という")
 
 
 def _alias_name_spans(
@@ -344,7 +346,7 @@ def _strip_parens(text: str) -> str:
     return "".join(out)
 
 
-_CONNECTOR_WORDS = ["並びに", "若しくは", "もしくは", "及び", "又は", "から", "まで", "の規定"]
+_CONNECTOR_WORDS = ["並びに", "若しくは", "もしくは", "及び", "又は", "乃至", "若ハ", "又ハ", "から", "まで", "の規定", "附則"]
 _PARA_CONT_RE = re.compile(rf"第{NUM}[項号編章節款目][イロハニホヘトチリヌルヲワカヨタレソツネナラムウヰノオクヤマケフコエテアサキユメミシヱヒモセスン]?(?:\({NUM}\))?|各[項号]")
 
 
@@ -363,9 +365,9 @@ def _is_connector_gap(gap: str) -> bool:
                 return False
     rest = _strip_parens(gap)
     rest = _PARA_CONT_RE.sub("", rest)
-    rest = re.sub(r"[イロハニホヘトチリヌルヲワカヨタレソツネナラムウヰノオクヤマケフコエテアサキユメミシヱヒモセスン]", "", rest)
     for word in _CONNECTOR_WORDS:
         rest = rest.replace(word, "")
+    rest = re.sub(r"[イロハニホヘトチリヌルヲワカヨタレソツネナラムウヰノオクヤマケフコエテアサキユメミシヱヒモセスン]", "", rest)
     rest = re.sub(r"[、・\s]", "", rest)
     return rest == ""
 
@@ -382,6 +384,81 @@ def _has_law_name_prefix(sentence: str, start: int) -> bool:
     """
     prefix = sentence[max(0, start - 160):start]
     return bool(re.search(r"(?:法律|法|令|規則|命令|条例|憲法)[\s　]*$", prefix))
+
+
+_ERA = r"(?:明治|大正|昭和|平成|令和)"
+_JNUM = r"[〇零一二三四五六七八九十百千0-9]+"
+
+
+def _supplement_qualifier(before_marker: str) -> str:
+    """`附則` 直前から、附則ブロック特定に使える末尾 qualifier を取り出す。"""
+    before = before_marker.rstrip()
+    if not before:
+        return ""
+    patterns = [
+        rf"({_ERA}{_JNUM}年(?:{_JNUM}月{_JNUM}日)?(?:法律|政令|府令|省令|庁令|規則|命令)?第{_JNUM}号)$",
+        rf"({_ERA}{_JNUM}年[^、。；：\s（）()]{{0,30}}?(?:法律|法|政令|令|省令|規則))$",
+        r"(同法|同令|この法律|施行令|規則|法|令)$",
+        rf"([{LAW_CHARS}]{{2,48}}(?:法律|法|政令|令|省令|規則))$",
+    ]
+    for pattern in patterns:
+        match = re.search(pattern, before)
+        if match:
+            return match.group(1)
+    return ""
+
+
+def _supplement_marker_before(sentence: str, start: int) -> Optional[Dict[str, str]]:
+    """参照が `附則第X条` 形かを返す。 qualifier は附則選択の手がかり。"""
+    prefix = sentence[:start]
+    match = re.search(r"附則(?:（[^）]*）)?\s*$", prefix)
+    if not match:
+        return None
+    before = prefix[:match.start()]
+    return {
+        "marker": match.group(0).strip(),
+        "qualifier": _supplement_qualifier(before),
+    }
+
+
+_VERSIONED_PREFIX_RE = re.compile(
+    rf"((?:旧法|旧[^、。；：\s（）()「」]{{1,32}}(?:法律|政令|省令|規則|法|令)"
+    rf"|改正前(?:の|ノ)?[^、。；：\s（）()「」]{{1,40}}(?:法律|政令|省令|規則|法|令)"
+    rf"|改正前(?:の|ノ)法|改正前(?:の|ノ)"
+    rf"|従前の例(?:による|により)(?:こととされた)?(?:旧法|法|令|[^、。；：\s（）()「」]{{1,40}}(?:法律|政令|省令|規則|法|令))?))$"
+)
+
+
+def _versioned_marker_before(sentence: str, start: int) -> Optional[str]:
+    """参照直前が旧法・改正前法・従前の例による版依存指定かを返す。"""
+    prefix = sentence[:start].rstrip()
+    supplement = re.search(r"附則(?:（[^）]*）)?\s*$", prefix)
+    if supplement:
+        prefix = prefix[:supplement.start()].rstrip()
+    alias_paren = re.search(r"（([^（）]*以下「[^」]+」という[^（）]*)）$", prefix)
+    forced = None
+    if alias_paren:
+        alias_body = alias_paren.group(1)
+        alias_match = re.search(r"以下「([^」]+)」という", alias_body)
+        alias_label = alias_match.group(1) if alias_match else ""
+        if "旧" in alias_label:
+            forced = "旧法"
+        elif "改正前" in alias_label:
+            forced = "改正前"
+        elif "従前の例" in alias_label:
+            forced = "従前の例"
+        prefix = prefix[:alias_paren.start()].rstrip()
+    match = _VERSIONED_PREFIX_RE.search(prefix)
+    if not match and forced:
+        return forced
+    if not match:
+        return None
+    text = match.group(1)
+    if "旧" in text:
+        return "旧法"
+    if "改正前" in text:
+        return "改正前"
+    return "従前の例"
 
 
 def _reference_record(
@@ -401,7 +478,19 @@ def _reference_record(
         "kind": kind,
         "ctx": _context(sentence, match.start(), match.end()),
         "law_name_prefix": _has_law_name_prefix(sentence, match.start()),
+        "src_namespace": getattr(article, "kind", "main"),
+        "dst_namespace": "main",
     }
+    if getattr(article, "suppl_index", None) is not None:
+        record["src_suppl_index"] = article.suppl_index
+    supplement = _supplement_marker_before(sentence, match.start())
+    if supplement:
+        record["dst_namespace"] = "suppl"
+        record["suppl_qualifier"] = supplement["qualifier"]
+    versioned = _versioned_marker_before(sentence, match.start())
+    if versioned:
+        record["versioned_outdated"] = True
+        record["versioned_marker"] = versioned
     _put_article_key(record, "src", article.key)
     _put_article_key(record, "dst", _reference_article_key(match.group(1), match.group(2)))
     return record
@@ -469,7 +558,9 @@ def extract_sentence(
     if state is None:
         state = {"key": article.key, "ext": None, "article_set": False,
                  "pair_key": article.key, "pair_ext": None,
-                 "pair_para": para_num, "pair_set": False}
+                 "pair_para": para_num, "pair_set": False,
+                 "namespace": "main", "pair_namespace": "main",
+                 "suppl_qualifier": "", "pair_suppl_qualifier": ""}
     # ordered keys は呼び出し側で 1 回だけ正規化する。文ごとに全外部法令の
     # key を再構成すると、外部法令数×文数の二重ループになり非常に遅い。
     scopes = _external_scopes(sentence, known_external_names, alias_map)
@@ -509,7 +600,17 @@ def extract_sentence(
             "end_key": end_key,
             "ctx": _context(sentence, range_match.start(), range_match.end()),
             "law_name_prefix": _has_law_name_prefix(sentence, range_match.start()),
+            "src_namespace": getattr(article, "kind", "main"),
+            "dst_namespace": "main",
         }
+        supplement = _supplement_marker_before(sentence, range_match.start())
+        if supplement:
+            payload["dst_namespace"] = "suppl"
+            payload["suppl_qualifier"] = supplement["qualifier"]
+        versioned = _versioned_marker_before(sentence, range_match.start())
+        if versioned:
+            payload["versioned_outdated"] = True
+            payload["versioned_marker"] = versioned
         events.append((range_match.start(), order_counter, range_match.end(), "range", payload))
         order_counter += 1
 
@@ -531,7 +632,12 @@ def extract_sentence(
             "para_spec": kanji_num(match.group(2)) if match.group(2) else 0,
             "item_spec": kanji_num(match.group(3)) if match.group(3) else 0,
             "ctx": _context(sentence, match.start(), match.end()),
+            "src_namespace": getattr(article, "kind", "main"),
         }
+        versioned = _versioned_marker_before(sentence, match.start())
+        if versioned:
+            raw["versioned_outdated"] = True
+            raw["versioned_marker"] = versioned
         _put_article_key(raw, "src", article.key)
         events.append((match.start(), order_counter, match.end(), "relative", raw))
         order_counter += 1
@@ -551,6 +657,36 @@ def extract_sentence(
     active_scope: Optional[Tuple[int, str]] = None
     scope_cursor = 0
     prev_end = 0
+    active_suppl: Optional[Dict[str, object]] = None
+    active_versioned: Optional[str] = None
+    reference_chain_end = 0
+
+    def _apply_reference_context(record: Dict[str, object], position: int) -> None:
+        nonlocal active_suppl, active_versioned
+        continuation = bool(
+            reference_chain_end
+            and position >= reference_chain_end
+            and _is_connector_gap(sentence[reference_chain_end:position])
+        )
+        if record.get("dst_namespace") == "suppl":
+            active_suppl = {"qualifier": str(record.get("suppl_qualifier") or "")}
+        elif active_suppl is not None and continuation:
+            record["dst_namespace"] = "suppl"
+            record["suppl_qualifier"] = str(active_suppl.get("qualifier") or "")
+            record["suppl_scope"] = "continuation"
+        else:
+            active_suppl = None
+            record.setdefault("dst_namespace", "main")
+
+        if record.get("versioned_outdated"):
+            active_versioned = str(record.get("versioned_marker") or "版依存")
+        elif active_versioned is not None and continuation:
+            record["versioned_outdated"] = True
+            record["versioned_marker"] = active_versioned
+            record["versioned_scope"] = "continuation"
+        else:
+            active_versioned = None
+
     # 「」の引用範囲。引用文中の相対参照は引用直前の言及が基準になる。
     quote_spans: List[Tuple[int, int]] = []
     q_start: Optional[int] = None
@@ -598,14 +734,20 @@ def extract_sentence(
         if not in_q:
             # 引用文中の言及は引用される側の法の言葉なので、先行詞にしない
             dst_key = _record_article_key(record, "dst")
+            dst_namespace = str(record.get("dst_namespace") or "main")
+            suppl_qualifier = str(record.get("suppl_qualifier") or "")
             state = {**state,
                      "key": dst_key,
-                     "ext": external_name, "article_set": True}
+                     "ext": external_name, "article_set": True,
+                     "namespace": dst_namespace,
+                     "suppl_qualifier": suppl_qualifier}
             if int(record["para"]) > 0:
                 state = {**state,
                          "pair_key": dst_key,
                          "pair_ext": external_name,
-                         "pair_para": int(record["para"]), "pair_set": True}
+                         "pair_para": int(record["para"]), "pair_set": True,
+                         "pair_namespace": dst_namespace,
+                         "pair_suppl_qualifier": suppl_qualifier}
 
     for position, _, end, kind, payload in sorted(events, key=lambda item: (item[0], item[1])):
         in_q = _in_quote(position)
@@ -614,11 +756,14 @@ def extract_sentence(
         was_in_quote = in_q
         if kind == "explicit":
             record = payload  # type: ignore[assignment]
+            _apply_reference_context(record, position)
             external_name = _external_name_at(position, record)
             _store_explicit(record, external_name, in_q)
             prev_end = end
+            reference_chain_end = end
         elif kind == "range":
             range_payload = payload  # type: ignore[assignment]
+            _apply_reference_context(range_payload, position)
             probe: Dict[str, object] = {}
             external_name = _external_name_at(position, probe)
             if external_name:
@@ -641,13 +786,19 @@ def extract_sentence(
                     "law_name_prefix": range_payload["law_name_prefix"],  # type: ignore[index]
                     "range_start_key": article_key(range_payload["start_key"]),  # type: ignore[arg-type,index]
                     "range_end_key": article_key(range_payload["end_key"]),  # type: ignore[arg-type,index]
+                    "src_namespace": range_payload.get("src_namespace", "main"),
+                    "dst_namespace": range_payload.get("dst_namespace", "main"),
                 }
+                for contextual_key in ("suppl_qualifier", "suppl_scope", "versioned_outdated", "versioned_marker", "versioned_scope"):
+                    if contextual_key in range_payload:
+                        record[contextual_key] = range_payload[contextual_key]
                 if "scope_source" in probe:
                     record["scope_source"] = probe["scope_source"]
                 _put_article_key(record, "src", article.key)
                 _put_article_key(record, "dst", key)
                 _store_explicit(record, external_name, in_q)
             prev_end = end
+            reference_chain_end = end
         elif kind == "para_mention":
             if not in_q:
                 # 素の「第X項」は自条のその項を指すものとして pair を自条に置く
@@ -655,6 +806,7 @@ def extract_sentence(
                          "pair_para": int(payload), "pair_set": True}  # type: ignore[arg-type]
         elif kind == "relative":
             raw = payload  # type: ignore[assignment]
+            _apply_reference_context(raw, position)
             resolved, state = _resolve_relative(
                 raw, state, src_key, para_num, in_q, quote_frame, own_order, external_orders
             )
@@ -662,6 +814,7 @@ def extract_sentence(
                 external_refs.append(resolved)
             else:
                 relative_refs.append(resolved)
+            reference_chain_end = end
     if unit is not None:
         metadata = {
             "unit_type": unit.unit_type,
@@ -697,39 +850,59 @@ def _resolve_relative(raw, state, src_key, src_para, in_quote, quote_frame, own_
     item_spec = int(raw.get("item_spec", 0))
     dst_key = src_key
     dst_ext = None
+    src_namespace = str(raw.get("src_namespace") or "main")
+    dst_namespace = src_namespace
+    dst_suppl_qualifier = ""
     para = 0
     unresolvable = False
     new_state = dict(state)
     if ref_type == "同条":
         if state.get("article_set"):
             dst_key, dst_ext = state["key"], state["ext"]
+            dst_namespace = str(state.get("namespace") or src_namespace)
+            dst_suppl_qualifier = str(state.get("suppl_qualifier") or "")
         para = para_spec
-        new_state = {**state, "key": dst_key, "ext": dst_ext, "article_set": True}
+        new_state = {**state, "key": dst_key, "ext": dst_ext, "article_set": True,
+                     "namespace": dst_namespace, "suppl_qualifier": dst_suppl_qualifier}
         if para_spec > 0:
-            new_state.update({"pair_key": dst_key, "pair_ext": dst_ext, "pair_para": para_spec, "pair_set": True})
+            new_state.update({"pair_key": dst_key, "pair_ext": dst_ext, "pair_para": para_spec, "pair_set": True,
+                              "pair_namespace": dst_namespace, "pair_suppl_qualifier": dst_suppl_qualifier})
     elif ref_type == "同項":
         if state.get("pair_set"):
             dst_key, dst_ext, para = state["pair_key"], state["pair_ext"], state["pair_para"]
+            dst_namespace = str(state.get("pair_namespace") or src_namespace)
+            dst_suppl_qualifier = str(state.get("pair_suppl_qualifier") or "")
         else:
             para = src_para
     elif ref_type == "前項":
         if in_quote and quote_frame is not None:
             base_key, base_ext = quote_frame["key"], quote_frame["ext"]
             base_para = quote_frame["pair_para"] if quote_frame.get("pair_set") else src_para
+            base_namespace = str(quote_frame.get("namespace") or src_namespace)
+            base_qualifier = str(quote_frame.get("suppl_qualifier") or "")
         else:
             base_key, base_ext, base_para = src_key, None, src_para
+            base_namespace = src_namespace
+            base_qualifier = ""
         dst_key, dst_ext = base_key, base_ext
+        dst_namespace = base_namespace
+        dst_suppl_qualifier = base_qualifier
         para = base_para - 1
         if para < 1:
             unresolvable = True
         if not in_quote:
-            new_state = {**state, "pair_key": dst_key, "pair_ext": dst_ext, "pair_para": para, "pair_set": True}
+            new_state = {**state, "pair_key": dst_key, "pair_ext": dst_ext, "pair_para": para, "pair_set": True,
+                         "pair_namespace": dst_namespace, "pair_suppl_qualifier": dst_suppl_qualifier}
     elif ref_type in ("前条", "次条"):
         delta = -1 if ref_type == "前条" else 1
         if in_quote and quote_frame is not None:
             base_key, base_ext = quote_frame["key"], quote_frame["ext"]
+            base_namespace = str(quote_frame.get("namespace") or src_namespace)
+            base_qualifier = str(quote_frame.get("suppl_qualifier") or "")
         else:
             base_key, base_ext = src_key, None
+            base_namespace = src_namespace
+            base_qualifier = ""
         order = own_order if base_ext is None else external_orders.get(str(base_ext), [])
         target = _prev_next(list(order), base_key, delta)
         if target is None:
@@ -737,11 +910,15 @@ def _resolve_relative(raw, state, src_key, src_para, in_quote, quote_frame, own_
         else:
             dst_key = target
         dst_ext = base_ext
+        dst_namespace = base_namespace
+        dst_suppl_qualifier = base_qualifier
         para = para_spec
         if not in_quote:
-            new_state = {**state, "key": dst_key, "ext": dst_ext, "article_set": True}
+            new_state = {**state, "key": dst_key, "ext": dst_ext, "article_set": True,
+                         "namespace": dst_namespace, "suppl_qualifier": dst_suppl_qualifier}
             if para_spec > 0:
-                new_state.update({"pair_key": dst_key, "pair_ext": dst_ext, "pair_para": para_spec, "pair_set": True})
+                new_state.update({"pair_key": dst_key, "pair_ext": dst_ext, "pair_para": para_spec, "pair_set": True,
+                                  "pair_namespace": dst_namespace, "pair_suppl_qualifier": dst_suppl_qualifier})
     record = {
         "para_src": raw["para_src"],
         "type": ref_type,
@@ -752,7 +929,14 @@ def _resolve_relative(raw, state, src_key, src_para, in_quote, quote_frame, own_
         "ext": dst_ext,
         "kind": "relative",
         "ctx": raw["ctx"],
+        "src_namespace": src_namespace,
+        "dst_namespace": dst_namespace,
     }
+    if dst_suppl_qualifier:
+        record["suppl_qualifier"] = dst_suppl_qualifier
+    for contextual_key in ("suppl_scope", "versioned_outdated", "versioned_marker", "versioned_scope"):
+        if contextual_key in raw:
+            record[contextual_key] = raw[contextual_key]
     if "src_path" in raw:
         _put_article_key(record, "src", normalize_article_key(raw["src_path"]))
     else:
@@ -952,6 +1136,10 @@ def extract_from_articles(
                 "pair_ext": None,
                 "pair_para": paragraph.num,
                 "pair_set": False,
+                "namespace": getattr(article, "kind", "main"),
+                "pair_namespace": getattr(article, "kind", "main"),
+                "suppl_qualifier": "",
+                "pair_suppl_qualifier": "",
             }
             if structural and getattr(paragraph, "units", None):
                 units = list(paragraph.units)
@@ -1084,6 +1272,281 @@ def existence_for_ref(
     }
 
 
+def _compact_legal_text(text: str) -> str:
+    return re.sub(r"[\s　（）()]", "", str(text or ""))
+
+
+def _japanese_numeric_value(text: str) -> int:
+    value = str(text).strip()
+    if value == "元":
+        return 1
+    if not value:
+        return 0
+    if any(unit in value for unit in "十百千"):
+        return kanji_num(value)
+    digits: List[str] = []
+    for char in value:
+        if char.isdigit():
+            digits.append(char)
+        else:
+            digits.append(str(kanji_num(char)))
+    return int("".join(digits) or "0")
+
+
+def _law_num_keys(text: str) -> List[Tuple[str, int, str, int]]:
+    """元号つき法令番号から (元号, 年, 種別, 番号) を抽出する。"""
+    keys: List[Tuple[str, int, str, int]] = []
+    pattern = re.compile(
+        rf"({_ERA})({_JNUM})年(?:{_JNUM}月{_JNUM}日)?"
+        rf"((?:[一-龥]{{0,12}}?(?:法律|政令|府令|省令|庁令|規則|命令|条例|勅令|布告)))?第({_JNUM})号"
+    )
+    for match in pattern.finditer(str(text or "")):
+        try:
+            keys.append((
+                match.group(1),
+                _japanese_numeric_value(match.group(2)),
+                match.group(3) or "",
+                _japanese_numeric_value(match.group(4)),
+            ))
+        except (ValueError, TypeError):
+            continue
+    return keys
+
+
+def _era_year_keys(text: str) -> List[Tuple[str, int]]:
+    keys: List[Tuple[str, int]] = []
+    for match in re.finditer(rf"({_ERA})({_JNUM})年", str(text or "")):
+        try:
+            keys.append((match.group(1), _japanese_numeric_value(match.group(2))))
+        except (ValueError, TypeError):
+            continue
+    return keys
+
+
+def _supplement_owner_parts(owner: object) -> Tuple[List[object], str, str]:
+    return (
+        list(getattr(owner, "supplements", []) or []),
+        str(getattr(owner, "title", getattr(owner, "name", "")) or ""),
+        str(getattr(owner, "law_num", "") or ""),
+    )
+
+
+def _select_supplement_block(record: Dict[str, object], owner: object) -> Tuple[Optional[object], str]:
+    """文脈 qualifier と AmendLawNum から一意な附則ブロックだけを選ぶ。"""
+    blocks, owner_title, owner_law_num = _supplement_owner_parts(owner)
+    if not blocks:
+        return None, "no-supplement-structure"
+    if len(blocks) == 1:
+        return blocks[0], "single-supplement"
+
+    qualifier = str(record.get("suppl_qualifier") or "")
+    if qualifier:
+        qualifier_num_keys = _law_num_keys(qualifier)
+        if qualifier_num_keys:
+            matches = [
+                block for block in blocks
+                if any(key in _law_num_keys(str(getattr(block, "law_num", ""))) for key in qualifier_num_keys)
+            ]
+            if len(matches) == 1:
+                return matches[0], "amendment-law-num"
+
+        compact_qualifier = _compact_legal_text(qualifier)
+        if compact_qualifier and (_law_num_keys(qualifier) or _era_year_keys(qualifier)):
+            exact_matches = [
+                block for block in blocks
+                if _compact_legal_text(str(getattr(block, "law_num", "")))
+                and (
+                    compact_qualifier in _compact_legal_text(str(getattr(block, "law_num", "")))
+                    or _compact_legal_text(str(getattr(block, "law_num", ""))) in compact_qualifier
+                )
+            ]
+            if len(exact_matches) == 1:
+                return exact_matches[0], "amendment-law-num-text"
+
+        qualifier_years = set(_era_year_keys(qualifier))
+        if qualifier_years:
+            year_matches = [
+                block for block in blocks
+                if qualifier_years & set(_era_year_keys(str(getattr(block, "law_num", ""))))
+            ]
+            if len(year_matches) == 1:
+                return year_matches[0], "amendment-era-year"
+
+        label_matches = [
+            block for block in blocks
+            if _compact_legal_text(str(getattr(block, "label", ""))) not in {"", "附則"}
+            and (
+                _compact_legal_text(str(getattr(block, "label", ""))) in compact_qualifier
+                or compact_qualifier in _compact_legal_text(str(getattr(block, "label", "")))
+            )
+        ]
+        if len(label_matches) == 1:
+            return label_matches[0], "supplement-label"
+
+    owner_num_keys = _law_num_keys(owner_law_num)
+    if re.search(r"改正する法律$", owner_title):
+        owner_matches = []
+        if owner_num_keys:
+            owner_matches = [
+                block for block in blocks
+                if any(key in _law_num_keys(str(getattr(block, "law_num", ""))) for key in owner_num_keys)
+            ]
+        if len(owner_matches) == 1:
+            return owner_matches[0], "amendment-act-own-supplement"
+        empty_law_num_matches = [
+            block for block in blocks
+            if not str(getattr(block, "law_num", "") or "")
+        ]
+        if len(empty_law_num_matches) == 1:
+            return empty_law_num_matches[0], "amendment-act-own-supplement"
+
+    return None, "ambiguous-supplement"
+
+
+def _unverified_record(record: Dict[str, object]) -> Dict[str, object]:
+    record.update(
+        {
+            "checked": False,
+            "exists": None,
+            "article_exists": None,
+            "paragraph_exists": None,
+            "item_exists": None,
+        }
+    )
+    return record
+
+
+def _as_versioned(record: Dict[str, object]) -> Dict[str, object]:
+    record = dict(record)
+    record["classification"] = "versioned-outdated-candidate"
+    record["versioned_reason"] = "historical-version-reference"
+    return _unverified_record(record)
+
+
+def _as_unchecked_structural(record: Dict[str, object], reason: str) -> Dict[str, object]:
+    record = dict(record)
+    record["classification"] = "unchecked-structural"
+    record["unchecked_reason"] = reason
+    if record.get("dst_namespace") == "suppl":
+        record["suppl_resolution"] = reason
+    return _unverified_record(record)
+
+
+def _attach_supplement_existence(
+    record: Dict[str, object],
+    owner: object,
+) -> Tuple[Optional[Dict[str, object]], Optional[Dict[str, object]]]:
+    """附則参照を一意な附則ブロックへ照合する。未一意なら unchecked を返す。"""
+    block, resolution = _select_supplement_block(record, owner)
+    if block is None:
+        return None, _as_unchecked_structural(record, resolution)
+    checked = dict(record)
+    checked["dst_suppl_index"] = getattr(block, "index", 0)
+    checked["dst_suppl_law_num"] = str(getattr(block, "law_num", ""))
+    checked["dst_suppl_label"] = str(getattr(block, "label", ""))
+    checked["suppl_resolution"] = resolution
+    key = _record_article_key(checked, "dst")
+    para_counts = getattr(block, "para_counts")
+    item_counts = getattr(block, "item_counts")
+    if getattr(block, "extract", False) and key not in para_counts:
+        return None, _as_unchecked_structural(checked, "partial-supplement-extract")
+    checked.update(
+        existence_for_ref(
+            key,
+            int(checked["para"]),
+            int(checked["item"]),
+            para_counts,
+            item_counts,
+        )
+    )
+    checked["checked"] = True
+    return checked, None
+
+
+def classify_internal_references(
+    refs: List[Dict[str, object]],
+    structure: LawStructure,
+) -> Tuple[List[Dict[str, object]], List[Dict[str, object]], List[Dict[str, object]]]:
+    """内部参照を main 検証済み・附則未検証・版依存候補へ分ける。"""
+    checked_refs: List[Dict[str, object]] = []
+    unchecked: List[Dict[str, object]] = []
+    versioned: List[Dict[str, object]] = []
+    for ref in refs:
+        if ref.get("versioned_outdated"):
+            versioned.append(_as_versioned(ref))
+            continue
+        if str(ref.get("dst_namespace") or "main") == "suppl":
+            qualifier = str(ref.get("suppl_qualifier") or "")
+            if qualifier and qualifier != "この法律" and not _law_num_keys(qualifier):
+                unchecked.append(_as_unchecked_structural(dict(ref), "unresolved-qualified-supplement"))
+                continue
+            checked, unchecked_record = _attach_supplement_existence(dict(ref), structure)
+            if checked is not None:
+                checked_refs.append(checked)
+            elif unchecked_record is not None:
+                unchecked.append(unchecked_record)
+            continue
+        record = dict(ref)
+        record.update(
+            existence_for_ref(
+                _record_article_key(record, "dst"),
+                int(record["para"]),
+                int(record["item"]),
+                structure.para_counts,
+                structure.item_counts,
+            )
+        )
+        checked_refs.append(record)
+    return checked_refs, unchecked, versioned
+
+
+def classify_external_references(
+    refs: List[Dict[str, object]],
+    external_laws: Dict[str, ExternalLaw],
+) -> Tuple[List[Dict[str, object]], List[Dict[str, object]], List[Dict[str, object]]]:
+    """外部参照を main 検証済み/unchecked・附則未検証・版依存候補へ分ける。"""
+    checked_refs: List[Dict[str, object]] = []
+    unchecked: List[Dict[str, object]] = []
+    versioned: List[Dict[str, object]] = []
+    structure_cache: Dict[str, Tuple[Dict[ArticleKey, int], Dict[Tuple[int, ...], int]]] = {}
+    for ref in refs:
+        if ref.get("versioned_outdated"):
+            versioned.append(_as_versioned(ref))
+            continue
+        record = dict(ref)
+        law = external_laws.get(str(record.get("ext") or ""))
+        namespace = str(record.get("dst_namespace") or "main")
+        if law is None:
+            if namespace == "suppl":
+                unchecked.append(_as_unchecked_structural(record, "target-law-structure-unavailable"))
+            else:
+                checked_refs.append(_unverified_record(record))
+            continue
+        if namespace == "suppl":
+            checked, unchecked_record = _attach_supplement_existence(record, law)
+            if checked is not None:
+                checked_refs.append(checked)
+            elif unchecked_record is not None:
+                unchecked.append(unchecked_record)
+            continue
+        law_name = str(record.get("ext") or "")
+        if law_name not in structure_cache:
+            structure_cache[law_name] = (law.para_counts, law.item_counts)
+        para_counts, item_counts = structure_cache[law_name]
+        record.update(
+            existence_for_ref(
+                _record_article_key(record, "dst"),
+                int(record["para"]),
+                int(record["item"]),
+                para_counts,
+                item_counts,
+            )
+        )
+        record["checked"] = True
+        checked_refs.append(record)
+    return checked_refs, unchecked, versioned
+
+
 def attach_internal_existence(
     refs: List[Dict[str, object]],
     structure: LawStructure,
@@ -1188,6 +1651,7 @@ def summarize_supplement(
         "index": block.index,
         "label": block.label,
         "law_num": block.law_num,
+        "extract": block.extract,
         "articles": len(block.articles),
         "paragraphs": paragraphs,
         "items": items,
@@ -1203,19 +1667,32 @@ def analyze_structure(
     external_laws: Optional[Dict[str, ExternalLaw]] = None,
     extraction_mode: str = "structural",
 ) -> Dict[str, object]:
-    """本則を検証対象、附則を集計対象として参照レポートを作る。"""
+    """本則 main namespace を検証し、一意な附則参照だけを附則構造へ照合する。"""
     external_laws = external_laws or {}
     # external_laws には backward compatibility のため略称 key も登録される。
     # 語彙マッチと出力は正式名に正規化し、略称は局所略称定義の解決だけに使う。
     known_names = sorted({law.name for law in external_laws.values()})
     extraction = extract_from_articles(structure.main_articles, known_names, external_laws, extraction_mode=extraction_mode)
-    refs = attach_internal_existence(extraction["internal_refs"], structure)
-    externals = attach_external_existence(extraction["external_refs"], external_laws)
-    relative_refs = attach_internal_existence(extraction["relative_refs"], structure)
+    refs, unchecked_internal, versioned_internal = classify_internal_references(
+        extraction["internal_refs"], structure
+    )
+    externals, unchecked_external, versioned_external = classify_external_references(
+        extraction["external_refs"], external_laws
+    )
+    relative_refs, unchecked_relative, versioned_relative = classify_internal_references(
+        extraction["relative_refs"], structure
+    )
+    unchecked_structural_refs = unchecked_internal + unchecked_external + unchecked_relative
+    versioned_refs = versioned_internal + versioned_external + versioned_relative
     supplements = [
         summarize_supplement(block, known_names, extraction_mode=extraction_mode)
         for block in structure.supplements
     ]
+    supplement_ref_count = sum(
+        1
+        for ref in refs + externals + relative_refs + unchecked_structural_refs
+        if str(ref.get("dst_namespace") or "main") == "suppl"
+    )
     report: Dict[str, object] = {
         "law": {
             "title": structure.title,
@@ -1226,6 +1703,8 @@ def analyze_structure(
         "refs": refs,
         "externals": externals,
         "relative_refs": relative_refs,
+        "unchecked_structural_refs": unchecked_structural_refs,
+        "versioned_refs": versioned_refs,
         "relative_counts": _relative_counts(relative_refs),
         "relative_dangling": _dangling(relative_refs),
         "dangling": _dangling(refs),
@@ -1235,6 +1714,9 @@ def analyze_structure(
             "external_refs": len(externals),
             "relative_refs": len(relative_refs),
             "supplement_blocks": len(supplements),
+            "supplement_refs": supplement_ref_count,
+            "unchecked_structural_refs": len(unchecked_structural_refs),
+            "versioned_outdated_refs": len(versioned_refs),
         },
     }
     if "extraction_units" in extraction:

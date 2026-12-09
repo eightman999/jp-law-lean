@@ -1,0 +1,117 @@
+index progress: 500/9582
+index progress: 1000/9582
+index progress: 1500/9582
+index progress: 2000/9582
+index progress: 2500/9582
+index progress: 3000/9582
+index progress: 3500/9582
+index progress: 4000/9582
+index progress: 4500/9582
+index progress: 5000/9582
+index progress: 5500/9582
+index progress: 6000/9582
+index progress: 6500/9582
+index progress: 7000/9582
+index progress: 7500/9582
+index progress: 8000/9582
+index progress: 8500/9582
+index progress: 9000/9582
+index progress: 9500/9582
+index: 9582 laws
+check progress: 100/9582 elapsed=5s
+check progress: 200/9582 elapsed=12s
+check progress: 300/9582 elapsed=18s
+check progress: 400/9582 elapsed=34s
+check progress: 500/9582 elapsed=60s
+check progress: 600/9582 elapsed=72s
+check progress: 700/9582 elapsed=109s
+check progress: 800/9582 elapsed=131s
+check progress: 900/9582 elapsed=147s
+check progress: 1000/9582 elapsed=155s
+check progress: 1100/9582 elapsed=161s
+check progress: 1200/9582 elapsed=169s
+check progress: 1300/9582 elapsed=174s
+check progress: 1400/9582 elapsed=185s
+check progress: 1500/9582 elapsed=196s
+check progress: 1600/9582 elapsed=200s
+check progress: 1700/9582 elapsed=252s
+check progress: 1800/9582 elapsed=274s
+check progress: 1900/9582 elapsed=286s
+check progress: 2000/9582 elapsed=301s
+check progress: 2100/9582 elapsed=322s
+check progress: 2200/9582 elapsed=330s
+check progress: 2300/9582 elapsed=351s
+check progress: 2400/9582 elapsed=362s
+check progress: 2500/9582 elapsed=370s
+check progress: 2600/9582 elapsed=378s
+check progress: 2700/9582 elapsed=387s
+check progress: 2800/9582 elapsed=398s
+check progress: 2900/9582 elapsed=405s
+check progress: 3000/9582 elapsed=416s
+check progress: 3100/9582 elapsed=420s
+check progress: 3200/9582 elapsed=428s
+check progress: 3300/9582 elapsed=434s
+check progress: 3400/9582 elapsed=439s
+check progress: 3500/9582 elapsed=453s
+check progress: 3600/9582 elapsed=459s
+check progress: 3700/9582 elapsed=469s
+check progress: 3800/9582 elapsed=475s
+check progress: 3900/9582 elapsed=481s
+check progress: 4000/9582 elapsed=486s
+check progress: 4100/9582 elapsed=495s
+check progress: 4200/9582 elapsed=505s
+check progress: 4300/9582 elapsed=510s
+check progress: 4400/9582 elapsed=528s
+check progress: 4500/9582 elapsed=538s
+check progress: 4600/9582 elapsed=543s
+check progress: 4700/9582 elapsed=550s
+check progress: 4800/9582 elapsed=557s
+check progress: 4900/9582 elapsed=563s
+check progress: 5000/9582 elapsed=569s
+check progress: 5100/9582 elapsed=576s
+check progress: 5200/9582 elapsed=582s
+check progress: 5300/9582 elapsed=586s
+check progress: 5400/9582 elapsed=591s
+check progress: 5500/9582 elapsed=601s
+check progress: 5600/9582 elapsed=607s
+check progress: 5700/9582 elapsed=613s
+check progress: 5800/9582 elapsed=616s
+check progress: 5900/9582 elapsed=622s
+check progress: 6000/9582 elapsed=627s
+check progress: 6100/9582 elapsed=646s
+check progress: 6200/9582 elapsed=651s
+check progress: 6300/9582 elapsed=658s
+check progress: 6400/9582 elapsed=662s
+check progress: 6500/9582 elapsed=672s
+check progress: 6600/9582 elapsed=678s
+check progress: 6700/9582 elapsed=690s
+check progress: 6800/9582 elapsed=693s
+check progress: 6900/9582 elapsed=697s
+check progress: 7000/9582 elapsed=703s
+check progress: 7100/9582 elapsed=706s
+check progress: 7200/9582 elapsed=712s
+check progress: 7300/9582 elapsed=715s
+check progress: 7400/9582 elapsed=718s
+check progress: 7500/9582 elapsed=723s
+check progress: 7600/9582 elapsed=729s
+check progress: 7700/9582 elapsed=731s
+check progress: 7800/9582 elapsed=737s
+check progress: 7900/9582 elapsed=745s
+check progress: 8000/9582 elapsed=755s
+check progress: 8100/9582 elapsed=758s
+check progress: 8200/9582 elapsed=760s
+check progress: 8300/9582 elapsed=763s
+check progress: 8400/9582 elapsed=768s
+check progress: 8500/9582 elapsed=771s
+check progress: 8600/9582 elapsed=773s
+check progress: 8700/9582 elapsed=775s
+check progress: 8800/9582 elapsed=776s
+check progress: 8900/9582 elapsed=779s
+check progress: 9000/9582 elapsed=782s
+check progress: 9100/9582 elapsed=784s
+check progress: 9200/9582 elapsed=789s
+check progress: 9300/9582 elapsed=791s
+check progress: 9400/9582 elapsed=795s
+check progress: 9500/9582 elapsed=798s
+{"laws": 9582, "articles": 248573, "internal": 367408, "relative": 243277, "external": 599972, "external_checked": 567209, "external_bad": 13457, "dangling_internal": 46587, "dangling_relative": 6610, "supplement_refs": 28669, "unchecked_structural": 28169, "versioned_outdated": 12194}
+faults: 66654
