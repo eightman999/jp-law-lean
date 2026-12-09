@@ -1,0 +1,444 @@
+{
+ "batches": [
+  {
+   "id": "sec-001",
+   "cases": 40
+  },
+  {
+   "id": "sec-002",
+   "cases": 40
+  },
+  {
+   "id": "sec-003",
+   "cases": 40
+  },
+  {
+   "id": "sec-004",
+   "cases": 40
+  },
+  {
+   "id": "sec-005",
+   "cases": 40
+  },
+  {
+   "id": "sec-006",
+   "cases": 40
+  },
+  {
+   "id": "sec-007",
+   "cases": 40
+  },
+  {
+   "id": "sec-008",
+   "cases": 40
+  },
+  {
+   "id": "sec-009",
+   "cases": 40
+  },
+  {
+   "id": "sec-010",
+   "cases": 40
+  },
+  {
+   "id": "sec-011",
+   "cases": 40
+  },
+  {
+   "id": "sec-012",
+   "cases": 40
+  },
+  {
+   "id": "sec-013",
+   "cases": 40
+  },
+  {
+   "id": "sec-014",
+   "cases": 40
+  },
+  {
+   "id": "sec-015",
+   "cases": 40
+  },
+  {
+   "id": "sec-016",
+   "cases": 40
+  },
+  {
+   "id": "sec-017",
+   "cases": 40
+  },
+  {
+   "id": "sec-018",
+   "cases": 40
+  },
+  {
+   "id": "sec-019",
+   "cases": 40
+  },
+  {
+   "id": "sec-020",
+   "cases": 40
+  },
+  {
+   "id": "sec-021",
+   "cases": 40
+  },
+  {
+   "id": "sec-022",
+   "cases": 40
+  },
+  {
+   "id": "sec-023",
+   "cases": 40
+  },
+  {
+   "id": "sec-024",
+   "cases": 40
+  },
+  {
+   "id": "sec-025",
+   "cases": 40
+  },
+  {
+   "id": "sec-026",
+   "cases": 40
+  },
+  {
+   "id": "sec-027",
+   "cases": 40
+  },
+  {
+   "id": "sec-028",
+   "cases": 40
+  },
+  {
+   "id": "sec-029",
+   "cases": 40
+  },
+  {
+   "id": "sec-030",
+   "cases": 40
+  },
+  {
+   "id": "sec-031",
+   "cases": 40
+  },
+  {
+   "id": "sec-032",
+   "cases": 40
+  },
+  {
+   "id": "sec-033",
+   "cases": 40
+  },
+  {
+   "id": "sec-034",
+   "cases": 40
+  },
+  {
+   "id": "sec-035",
+   "cases": 40
+  },
+  {
+   "id": "sec-036",
+   "cases": 40
+  },
+  {
+   "id": "sec-037",
+   "cases": 40
+  },
+  {
+   "id": "sec-038",
+   "cases": 40
+  },
+  {
+   "id": "sec-039",
+   "cases": 40
+  },
+  {
+   "id": "sec-040",
+   "cases": 40
+  },
+  {
+   "id": "sec-041",
+   "cases": 40
+  },
+  {
+   "id": "sec-042",
+   "cases": 40
+  },
+  {
+   "id": "sec-043",
+   "cases": 40
+  },
+  {
+   "id": "sec-044",
+   "cases": 40
+  },
+  {
+   "id": "sec-045",
+   "cases": 40
+  },
+  {
+   "id": "sec-046",
+   "cases": 40
+  },
+  {
+   "id": "sec-047",
+   "cases": 40
+  },
+  {
+   "id": "sec-048",
+   "cases": 40
+  },
+  {
+   "id": "sec-049",
+   "cases": 40
+  },
+  {
+   "id": "sec-050",
+   "cases": 40
+  },
+  {
+   "id": "sec-051",
+   "cases": 40
+  },
+  {
+   "id": "sec-052",
+   "cases": 40
+  },
+  {
+   "id": "sec-053",
+   "cases": 40
+  },
+  {
+   "id": "sec-054",
+   "cases": 40
+  },
+  {
+   "id": "sec-055",
+   "cases": 40
+  },
+  {
+   "id": "sec-056",
+   "cases": 40
+  },
+  {
+   "id": "sec-057",
+   "cases": 40
+  },
+  {
+   "id": "sec-058",
+   "cases": 40
+  },
+  {
+   "id": "sec-059",
+   "cases": 40
+  },
+  {
+   "id": "sec-060",
+   "cases": 40
+  },
+  {
+   "id": "sec-061",
+   "cases": 40
+  },
+  {
+   "id": "sec-062",
+   "cases": 40
+  },
+  {
+   "id": "sec-063",
+   "cases": 40
+  },
+  {
+   "id": "sec-064",
+   "cases": 40
+  },
+  {
+   "id": "sec-065",
+   "cases": 40
+  },
+  {
+   "id": "sec-066",
+   "cases": 40
+  },
+  {
+   "id": "sec-067",
+   "cases": 40
+  },
+  {
+   "id": "sec-068",
+   "cases": 40
+  },
+  {
+   "id": "sec-069",
+   "cases": 40
+  },
+  {
+   "id": "sec-070",
+   "cases": 40
+  },
+  {
+   "id": "sec-071",
+   "cases": 40
+  },
+  {
+   "id": "sec-072",
+   "cases": 40
+  },
+  {
+   "id": "sec-073",
+   "cases": 40
+  },
+  {
+   "id": "sec-074",
+   "cases": 40
+  },
+  {
+   "id": "sec-075",
+   "cases": 40
+  },
+  {
+   "id": "sec-076",
+   "cases": 40
+  },
+  {
+   "id": "sec-077",
+   "cases": 40
+  },
+  {
+   "id": "sec-078",
+   "cases": 40
+  },
+  {
+   "id": "sec-079",
+   "cases": 40
+  },
+  {
+   "id": "sec-080",
+   "cases": 40
+  },
+  {
+   "id": "sec-081",
+   "cases": 40
+  },
+  {
+   "id": "sec-082",
+   "cases": 40
+  },
+  {
+   "id": "sec-083",
+   "cases": 40
+  },
+  {
+   "id": "sec-084",
+   "cases": 40
+  },
+  {
+   "id": "sec-085",
+   "cases": 40
+  },
+  {
+   "id": "sec-086",
+   "cases": 40
+  },
+  {
+   "id": "sec-087",
+   "cases": 40
+  },
+  {
+   "id": "sec-088",
+   "cases": 40
+  },
+  {
+   "id": "sec-089",
+   "cases": 40
+  },
+  {
+   "id": "sec-090",
+   "cases": 40
+  },
+  {
+   "id": "sec-091",
+   "cases": 40
+  },
+  {
+   "id": "sec-092",
+   "cases": 40
+  },
+  {
+   "id": "sec-093",
+   "cases": 40
+  },
+  {
+   "id": "sec-094",
+   "cases": 40
+  },
+  {
+   "id": "sec-095",
+   "cases": 40
+  },
+  {
+   "id": "sec-096",
+   "cases": 40
+  },
+  {
+   "id": "sec-097",
+   "cases": 40
+  },
+  {
+   "id": "sec-098",
+   "cases": 40
+  },
+  {
+   "id": "sec-099",
+   "cases": 40
+  },
+  {
+   "id": "sec-100",
+   "cases": 40
+  },
+  {
+   "id": "sec-101",
+   "cases": 40
+  },
+  {
+   "id": "sec-102",
+   "cases": 40
+  },
+  {
+   "id": "sec-103",
+   "cases": 40
+  },
+  {
+   "id": "sec-104",
+   "cases": 40
+  },
+  {
+   "id": "sec-105",
+   "cases": 40
+  },
+  {
+   "id": "sec-106",
+   "cases": 40
+  },
+  {
+   "id": "sec-107",
+   "cases": 40
+  },
+  {
+   "id": "sec-108",
+   "cases": 40
+  },
+  {
+   "id": "sec-109",
+   "cases": 40
+  },
+  {
+   "id": "sec-110",
+   "cases": 37
+  }
+ ]
+}
