@@ -1,0 +1,86 @@
+{
+  "rows": 63524,
+  "label_counts": {
+    "extractor-remaining": 17524,
+    "candidate-real": 7423,
+    "ambiguous": 13121,
+    "versioned": 389,
+    "structural": 25067
+  },
+  "label_reason_counts": [
+    {
+      "label": "structural",
+      "reason": "table-or-list-layout",
+      "count": 25067
+    },
+    {
+      "label": "extractor-remaining",
+      "reason": "internal-target-beyond-own-article-space",
+      "count": 11977
+    },
+    {
+      "label": "candidate-real",
+      "reason": "plain-explicit-reference",
+      "count": 7423
+    },
+    {
+      "label": "ambiguous",
+      "reason": "quoted-or-reading-replacement-context",
+      "count": 5464
+    },
+    {
+      "label": "extractor-remaining",
+      "reason": "law-name-prefix-not-resolved",
+      "count": 5171
+    },
+    {
+      "label": "ambiguous",
+      "reason": "relative-resolution-requires-reading",
+      "count": 4573
+    },
+    {
+      "label": "ambiguous",
+      "reason": "complex-enumeration-in-subordinate-law",
+      "count": 3084
+    },
+    {
+      "label": "versioned",
+      "reason": "historical-version-marker",
+      "count": 389
+    },
+    {
+      "label": "extractor-remaining",
+      "reason": "old-orthography-longtail",
+      "count": 368
+    },
+    {
+      "label": "extractor-remaining",
+      "reason": "suffix-scope-longtail",
+      "count": 8
+    }
+  ],
+  "reading_pool": {
+    "raw_rows": 20544,
+    "dedup_clusters": 10207,
+    "dominant_cluster_labels": {
+      "candidate-real": 4570,
+      "ambiguous": 5637
+    },
+    "scenario": "base",
+    "scenario_thresholds": {
+      "楽観": {
+        "raw_rows": "10,000-20,000",
+        "clusters": "3,000-7,000"
+      },
+      "base": {
+        "raw_rows": "25,000-45,000",
+        "clusters": "6,000-14,000"
+      },
+      "保守": {
+        "raw_rows": "55,000-70,000",
+        "clusters": "15,000-25,000"
+      }
+    },
+    "effort_note": "TRIAGE-PLAN §4/§5 の base 6,000-14,000 クラスタ=15-40 人日を線形化すると、AI 一次読み+監査は概ね 2.5-3 人日/1,000 クラスタ。confirmed 上位と uncertain の人/オーナー読みは別途 1,000-3,000 クラスタ。"
+  }
+}

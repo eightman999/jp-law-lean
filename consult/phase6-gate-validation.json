@@ -1,0 +1,226 @@
+{
+  "cases": {
+    "日本国憲法": {
+      "law_id": "321CONSTITUTION",
+      "internal_dangling": 0,
+      "relative_dangling": 0,
+      "external_bad": 0,
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "pass": true,
+      "counts": {
+        "internal_refs": 1,
+        "external_refs": 0,
+        "relative_refs": 8,
+        "supplement_blocks": 0,
+        "supplement_refs": 0,
+        "unchecked_structural_refs": 0,
+        "versioned_outdated_refs": 0
+      }
+    },
+    "民法": {
+      "law_id": "129AC0000000089",
+      "internal_dangling": 0,
+      "relative_dangling": 0,
+      "external_bad": 0,
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "pass": true,
+      "counts": {
+        "internal_refs": 674,
+        "external_refs": 20,
+        "relative_refs": 599,
+        "supplement_blocks": 67,
+        "supplement_refs": 0,
+        "unchecked_structural_refs": 0,
+        "versioned_outdated_refs": 0
+      }
+    },
+    "商法": {
+      "law_id": "132AC0000000048",
+      "internal_dangling": 0,
+      "relative_dangling": 0,
+      "external_bad": 0,
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "pass": true,
+      "counts": {
+        "internal_refs": 96,
+        "external_refs": 14,
+        "relative_refs": 123,
+        "supplement_blocks": 67,
+        "supplement_refs": 0,
+        "unchecked_structural_refs": 0,
+        "versioned_outdated_refs": 0
+      }
+    },
+    "刑法": {
+      "law_id": "140AC0000000045",
+      "internal_dangling": 0,
+      "relative_dangling": 0,
+      "external_bad": 0,
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "pass": true,
+      "counts": {
+        "internal_refs": 222,
+        "external_refs": 0,
+        "relative_refs": 155,
+        "supplement_blocks": 36,
+        "supplement_refs": 0,
+        "unchecked_structural_refs": 0,
+        "versioned_outdated_refs": 0
+      }
+    },
+    "民事訴訟法": {
+      "law_id": "408AC0000000109",
+      "internal_dangling": 0,
+      "relative_dangling": 0,
+      "external_bad": 0,
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "pass": true,
+      "counts": {
+        "internal_refs": 479,
+        "external_refs": 25,
+        "relative_refs": 456,
+        "supplement_blocks": 32,
+        "supplement_refs": 0,
+        "unchecked_structural_refs": 0,
+        "versioned_outdated_refs": 0
+      }
+    },
+    "刑事訴訟法": {
+      "law_id": "323AC0000000131",
+      "internal_dangling": 2,
+      "relative_dangling": 0,
+      "external_bad": 0,
+      "expected": [
+        2,
+        0,
+        0
+      ],
+      "pass": true,
+      "counts": {
+        "internal_refs": 1334,
+        "external_refs": 262,
+        "relative_refs": 618,
+        "supplement_blocks": 64,
+        "supplement_refs": 0,
+        "unchecked_structural_refs": 0,
+        "versioned_outdated_refs": 0
+      }
+    },
+    "電子署名及び認証業務に関する法律": {
+      "law_id": "412AC0000000102",
+      "internal_dangling": 0,
+      "relative_dangling": 0,
+      "external_bad": 0,
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "pass": true,
+      "counts": {
+        "internal_refs": 145,
+        "external_refs": 4,
+        "relative_refs": 59,
+        "supplement_blocks": 6,
+        "supplement_refs": 0,
+        "unchecked_structural_refs": 0,
+        "versioned_outdated_refs": 0
+      }
+    },
+    "会社法施行令": {
+      "law_id": "417CO0000000364",
+      "internal_dangling": 0,
+      "relative_dangling": 0,
+      "external_bad": 0,
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "pass": true,
+      "counts": {
+        "internal_refs": 0,
+        "external_refs": 35,
+        "relative_refs": 6,
+        "supplement_blocks": 3,
+        "supplement_refs": 0,
+        "unchecked_structural_refs": 0,
+        "versioned_outdated_refs": 0
+      }
+    },
+    "会社法施行規則": {
+      "law_id": "418M60000010012",
+      "internal_dangling": 0,
+      "relative_dangling": 0,
+      "external_bad": 0,
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "pass": true,
+      "counts": {
+        "internal_refs": 188,
+        "external_refs": 1925,
+        "relative_refs": 130,
+        "supplement_blocks": 32,
+        "supplement_refs": 0,
+        "unchecked_structural_refs": 0,
+        "versioned_outdated_refs": 0
+      }
+    }
+  },
+  "cases_pass": true,
+  "fault_rows": {
+    "internal-dangling": 45139,
+    "external-bad": 14174,
+    "relative-dangling": 4211
+  },
+  "fault_levels": {
+    "external-bad:article": 10260,
+    "external-bad:item": 1467,
+    "external-bad:paragraph": 2447,
+    "internal-dangling:article": 38746,
+    "internal-dangling:item": 2082,
+    "internal-dangling:paragraph": 4311,
+    "relative-dangling:article": 1860,
+    "relative-dangling:item": 740,
+    "relative-dangling:paragraph": 1611
+  },
+  "diagnostics": {
+    "old-orthography-context": 528,
+    "internal-law-name-prefix": 6510,
+    "table-or-list-unit": 25172,
+    "suffix-longtail-context": 88,
+    "versioned-context": 153
+  },
+  "omitted_item_expansion_faults": 152,
+  "unchecked_reasons": {
+    "ambiguous-structural": 5310,
+    "ambiguous-supplement": 21992,
+    "target-law-structure-unavailable": 4947,
+    "partial-supplement-extract": 777,
+    "unresolved-qualified-supplement": 427
+  },
+  "versioned_refs": 12374
+}

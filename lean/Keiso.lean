@@ -100,6 +100,9 @@ def refs : List Ref := [
   mkRef [44] 2 [428] 2 0,
   mkRef [51] 2 [48] 3 0,
   mkRef [60] 2 [89] 0 1,
+  mkRef [60] 2 [89] 0 3,
+  mkRef [60] 2 [89] 0 4,
+  mkRef [60] 2 [89] 0 6,
   mkRef [66] 5 [64] 0 0,
   mkRef [67] 3 [59] 0 0,
   mkRef [68] 1 [59] 0 0,
@@ -227,7 +230,9 @@ def refs : List Ref := [
   mkRef [207] 4 [37, 3] 2 0,
   mkRef [207] 4 [31, 2] 1 0,
   mkRef [207, 2] 1 [201, 2] 1 1,
+  mkRef [207, 2] 1 [201, 2] 1 2,
   mkRef [207, 2] 2 [201, 2] 1 1,
+  mkRef [207, 2] 2 [201, 2] 1 2,
   mkRef [207, 3] 1 [201, 2] 1 1,
   mkRef [207, 3] 1 [201, 2] 1 2,
   mkRef [207, 3] 4 [70] 1 0,
@@ -347,28 +352,35 @@ def refs : List Ref := [
   mkRef [271, 2] 4 [255] 0 0,
   mkRef [271, 4] 1 [271, 2] 2 0,
   mkRef [271, 4] 4 [271, 2] 1 1,
+  mkRef [271, 4] 4 [271, 2] 1 2,
   mkRef [271, 5] 1 [271, 2] 4 0,
   mkRef [271, 5] 1 [271, 2] 1 1,
   mkRef [271, 5] 1 [271, 2] 1 2,
   mkRef [271, 5] 2 [271, 3] 4 0,
   mkRef [271, 5] 2 [271, 3] 2 0,
   mkRef [271, 5] 2 [271, 2] 1 1,
+  mkRef [271, 5] 2 [271, 2] 1 2,
   mkRef [271, 6] 1 [271, 3] 1 0,
   mkRef [271, 6] 1 [271, 4] 2 0,
   mkRef [271, 6] 1 [271, 8] 1 0,
   mkRef [271, 6] 1 [271, 2] 1 1,
+  mkRef [271, 6] 1 [271, 2] 1 2,
   mkRef [271, 6] 1 [40] 1 0,
   mkRef [271, 6] 2 [271, 3] 3 0,
   mkRef [271, 6] 2 [271, 4] 4 0,
   mkRef [271, 6] 2 [271, 2] 1 1,
+  mkRef [271, 6] 2 [271, 2] 1 2,
   mkRef [271, 6] 2 [40] 1 0,
   mkRef [271, 6] 3 [271, 2] 1 1,
+  mkRef [271, 6] 3 [271, 2] 1 2,
   mkRef [271, 6] 3 [46] 0 0,
   mkRef [271, 6] 4 [271, 2] 1 1,
+  mkRef [271, 6] 4 [271, 2] 1 2,
   mkRef [271, 6] 4 [46] 0 0,
   mkRef [271, 6] 5 [271, 2] 2 0,
   mkRef [271, 6] 5 [46] 0 0,
   mkRef [271, 6] 6 [271, 2] 1 1,
+  mkRef [271, 6] 6 [271, 2] 1 2,
   mkRef [271, 6] 6 [49] 0 0,
   mkRef [271, 7] 1 [271, 3] 2 0,
   mkRef [271, 7] 1 [271, 4] 3 0,
@@ -389,6 +401,7 @@ def refs : List Ref := [
   mkRef [271, 8] 4 [271, 5] 1 0,
   mkRef [271, 8] 4 [207, 3] 1 0,
   mkRef [271, 8] 4 [271, 2] 1 1,
+  mkRef [271, 8] 4 [271, 2] 1 2,
   mkRef [271, 8] 5 [207, 2] 2 0,
   mkRef [271, 8] 5 [98] 0 0,
   mkRef [271, 8] 5 [271, 8] 1 2,
@@ -438,6 +451,7 @@ def refs : List Ref := [
   mkRef [299, 4] 2 [271, 5] 1 0,
   mkRef [299, 4] 2 [312, 2] 4 0,
   mkRef [299, 4] 2 [271, 2] 1 1,
+  mkRef [299, 4] 2 [271, 2] 1 2,
   mkRef [299, 4] 4 [299] 1 0,
   mkRef [299, 4] 4 [271, 3] 3 0,
   mkRef [299, 4] 4 [271, 4] 4 0,
@@ -446,22 +460,27 @@ def refs : List Ref := [
   mkRef [299, 4] 4 [271, 5] 1 0,
   mkRef [299, 4] 4 [312, 2] 4 0,
   mkRef [299, 4] 4 [271, 2] 1 1,
+  mkRef [299, 4] 4 [271, 2] 1 2,
   mkRef [299, 4] 6 [299] 1 0,
   mkRef [299, 4] 7 [299] 1 0,
   mkRef [299, 4] 7 [271, 2] 2 0,
   mkRef [299, 4] 7 [312, 2] 2 0,
   mkRef [299, 4] 7 [271, 2] 1 1,
+  mkRef [299, 4] 7 [271, 2] 1 2,
   mkRef [299, 4] 9 [299] 1 0,
   mkRef [299, 4] 9 [271, 3] 3 0,
   mkRef [299, 4] 9 [271, 4] 4 0,
   mkRef [299, 4] 9 [271, 2] 1 1,
+  mkRef [299, 4] 9 [271, 2] 1 2,
   mkRef [299, 5] 2 [312] 1 0,
   mkRef [299, 5] 2 [271, 2] 1 1,
   mkRef [299, 5] 2 [271, 2] 1 2,
   mkRef [299, 5] 2 [271, 5] 2 0,
   mkRef [299, 5] 2 [312, 2] 4 0,
   mkRef [299, 5] 2 [271, 2] 1 1,
+  mkRef [299, 5] 2 [271, 2] 1 2,
   mkRef [299, 5] 4 [271, 2] 1 1,
+  mkRef [299, 5] 4 [271, 2] 1 2,
   mkRef [299, 6] 1 [299, 4] 1 0,
   mkRef [299, 6] 1 [40] 1 0,
   mkRef [299, 6] 2 [299, 4] 3 0,
@@ -523,6 +542,7 @@ def refs : List Ref := [
   mkRef [307, 3] 1 [302] 0 0,
   mkRef [307, 3] 1 [304] 0 0,
   mkRef [312, 2] 1 [271, 2] 1 1,
+  mkRef [312, 2] 1 [271, 2] 1 2,
   mkRef [312, 2] 4 [271, 3] 0 0,
   mkRef [312, 2] 4 [271, 4] 0 0,
   mkRef [312, 2] 4 [271, 5] 0 0,
@@ -545,6 +565,10 @@ def refs : List Ref := [
   mkRef [316, 5] 1 [326] 0 0,
   mkRef [316, 5] 1 [316, 33] 1 0,
   mkRef [316, 11] 1 [316, 5] 0 2,
+  mkRef [316, 11] 1 [316, 5] 0 3,
+  mkRef [316, 11] 1 [316, 5] 0 8,
+  mkRef [316, 11] 1 [316, 5] 0 10,
+  mkRef [316, 11] 1 [316, 5] 0 12,
   mkRef [316, 13] 3 [299] 1 0,
   mkRef [316, 15] 1 [321] 2 0,
   mkRef [316, 15] 1 [321] 3 0,
@@ -723,7 +747,9 @@ def refs : List Ref := [
   mkRef [350, 10] 1 [293] 1 0,
   mkRef [350, 10] 1 [350, 2] 1 2,
   mkRef [350, 10] 1 [350, 22] 0 3,
+  mkRef [350, 10] 1 [350, 22] 0 4,
   mkRef [350, 10] 1 [350, 25] 1 3,
+  mkRef [350, 10] 1 [350, 25] 1 4,
   mkRef [350, 10] 1 [350, 22] 0 0,
   mkRef [350, 10] 1 [350, 2] 1 2,
   mkRef [350, 10] 1 [463] 1 0,
@@ -763,6 +789,7 @@ def refs : List Ref := [
   mkRef [350, 25] 1 [350, 22] 0 0,
   mkRef [350, 25] 2 [350, 22] 0 0,
   mkRef [350, 26] 1 [350, 22] 0 3,
+  mkRef [350, 26] 1 [350, 22] 0 4,
   mkRef [350, 26] 1 [340] 0 0,
   mkRef [350, 26] 1 [350, 22] 0 0,
   mkRef [350, 27] 1 [350, 22] 0 0,
@@ -815,6 +842,7 @@ def refs : List Ref := [
   mkRef [403, 4] 2 [342, 8] 1 0,
   mkRef [410] 1 [405] 0 0,
   mkRef [410] 2 [405] 0 2,
+  mkRef [410] 2 [405] 0 3,
   mkRef [411] 1 [405] 0 0,
   mkRef [413, 2] 1 [411] 0 0,
   mkRef [417] 2 [415] 1 0,
@@ -831,6 +859,7 @@ def refs : List Ref := [
   mkRef [429] 3 [207, 2] 2 0,
   mkRef [429] 3 [224] 3 0,
   mkRef [429] 3 [201, 2] 1 1,
+  mkRef [429] 3 [201, 2] 1 2,
   mkRef [430] 1 [39] 3 0,
   mkRef [430] 1 [102, 2] 1 1,
   mkRef [430] 1 [218] 3 0,
@@ -889,6 +918,7 @@ def refs : List Ref := [
   mkRef [467] 1 [361] 0 0,
   mkRef [467] 1 [365] 0 0,
   mkRef [468] 4 [271, 2] 1 1,
+  mkRef [468] 4 [271, 2] 1 2,
   mkRef [468] 5 [271, 2] 1 0,
   mkRef [468] 6 [463] 6 0,
   mkRef [468] 6 [271, 2] 2 0,
@@ -1125,6 +1155,7 @@ def refs : List Ref := [
   mkRef [494, 8] 2 [95] 1 0,
   mkRef [494, 8] 2 [95] 6 0,
   mkRef [494, 8] 2 [96] 1 2,
+  mkRef [494, 8] 2 [96] 1 6,
   mkRef [494, 8] 2 [98] 1 0,
   mkRef [494, 8] 2 [98, 2] 0 0,
   mkRef [494, 10] 1 [494, 5] 0 0,
@@ -1392,7 +1423,7 @@ def allRefsOk : Bool := refs.all refOk
 
 theorem all_refs_ok : allRefsOk = true := by native_decide
 theorem dangling_refs_not_ok : danglingRefs.all (fun r => !(refOk r)) = true := by native_decide
-theorem refs_count : refs.length = 1300 := by native_decide
+theorem refs_count : refs.length = 1331 := by native_decide
 theorem dangling_refs_count : danglingRefs.length = 2 := by native_decide
 theorem articles_count : articles.length = 723 := by native_decide
 
@@ -2279,6 +2310,7 @@ def law_323ac0000000147Refs : List Ref := [
   mkRef [267, 2] 1 [41, 6] 1 0,
   mkRef [267, 2] 1 [41, 9] 1 0,
   mkRef [350, 11] 1 [39, 5] 1 1,
+  mkRef [350, 11] 1 [39, 5] 1 2,
   mkRef [350, 11] 1 [41, 6] 1 0,
 ]
 
@@ -2289,7 +2321,7 @@ def law_323ac0000000147RefsOk : Bool := law_323ac0000000147Refs.all (refOkIn law
 
 theorem law_323ac0000000147_refs_ok : law_323ac0000000147RefsOk = true := by native_decide
 theorem law_323ac0000000147_dangling_refs_not_ok : law_323ac0000000147DanglingRefs.all (fun r => !(refOkIn law_323ac0000000147Articles law_323ac0000000147ParaCounts law_323ac0000000147ItemCounts r)) = true := by native_decide
-theorem law_323ac0000000147_refs_count : law_323ac0000000147Refs.length = 5 := by native_decide
+theorem law_323ac0000000147_refs_count : law_323ac0000000147Refs.length = 6 := by native_decide
 
 -- 外部参照: 刑事補償法 (昭和二十五年法律第一号)
 def law_325ac0000000001Articles : List ArticleId := [aid [1], aid [2], aid [3], aid [4], aid [5], aid [6], aid [7], aid [8], aid [9], aid [10], aid [11], aid [12], aid [13], aid [14], aid [15], aid [16], aid [17], aid [18], aid [19], aid [20], aid [21], aid [22], aid [23], aid [24], aid [25], aid [26], aid [27], aid [28]]
@@ -2427,6 +2459,9 @@ def law_411ac0000000136ItemCounts : List ItemCount := [ic [2] 2 5, ic [3] 1 15, 
 
 def law_411ac0000000136Refs : List Ref := [
   mkRef [350, 2] 2 [3] 1 1,
+  mkRef [350, 2] 2 [3] 1 4,
+  mkRef [350, 2] 2 [3] 1 13,
+  mkRef [350, 2] 2 [3] 1 14,
   mkRef [350, 2] 2 [3] 0 0,
   mkRef [350, 2] 2 [3] 1 13,
   mkRef [350, 2] 2 [3] 0 0,
@@ -2436,8 +2471,10 @@ def law_411ac0000000136Refs : List Ref := [
   mkRef [350, 2] 2 [7] 1 1,
   mkRef [350, 2] 2 [7, 2] 0 0,
   mkRef [350, 5] 3 [7] 1 1,
+  mkRef [350, 5] 3 [7] 1 2,
   mkRef [350, 5] 3 [7] 0 0,
   mkRef [350, 12] 2 [7] 1 1,
+  mkRef [350, 12] 2 [7] 1 2,
   mkRef [350, 12] 2 [7] 0 0,
   mkRef [402, 2] 2 [13] 3 0,
   mkRef [402, 2] 2 [16] 2 0,
@@ -2450,7 +2487,7 @@ def law_411ac0000000136RefsOk : Bool := law_411ac0000000136Refs.all (refOkIn law
 
 theorem law_411ac0000000136_refs_ok : law_411ac0000000136RefsOk = true := by native_decide
 theorem law_411ac0000000136_dangling_refs_not_ok : law_411ac0000000136DanglingRefs.all (fun r => !(refOkIn law_411ac0000000136Articles law_411ac0000000136ParaCounts law_411ac0000000136ItemCounts r)) = true := by native_decide
-theorem law_411ac0000000136_refs_count : law_411ac0000000136Refs.length = 15 := by native_decide
+theorem law_411ac0000000136_refs_count : law_411ac0000000136Refs.length = 20 := by native_decide
 
 -- 外部参照: 無差別大量殺人行為を行った団体の規制に関する法律 (平成十一年法律第百四十七号)
 def law_411ac0000000147Articles : List ArticleId := [aid [1], aid [2], aid [3], aid [4], aid [5], aid [6], aid [7], aid [8], aid [9], aid [10], aid [11], aid [12], aid [13], aid [14], aid [15], aid [16], aid [17], aid [18], aid [19], aid [20], aid [21], aid [22], aid [23], aid [24], aid [25], aid [26], aid [27], aid [28], aid [29], aid [30], aid [31], aid [32], aid [33], aid [34], aid [35], aid [36], aid [37], aid [38], aid [39], aid [40], aid [41], aid [42], aid [43]]

@@ -241,6 +241,7 @@ def refs : List Ref := [
   mkRef [472, 4] 3 [472] 1 0,
   mkRef [500] 1 [467] 0 0,
   mkRef [512] 2 [488] 4 2,
+  mkRef [512] 2 [488] 4 4,
   mkRef [512] 2 [489] 0 0,
   mkRef [520, 7] 1 [520, 2] 0 0,
   mkRef [520, 17] 1 [520, 13] 0 0,
@@ -621,6 +622,7 @@ def refs : List Ref := [
   mkRef [936] 3 [926] 0 0,
   mkRef [936] 3 [927] 1 0,
   mkRef [937] 1 [921] 0 1,
+  mkRef [937] 1 [921] 0 3,
   mkRef [940] 1 [952] 1 0,
   mkRef [940] 2 [645] 0 0,
   mkRef [940] 2 [646] 0 0,
@@ -762,7 +764,7 @@ def allRefsOk : Bool := refs.all refOk
 
 theorem all_refs_ok : allRefsOk = true := by native_decide
 theorem dangling_refs_not_ok : danglingRefs.all (fun r => !(refOk r)) = true := by native_decide
-theorem refs_count : refs.length = 672 := by native_decide
+theorem refs_count : refs.length = 674 := by native_decide
 theorem dangling_refs_count : danglingRefs.length = 0 := by native_decide
 theorem articles_count : articles.length = 1152 := by native_decide
 

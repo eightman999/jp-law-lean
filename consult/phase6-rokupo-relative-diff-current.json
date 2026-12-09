@@ -1,0 +1,49 @@
+{
+  "cases": {
+    "kenpo": {
+      "title": "日本国憲法",
+      "before_rows": 8,
+      "after_rows": 8,
+      "unchanged": 8,
+      "changed": []
+    },
+    "minpo": {
+      "title": "民法",
+      "before_rows": 600,
+      "after_rows": 600,
+      "unchanged": 600,
+      "changed": []
+    },
+    "shoho": {
+      "title": "商法",
+      "before_rows": 125,
+      "after_rows": 125,
+      "unchanged": 125,
+      "changed": []
+    },
+    "keiho": {
+      "title": "刑法",
+      "before_rows": 155,
+      "after_rows": 155,
+      "unchanged": 155,
+      "changed": []
+    },
+    "minso": {
+      "title": "民事訴訟法",
+      "before_rows": 461,
+      "after_rows": 461,
+      "unchanged": 461,
+      "changed": []
+    },
+    "keiso": {
+      "title": "刑事訴訟法",
+      "before_rows": 627,
+      "after_rows": 627,
+      "unchanged": 627,
+      "changed": []
+    }
+  },
+  "totals": {
+    "unchanged": 1976
+  }
+}

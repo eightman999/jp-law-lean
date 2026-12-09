@@ -6,3 +6,4 @@ data/corpus/fetch-run.log
 results/faults.csv
 results/check-run2.log
 consult/*.log
+results/faults-mechanical-labels.csv

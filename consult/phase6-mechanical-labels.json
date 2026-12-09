@@ -1,0 +1,143 @@
+{
+  "description": "Mechanical triage labels for all rows in results/faults.csv. Labels are heuristics for reading-confirmation triage, not confirmed fault determinations.",
+  "output": "/home/hatch/workspace/jp-law-lean-pilot/results/faults-mechanical-labels.csv",
+  "rows": 63524,
+  "label_counts": {
+    "extractor-remaining": 17524,
+    "candidate-real": 7423,
+    "ambiguous": 13121,
+    "versioned": 389,
+    "structural": 25067
+  },
+  "label_reason_counts": [
+    {
+      "label": "structural",
+      "reason": "table-or-list-layout",
+      "count": 25067
+    },
+    {
+      "label": "extractor-remaining",
+      "reason": "internal-target-beyond-own-article-space",
+      "count": 11977
+    },
+    {
+      "label": "candidate-real",
+      "reason": "plain-explicit-reference",
+      "count": 7423
+    },
+    {
+      "label": "ambiguous",
+      "reason": "quoted-or-reading-replacement-context",
+      "count": 5464
+    },
+    {
+      "label": "extractor-remaining",
+      "reason": "law-name-prefix-not-resolved",
+      "count": 5171
+    },
+    {
+      "label": "ambiguous",
+      "reason": "relative-resolution-requires-reading",
+      "count": 4573
+    },
+    {
+      "label": "ambiguous",
+      "reason": "complex-enumeration-in-subordinate-law",
+      "count": 3084
+    },
+    {
+      "label": "versioned",
+      "reason": "historical-version-marker",
+      "count": 389
+    },
+    {
+      "label": "extractor-remaining",
+      "reason": "old-orthography-longtail",
+      "count": 368
+    },
+    {
+      "label": "extractor-remaining",
+      "reason": "suffix-scope-longtail",
+      "count": 8
+    }
+  ],
+  "by_kind": [
+    {
+      "kind": "external-bad",
+      "label": "ambiguous",
+      "count": 3922
+    },
+    {
+      "kind": "external-bad",
+      "label": "candidate-real",
+      "count": 5328
+    },
+    {
+      "kind": "external-bad",
+      "label": "extractor-remaining",
+      "count": 316
+    },
+    {
+      "kind": "external-bad",
+      "label": "structural",
+      "count": 4452
+    },
+    {
+      "kind": "external-bad",
+      "label": "versioned",
+      "count": 156
+    },
+    {
+      "kind": "internal-dangling",
+      "label": "ambiguous",
+      "count": 6327
+    },
+    {
+      "kind": "internal-dangling",
+      "label": "candidate-real",
+      "count": 2095
+    },
+    {
+      "kind": "internal-dangling",
+      "label": "extractor-remaining",
+      "count": 17206
+    },
+    {
+      "kind": "internal-dangling",
+      "label": "structural",
+      "count": 19293
+    },
+    {
+      "kind": "internal-dangling",
+      "label": "versioned",
+      "count": 218
+    },
+    {
+      "kind": "relative-dangling",
+      "label": "ambiguous",
+      "count": 2872
+    },
+    {
+      "kind": "relative-dangling",
+      "label": "extractor-remaining",
+      "count": 2
+    },
+    {
+      "kind": "relative-dangling",
+      "label": "structural",
+      "count": 1322
+    },
+    {
+      "kind": "relative-dangling",
+      "label": "versioned",
+      "count": 15
+    }
+  ],
+  "rules": [
+    "versioned: explicit historical-version marker in ctx/ref",
+    "structural: table, column, or list extraction unit",
+    "extractor-remaining: unresolved law-name prefix, impossible internal article space, old orthography, or suffix-scope longtail",
+    "ambiguous: complex enumeration in a subordinate law, relative reference, or quoted/reading-replacement context that requires source reading",
+    "candidate-real: plain explicit reference without the above mechanical/structural signals"
+  ]
+}

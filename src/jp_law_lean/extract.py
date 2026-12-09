@@ -21,7 +21,7 @@ from .parse import (
 
 
 NUM = r"[〇零一二三四五六七八九十百千0-9]+"
-ARTICLE_SUFFIX_RE = rf"((?:の{NUM})*)"
+ARTICLE_SUFFIX_RE = rf"((?:[のノ]{NUM})*)"
 REF_RE = re.compile(
     rf"第({NUM})条{ARTICLE_SUFFIX_RE}(?:第({NUM})項)?(?:第({NUM})号)?"
 )
@@ -59,8 +59,9 @@ LAW_CHARS = r"一-龥ァ-ヶー"
 # 法令番号の括弧書きを伴う引用は、法名が「法律」で終わる形 (…に関する法律) も多い。
 # その場合は名前にひらがな (による、に関する等) が入るため、文字種を広げて受ける。
 FULL_NAME_CHARS = r"一-龥ァ-ヶーぁ-ん"
+DOCUMENT_SUFFIX_RE = r"(?:規程|基準|細則|要領|指針|規約|内規|訓令|命令|条例)"
 FULL_LAW_CITE_RE = re.compile(
-    rf"([{FULL_NAME_CHARS}]{{1,60}}法律|[{LAW_CHARS}]{{1,40}}法|[{LAW_CHARS}]{{1,40}}規則)（[^）]*(?:法律|政令|府令|省令|規則)第[^）]*号[^）]*）"
+    rf"([{FULL_NAME_CHARS}]{{1,60}}法律|[{LAW_CHARS}]{{1,40}}法|[{LAW_CHARS}]{{1,40}}規則|[{FULL_NAME_CHARS}]{{2,60}}{DOCUMENT_SUFFIX_RE})（[^）]*(?:法律|政令|府令|省令|規則)第[^）]*号[^）]*）"
 )
 BARE_LAW_CITE_RE = re.compile(rf"([{LAW_CHARS}]{{1,40}}法)(?=(?:附則)?第)")
 IGNORED_LAW_NAMES = {"法", "法律", "この法律"}
@@ -79,7 +80,7 @@ def _canonical_law_name(raw_name: str, known_names: Sequence[str]) -> str:
     for name in sorted(known_names, key=len, reverse=True):
         if raw_name == name or raw_name.endswith(name):
             return name
-    if re.search(r"第|条|項|号|編|章|節", raw_name):
+    if re.search(r"第|条|項|号|編|章|節", raw_name) and not raw_name.endswith("条例"):
         return ""  # 列挙の断片を取り込んだものは法名ではない
     if re.match(r"^(明治|大正|昭和|平成|令和)[〇零一二三四五六七八九十百千0-9元]+年(?:法律|政令|府令|省令|庁令|規則|命令|条例)$", raw_name):
         return ""
@@ -178,6 +179,10 @@ def _legacy_law_spans(
     for match in re.finditer(rf"([{LAW_CHARS}]{{2,40}}規則)(?=(?:附則)?第)", sentence):
         name = _canonical_law_name(match.group(1), known_names)
         if name and (not known_names or name in known_names):
+            candidates.append((match.start(1), match.end(1), name, match.end(1)))
+    for match in re.finditer(rf"([{FULL_NAME_CHARS}]{{2,60}}{DOCUMENT_SUFFIX_RE})(?=(?:附則)?第)", sentence):
+        name = _canonical_law_name(match.group(1), known_names)
+        if name and name not in IGNORED_LAW_NAMES:
             candidates.append((match.start(1), match.end(1), name, match.end(1)))
     for match in re.finditer(
         rf"([{FULL_NAME_CHARS}]{{1,60}}法律|[{LAW_CHARS}]{{1,40}}法)（[^（）]*以下「.{{1,24}}」という[^）]*）(?=(?:附則)?第)",
@@ -346,7 +351,7 @@ def _strip_parens(text: str) -> str:
     return "".join(out)
 
 
-_CONNECTOR_WORDS = ["並びに", "若しくは", "もしくは", "及び", "又は", "乃至", "若ハ", "又ハ", "から", "まで", "の規定", "附則"]
+_CONNECTOR_WORDS = ["並びに", "若しくは", "もしくは", "及び", "及ビ", "及ヒ", "又は", "或は", "乃至", "若ハ", "又ハ", "或ハ", "並ニ", "及", "から", "まで", "の規定", "附則"]
 _PARA_CONT_RE = re.compile(rf"第{NUM}[項号編章節款目][イロハニホヘトチリヌルヲワカヨタレソツネナラムウヰノオクヤマケフコエテアサキユメミシヱヒモセスン]?(?:\({NUM}\))?|各[項号]")
 
 
@@ -365,6 +370,17 @@ def _is_connector_gap(gap: str) -> bool:
                 return False
     rest = _strip_parens(gap)
     rest = _PARA_CONT_RE.sub("", rest)
+    for word in _CONNECTOR_WORDS:
+        rest = rest.replace(word, "")
+    rest = re.sub(r"[イロハニホヘトチリヌルヲワカヨタレソツネナラムウヰノオクヤマケフコエテアサキユメミシヱヒモセスン]", "", rest)
+    rest = re.sub(r"[、・\s]", "", rest)
+    return rest == ""
+
+
+def _is_omitted_item_gap(gap: str) -> bool:
+    rest = _strip_parens(gap)
+    if re.search(r"第|各|[項号編章節款目]", rest):
+        return False
     for word in _CONNECTOR_WORDS:
         rest = rest.replace(word, "")
     rest = re.sub(r"[イロハニホヘトチリヌルヲワカヨタレソツネナラムウヰノオクヤマケフコエテアサキユメミシヱヒモセスン]", "", rest)
@@ -398,7 +414,7 @@ def _has_law_name_prefix(sentence: str, start: int) -> bool:
         if open_index < 0:
             break
         prefix = prefix[:open_index].rstrip()
-    return bool(re.search(r"(?:法律|法|令|規則|命令|条例|憲法)[\s　]*$", prefix))
+    return bool(re.search(r"(?:法律|法|令|規則|規程|基準|細則|要領|指針|規約|内規|訓令|命令|条例|憲法)[\s　]*$", prefix))
 
 
 _ERA = r"(?:明治|大正|昭和|平成|令和)"
@@ -671,6 +687,34 @@ def extract_sentence(
         _put_article_key(raw, "src", article.key)
         events.append((match.start(), order_counter, match.end(), "relative", raw))
         order_counter += 1
+
+    explicit_events = sorted(
+        (event for event in events if event[3] == "explicit"),
+        key=lambda event: event[2],
+    )
+    for match in re.finditer(rf"第({NUM})号", sentence):
+        if any(covered[index] for index in range(match.start(), match.end())):
+            continue
+        if any(start <= match.start() < end for start, end in rel_spans):
+            continue
+        candidates = [event for event in explicit_events if event[2] <= match.start()]
+        if not candidates:
+            continue
+        _start, _order, previous_end, _kind, source_record = candidates[-1]
+        if int(source_record.get("item", 0) or 0) <= 0:
+            continue
+        if not _is_omitted_item_gap(sentence[previous_end:match.start()]):
+            continue
+        record = dict(source_record)
+        record["item"] = kanji_num(match.group(1))
+        record["ctx"] = _context(sentence, match.start(), match.end())
+        record["omitted_item_expansion"] = True
+        record["omitted_item_anchor_item"] = int(source_record.get("item", 0) or 0)
+        record.pop("scope_source", None)
+        events.append((match.start(), order_counter, match.end(), "explicit", record))
+        order_counter += 1
+        explicit_events.append((match.start(), order_counter, match.end(), "explicit", record))
+        explicit_events.sort(key=lambda event: event[2])
 
     for match in re.finditer(rf"第({NUM})項", sentence):
         if any(covered[index] for index in range(match.start(), match.end())):
@@ -1408,6 +1452,26 @@ def existence_for_ref(
     }
 
 
+def _omitted_item_cascade_suppressed(
+    record: Dict[str, object],
+    para_counts: Dict[ArticleKey, int],
+    item_counts: Dict[Tuple[int, ...], int],
+) -> bool:
+    if not record.get("omitted_item_expansion"):
+        return False
+    anchor_item = int(record.get("omitted_item_anchor_item") or 0)
+    if anchor_item <= 0 or anchor_item == int(record.get("item") or 0):
+        return False
+    anchor = existence_for_ref(
+        _record_article_key(record, "dst"),
+        int(record["para"]),
+        anchor_item,
+        para_counts,
+        item_counts,
+    )
+    return not anchor["exists"]
+
+
 def _compact_legal_text(text: str) -> str:
     return re.sub(r"[\s　（）()]", "", str(text or ""))
 
@@ -1586,6 +1650,8 @@ def _attach_supplement_existence(
     item_counts = getattr(block, "item_counts")
     if getattr(block, "extract", False) and key not in para_counts:
         return None, _as_unchecked_structural(checked, "partial-supplement-extract")
+    if _omitted_item_cascade_suppressed(checked, para_counts, item_counts):
+        return None, None
     checked.update(
         existence_for_ref(
             key,
@@ -1626,6 +1692,8 @@ def classify_internal_references(
                 unchecked.append(unchecked_record)
             continue
         record = dict(ref)
+        if _omitted_item_cascade_suppressed(record, structure.para_counts, structure.item_counts):
+            continue
         record.update(
             existence_for_ref(
                 _record_article_key(record, "dst"),
@@ -1675,6 +1743,8 @@ def classify_external_references(
         if law_name not in structure_cache:
             structure_cache[law_name] = (law.para_counts, law.item_counts)
         para_counts, item_counts = structure_cache[law_name]
+        if _omitted_item_cascade_suppressed(record, para_counts, item_counts):
+            continue
         record.update(
             existence_for_ref(
                 _record_article_key(record, "dst"),

@@ -1,14 +1,14 @@
 {
  "laws": 9582,
  "articles": 248573,
- "internal": 365401,
- "relative": 239553,
- "external": 600818,
- "external_checked": 571312,
- "external_bad": 13817,
- "dangling_internal": 45290,
- "dangling_relative": 4228,
- "supplement_refs": 28401,
- "unchecked_structural": 33189,
- "versioned_outdated": 12194
+ "internal": 379319,
+ "relative": 239492,
+ "external": 614294,
+ "external_checked": 583946,
+ "external_bad": 14174,
+ "dangling_internal": 45139,
+ "dangling_relative": 4211,
+ "supplement_refs": 28669,
+ "unchecked_structural": 33453,
+ "versioned_outdated": 12374
 }

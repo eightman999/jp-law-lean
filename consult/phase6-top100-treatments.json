@@ -1,0 +1,2143 @@
+{
+ "description": "Review disposition for top 100 Phase 6 pre-implementation fault clusters",
+ "clusters": [
+  {
+   "rank": 1,
+   "count": 119,
+   "kind": "internal-dangling",
+   "law": "大都市地域における特別区の設置に関する法律施行令",
+   "law_id": "425CO0000000042",
+   "src_key": "5",
+   "ext": "",
+   "structural_path": "条5/項1",
+   "signatures": {
+    "plain": 119
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 118,
+    "ambiguous/complex-enumeration-in-subordinate-law": 1
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "ただし書、第十九条第一項から第三項まで、第二十条から第三十条まで、第四章の"
+  },
+  {
+   "rank": 2,
+   "count": 109,
+   "kind": "internal-dangling",
+   "law": "市町村の合併の特例に関する法律施行令",
+   "law_id": "417CO0000000055",
+   "src_key": "19",
+   "ext": "",
+   "structural_path": "条19/項1",
+   "signatures": {
+    "plain": 109
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 99,
+    "ambiguous/complex-enumeration-in-subordinate-law": 7,
+    "candidate-real/plain-explicit-reference": 3
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "第一項、第四十六条第一項から第三項まで、第四十六条の二第一項及び第四十"
+  },
+  {
+   "rank": 3,
+   "count": 101,
+   "kind": "internal-dangling",
+   "law": "道路整備特別措置法施行令",
+   "law_id": "331CO0000000319",
+   "src_key": "15",
+   "ext": "",
+   "structural_path": "条15/項2/表1/行4/列2",
+   "signatures": {
+    "table-or-column": 101
+   },
+   "dominant_label": "structural",
+   "label_distribution": {
+    "structural/table-or-list-layout": 101
+   },
+   "treatment": "対象外",
+   "reason": "表・列の構造片であり reading confirmation の fault 候補から外す",
+   "sample_ctx": "第十八条第二項、第二十条第五項、第二十一条、第二十二"
+  },
+  {
+   "rank": 4,
+   "count": 81,
+   "kind": "internal-dangling",
+   "law": "地方自治法施行令",
+   "law_id": "322CO0000000016",
+   "src_key": "213_7",
+   "ext": "",
+   "structural_path": "条213_7/項1",
+   "signatures": {
+    "plain": 81
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/complex-enumeration-in-subordinate-law": 36,
+    "extractor-remaining/internal-target-beyond-own-article-space": 34,
+    "candidate-real/plain-explicit-reference": 11
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "一条の十二第二項に関する部分に限る。）、第四十二条（在外選挙"
+  },
+  {
+   "rank": 5,
+   "count": 80,
+   "kind": "internal-dangling",
+   "law": "地方自治法施行令",
+   "law_id": "322CO0000000016",
+   "src_key": "109",
+   "ext": "",
+   "structural_path": "条109/項1",
+   "signatures": {
+    "plain": 80
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/complex-enumeration-in-subordinate-law": 35,
+    "extractor-remaining/internal-target-beyond-own-article-space": 34,
+    "candidate-real/plain-explicit-reference": 11
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "一条の十二第二項に関する部分に限る。）、第四十二条（在外選挙"
+  },
+  {
+   "rank": 6,
+   "count": 80,
+   "kind": "internal-dangling",
+   "law": "地方自治法施行令",
+   "law_id": "322CO0000000016",
+   "src_key": "187",
+   "ext": "",
+   "structural_path": "条187/項1",
+   "signatures": {
+    "plain": 80
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 35,
+    "ambiguous/complex-enumeration-in-subordinate-law": 34,
+    "candidate-real/plain-explicit-reference": 11
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "一条の十二第二項に関する部分に限る。）、第四十二条（在外選挙"
+  },
+  {
+   "rank": 7,
+   "count": 72,
+   "kind": "internal-dangling",
+   "law": "高速自動車国道法施行令",
+   "law_id": "332CO0000000205",
+   "src_key": "12",
+   "ext": "",
+   "structural_path": "条12/項1/表1/行4/列2",
+   "signatures": {
+    "table-or-column": 72
+   },
+   "dominant_label": "structural",
+   "label_distribution": {
+    "structural/table-or-list-layout": 72
+   },
+   "treatment": "対象外",
+   "reason": "表・列の構造片であり reading confirmation の fault 候補から外す",
+   "sample_ctx": "第二十一条、第二十二"
+  },
+  {
+   "rank": 8,
+   "count": 70,
+   "kind": "internal-dangling",
+   "law": "武力攻撃事態等における国民の保護のための措置に関する法律施行令",
+   "law_id": "416CO0000000275",
+   "src_key": "22",
+   "ext": "",
+   "structural_path": "条22/項2",
+   "signatures": {
+    "quoted-text": 44,
+    "plain": 26
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/complex-enumeration-in-subordinate-law": 54,
+    "ambiguous/quoted-or-reading-replacement-context": 14,
+    "candidate-real/plain-explicit-reference": 2
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "接の被包」とあるのは」と、同条第六項中「第十四条の二の二の二第一項（第十九条"
+  },
+  {
+   "rank": 9,
+   "count": 69,
+   "kind": "internal-dangling",
+   "law": "職業安定法施行規則",
+   "law_id": "322M40002000012",
+   "src_key": "25",
+   "ext": "",
+   "structural_path": "条25/項1",
+   "signatures": {
+    "quoted-text": 69
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/complex-enumeration-in-subordinate-law": 38,
+    "extractor-remaining/law-name-prefix-not-resolved": 22,
+    "ambiguous/quoted-or-reading-replacement-context": 9
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "の職業紹介事業」と、第二十一条第一項中「第三十二条の四第一項」とあるの"
+  },
+  {
+   "rank": 10,
+   "count": 66,
+   "kind": "internal-dangling",
+   "law": "厚生年金保険法等の一部を改正する法律等の施行に伴う存続組合及び指定基金に係る特例業務等に関する省令",
+   "law_id": "409M50000040021",
+   "src_key": "14",
+   "ext": "",
+   "structural_path": "条14/項2",
+   "signatures": {
+    "plain": 63,
+    "quoted-text": 3
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 66
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "るのは「存続組合又は指定基金に」と、同表第九十七条第一項各号列記以"
+  },
+  {
+   "rank": 11,
+   "count": 64,
+   "kind": "internal-dangling",
+   "law": "古物営業法施行規則",
+   "law_id": "407M50400000010",
+   "src_key": "1",
+   "ext": "",
+   "structural_path": "条1/項1/号2",
+   "signatures": {
+    "plain": 64
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 64
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "第九十六条の四までに係る部分に限る。）、第九十六条の六第一項、第百三条"
+  },
+  {
+   "rank": 12,
+   "count": 64,
+   "kind": "internal-dangling",
+   "law": "国家公安委員会関係自動車運転代行業の業務の適正化に関する法律施行規則",
+   "law_id": "414M60400000011",
+   "src_key": "1",
+   "ext": "",
+   "structural_path": "条1/項1/号2",
+   "signatures": {
+    "plain": 64
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 64
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "第九十六条の四までに係る部分に限る。）、第九十六条の六第一項、第百三条"
+  },
+  {
+   "rank": 13,
+   "count": 64,
+   "kind": "internal-dangling",
+   "law": "暴力団員による不当な行為の防止等に関する法律施行規則",
+   "law_id": "403M50400000004",
+   "src_key": "1",
+   "ext": "",
+   "structural_path": "条1/項1/号2",
+   "signatures": {
+    "plain": 64
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 64
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "第九十六条の四までに係る部分に限る。）、第九十六条の六第一項、第百三条"
+  },
+  {
+   "rank": 14,
+   "count": 64,
+   "kind": "internal-dangling",
+   "law": "確認事務の委託の手続等に関する規則",
+   "law_id": "416M60400000023",
+   "src_key": "3",
+   "ext": "",
+   "structural_path": "条3/項1/号2",
+   "signatures": {
+    "plain": 64
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 64
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "第九十六条の四までに係る部分に限る。）、第九十六条の六第一項、第百三条"
+  },
+  {
+   "rank": 15,
+   "count": 64,
+   "kind": "internal-dangling",
+   "law": "警備業の要件に関する規則",
+   "law_id": "358M50400000001",
+   "src_key": "2",
+   "ext": "",
+   "structural_path": "条2/項1/号2",
+   "signatures": {
+    "plain": 64
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 64
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "第九十六条の四までに係る部分に限る。）、第九十六条の六第一項、第百三条"
+  },
+  {
+   "rank": 16,
+   "count": 60,
+   "kind": "internal-dangling",
+   "law": "風俗営業等の規制及び業務の適正化等に関する法律施行規則",
+   "law_id": "360M50400000001",
+   "src_key": "6",
+   "ext": "",
+   "structural_path": "条6/項1/号2",
+   "signatures": {
+    "plain": 60
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 58,
+    "ambiguous/complex-enumeration-in-subordinate-law": 2
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "第九十六条の四までに係る部分に限る。）、第九十六条の六第一項、第百三条"
+  },
+  {
+   "rank": 17,
+   "count": 55,
+   "kind": "internal-dangling",
+   "law": "道路法施行令",
+   "law_id": "327CO0000000479",
+   "src_key": "1_7",
+   "ext": "",
+   "structural_path": "条1_7/項3/表1/行10/列2",
+   "signatures": {
+    "table-or-column": 55
+   },
+   "dominant_label": "structural",
+   "label_distribution": {
+    "structural/table-or-list-layout": 55
+   },
+   "treatment": "対象外",
+   "reason": "表・列の構造片であり reading confirmation の fault 候補から外す",
+   "sample_ctx": "第二十一条、第二十二条第一項、第二十二条の二、第二十三"
+  },
+  {
+   "rank": 18,
+   "count": 54,
+   "kind": "external-bad",
+   "law": "企業価値担保権に関する信託業務に関する内閣府令",
+   "law_id": "507M60000002067",
+   "src_key": "23",
+   "ext": "事業性融資の推進等に関する法律",
+   "structural_path": "条23/項1",
+   "signatures": {
+    "external": 54,
+    "quoted-text": 54
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/quoted-or-reading-replacement-context": 54
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "この場合において、同令第八十条の四中「法第八"
+  },
+  {
+   "rank": 19,
+   "count": 54,
+   "kind": "internal-dangling",
+   "law": "国家公安委員会関係自動車運転代行業の業務の適正化に関する法律施行規則",
+   "law_id": "414M60400000011",
+   "src_key": "1",
+   "ext": "",
+   "structural_path": "条1/項1/号8",
+   "signatures": {
+    "plain": 54
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 54
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "七条第一項第四号の三若しくは第四号の四、第百九十七条の二第一項第十号の五から第"
+  },
+  {
+   "rank": 20,
+   "count": 54,
+   "kind": "internal-dangling",
+   "law": "大都市地域における特別区の設置に関する法律施行令",
+   "law_id": "425CO0000000042",
+   "src_key": "8",
+   "ext": "",
+   "structural_path": "条8/項1",
+   "signatures": {
+    "plain": 54
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 54
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "条第四項、第四十八条第四項、第四章の二（第四十八条の三（同条の表"
+  },
+  {
+   "rank": 21,
+   "count": 54,
+   "kind": "internal-dangling",
+   "law": "確認事務の委託の手続等に関する規則",
+   "law_id": "416M60400000023",
+   "src_key": "3",
+   "ext": "",
+   "structural_path": "条3/項1/号8",
+   "signatures": {
+    "plain": 54
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 54
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "七条第一項第四号の三若しくは第四号の四、第百九十七条の二第一項第十号の五から第"
+  },
+  {
+   "rank": 22,
+   "count": 54,
+   "kind": "internal-dangling",
+   "law": "警備業の要件に関する規則",
+   "law_id": "358M50400000001",
+   "src_key": "2",
+   "ext": "",
+   "structural_path": "条2/項1/号8",
+   "signatures": {
+    "plain": 54
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 54
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "七条第一項第四号の三若しくは第四号の四、第百九十七条の二第一項第十号の五から第"
+  },
+  {
+   "rank": 23,
+   "count": 54,
+   "kind": "internal-dangling",
+   "law": "資産の流動化に関する法律",
+   "law_id": "410AC0000000105",
+   "src_key": "129",
+   "ext": "",
+   "structural_path": "条129/項2",
+   "signatures": {
+    "plain": 33,
+    "quoted-text": 21
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 54
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "（社債発行会社の弁済等の取消しの訴え）、第八百六十八条第四項（非訟事件"
+  },
+  {
+   "rank": 24,
+   "count": 53,
+   "kind": "internal-dangling",
+   "law": "古物営業法施行規則",
+   "law_id": "407M50400000010",
+   "src_key": "1",
+   "ext": "",
+   "structural_path": "条1/項1/号8",
+   "signatures": {
+    "plain": 53
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 50,
+    "candidate-real/plain-explicit-reference": 2,
+    "ambiguous/complex-enumeration-in-subordinate-law": 1
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "七条第一項第四号の三若しくは第四号の四、第百九十七条の二第一項第十号の五から第"
+  },
+  {
+   "rank": 25,
+   "count": 53,
+   "kind": "internal-dangling",
+   "law": "暴力団員による不当な行為の防止等に関する法律施行規則",
+   "law_id": "403M50400000004",
+   "src_key": "1",
+   "ext": "",
+   "structural_path": "条1/項1/号8",
+   "signatures": {
+    "plain": 53
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 50,
+    "candidate-real/plain-explicit-reference": 2,
+    "ambiguous/complex-enumeration-in-subordinate-law": 1
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "七条第一項第四号の三若しくは第四号の四、第百九十七条の二第一項第十号の五から第"
+  },
+  {
+   "rank": 26,
+   "count": 52,
+   "kind": "internal-dangling",
+   "law": "風俗営業等の規制及び業務の適正化等に関する法律施行規則",
+   "law_id": "360M50400000001",
+   "src_key": "6",
+   "ext": "",
+   "structural_path": "条6/項1/号8",
+   "signatures": {
+    "plain": 52
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 25,
+    "ambiguous/complex-enumeration-in-subordinate-law": 22,
+    "candidate-real/plain-explicit-reference": 3,
+    "ambiguous/quoted-or-reading-replacement-context": 2
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "七条第一項第四号の三若しくは第四号の四、第百九十七条の二第一項第十号の五から第"
+  },
+  {
+   "rank": 27,
+   "count": 51,
+   "kind": "internal-dangling",
+   "law": "企業価値担保登記規則",
+   "law_id": "508M60000010025",
+   "src_key": "13",
+   "ext": "",
+   "structural_path": "条13/項1",
+   "signatures": {
+    "plain": 51
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 49,
+    "ambiguous/complex-enumeration-in-subordinate-law": 1,
+    "candidate-real/plain-explicit-reference": 1
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "）、第五条第一項及び第二項、第七条前段、第十八条（第一号、"
+  },
+  {
+   "rank": 28,
+   "count": 51,
+   "kind": "external-bad",
+   "law": "商標法施行規則",
+   "law_id": "335M50000400013",
+   "src_key": "22",
+   "ext": "特許法施行規則",
+   "structural_path": "条22/項1",
+   "signatures": {
+    "external": 51,
+    "quoted-text": 7
+   },
+   "dominant_label": "candidate-real",
+   "label_distribution": {
+    "candidate-real/plain-explicit-reference": 33,
+    "ambiguous/quoted-or-reading-replacement-context": 18
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "の申請並びに商標法第四十四条第一項（同法第六十八条第四項及び同法附"
+  },
+  {
+   "rank": 29,
+   "count": 50,
+   "kind": "internal-dangling",
+   "law": "市町村の合併の特例に関する法律施行令",
+   "law_id": "417CO0000000055",
+   "src_key": "22",
+   "ext": "",
+   "structural_path": "条22/項1",
+   "signatures": {
+    "plain": 50
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 37,
+    "ambiguous/complex-enumeration-in-subordinate-law": 12,
+    "candidate-real/plain-explicit-reference": 1
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "条第四項、第四十八条第四項、第四章の二（第四十八条の三（同条の表"
+  },
+  {
+   "rank": 30,
+   "count": 49,
+   "kind": "internal-dangling",
+   "law": "船舶登記規則",
+   "law_id": "417M60000010027",
+   "src_key": "49",
+   "ext": "",
+   "structural_path": "条49/項1",
+   "signatures": {
+    "plain": 49
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 43,
+    "ambiguous/complex-enumeration-in-subordinate-law": 4,
+    "candidate-real/plain-explicit-reference": 2
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "二十一号まで、第二十八条の二第一号の二、第二十九条から第三十三条まで、第三十四"
+  },
+  {
+   "rank": 31,
+   "count": 49,
+   "kind": "internal-dangling",
+   "law": "行政手続における特定の個人を識別するための番号の利用等に関する法律施行規則",
+   "law_id": "426M6000000A003",
+   "src_key": "19",
+   "ext": "",
+   "structural_path": "条19/項1",
+   "signatures": {
+    "plain": 49
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 44,
+    "ambiguous/complex-enumeration-in-subordinate-law": 4,
+    "ambiguous/quoted-or-reading-replacement-context": 1
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "含む。）において準用する場合を含む。）、第八条の二第一項若しくは第"
+  },
+  {
+   "rank": 32,
+   "count": 49,
+   "kind": "internal-dangling",
+   "law": "輸出水産業の振興に関する法律",
+   "law_id": "329AC1000000154",
+   "src_key": "20",
+   "ext": "",
+   "structural_path": "条20/項1",
+   "signatures": {
+    "plain": 46,
+    "quoted-text": 3
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 43,
+    "candidate-real/plain-explicit-reference": 4,
+    "ambiguous/quoted-or-reading-replacement-context": 2
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "五号を除く。）（組合員等）、第二十七条、第二十八条、第二十九"
+  },
+  {
+   "rank": 33,
+   "count": 48,
+   "kind": "internal-dangling",
+   "law": "保険業法",
+   "law_id": "407AC0000000105",
+   "src_key": "61_8",
+   "ext": "",
+   "structural_path": "条61_8/項2",
+   "signatures": {
+    "plain": 24,
+    "quoted-text": 24
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 48
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "（社債発行会社の弁済等の取消しの訴え）、第八百六十八条第四項（非訟事件"
+  },
+  {
+   "rank": 34,
+   "count": 48,
+   "kind": "internal-dangling",
+   "law": "犯罪被害者等の権利利益の保護を図るための刑事手続に付随する措置に関する法律",
+   "law_id": "412AC0000000075",
+   "src_key": "45",
+   "ext": "",
+   "structural_path": "条45/項1",
+   "signatures": {
+    "plain": 48
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 48
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "条から第五十一条までを除く。）、第四章（第七十一条第二項を除く。）"
+  },
+  {
+   "rank": 35,
+   "count": 48,
+   "kind": "internal-dangling",
+   "law": "道路法施行令",
+   "law_id": "327CO0000000479",
+   "src_key": "1_7",
+   "ext": "",
+   "structural_path": "条1_7/項6/表1/行13/列2",
+   "signatures": {
+    "table-or-column": 48
+   },
+   "dominant_label": "structural",
+   "label_distribution": {
+    "structural/table-or-list-layout": 48
+   },
+   "treatment": "対象外",
+   "reason": "表・列の構造片であり reading confirmation の fault 候補から外す",
+   "sample_ctx": "条、第二十二条第一項、第二十三条第一項、第二十四条、第三十二"
+  },
+  {
+   "rank": 36,
+   "count": 47,
+   "kind": "internal-dangling",
+   "law": "道路法施行令",
+   "law_id": "327CO0000000479",
+   "src_key": "1_7",
+   "ext": "",
+   "structural_path": "条1_7/項4/表1/行6/列2",
+   "signatures": {
+    "table-or-column": 47
+   },
+   "dominant_label": "structural",
+   "label_distribution": {
+    "structural/table-or-list-layout": 47
+   },
+   "treatment": "対象外",
+   "reason": "表・列の構造片であり reading confirmation の fault 候補から外す",
+   "sample_ctx": "条、第二十二条第一項、第二十三条第一項、第二十四条、第三十二"
+  },
+  {
+   "rank": 37,
+   "count": 46,
+   "kind": "internal-dangling",
+   "law": "農業用動産抵当登記規則",
+   "law_id": "417M60000010029",
+   "src_key": "40",
+   "ext": "",
+   "structural_path": "条40/項1",
+   "signatures": {
+    "plain": 46
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 42,
+    "ambiguous/complex-enumeration-in-subordinate-law": 3,
+    "candidate-real/plain-explicit-reference": 1
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "三十五条第六号及び第八号から第十号まで、第三十六条から第四十六条まで、第四十七"
+  },
+  {
+   "rank": 38,
+   "count": 45,
+   "kind": "external-bad",
+   "law": "企業価値担保権に関する信託業務に関する内閣府令",
+   "law_id": "507M60000002067",
+   "src_key": "11",
+   "ext": "事業性融資の推進等に関する法律",
+   "structural_path": "条11/項1",
+   "signatures": {
+    "external": 45,
+    "quoted-text": 45
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/quoted-or-reading-replacement-context": 45
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "この場合において、同令第二十九条中「法第二十二条第三項第三号」とあるの"
+  },
+  {
+   "rank": 39,
+   "count": 44,
+   "kind": "internal-dangling",
+   "law": "地方自治法施行令",
+   "law_id": "322CO0000000016",
+   "src_key": "106",
+   "ext": "",
+   "structural_path": "条106/項1",
+   "signatures": {
+    "plain": 44
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/complex-enumeration-in-subordinate-law": 22,
+    "candidate-real/plain-explicit-reference": 22
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "第四項まで、第四十八条の二、第四章の二（第四十八条の三（同令第四"
+  },
+  {
+   "rank": 40,
+   "count": 44,
+   "kind": "internal-dangling",
+   "law": "地方自治法施行令",
+   "law_id": "322CO0000000016",
+   "src_key": "114",
+   "ext": "",
+   "structural_path": "条114/項1",
+   "signatures": {
+    "plain": 44
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/complex-enumeration-in-subordinate-law": 22,
+    "candidate-real/plain-explicit-reference": 22
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "第四項まで、第四十八条の二、第四章の二（第四十八条の三（同令第四"
+  },
+  {
+   "rank": 41,
+   "count": 44,
+   "kind": "internal-dangling",
+   "law": "地方自治法施行令",
+   "law_id": "322CO0000000016",
+   "src_key": "117",
+   "ext": "",
+   "structural_path": "条117/項1",
+   "signatures": {
+    "plain": 44
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/complex-enumeration-in-subordinate-law": 22,
+    "candidate-real/plain-explicit-reference": 22
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "第四項まで、第四十八条の二、第四章の二（第四十八条の三（同令第四"
+  },
+  {
+   "rank": 42,
+   "count": 44,
+   "kind": "internal-dangling",
+   "law": "地方自治法施行令",
+   "law_id": "322CO0000000016",
+   "src_key": "213_5",
+   "ext": "",
+   "structural_path": "条213_5/項1",
+   "signatures": {
+    "plain": 44
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/complex-enumeration-in-subordinate-law": 23,
+    "candidate-real/plain-explicit-reference": 21
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "第四項まで、第四十八条の二、第四章の二（第四十八条の三（同令第四"
+  },
+  {
+   "rank": 43,
+   "count": 44,
+   "kind": "internal-dangling",
+   "law": "地方自治法施行令",
+   "law_id": "322CO0000000016",
+   "src_key": "214_4",
+   "ext": "",
+   "structural_path": "条214_4/項1",
+   "signatures": {
+    "plain": 44
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/complex-enumeration-in-subordinate-law": 23,
+    "candidate-real/plain-explicit-reference": 21
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "第四項まで、第四十八条の二、第四章の二（第四十八条の三（同令第四"
+  },
+  {
+   "rank": 44,
+   "count": 44,
+   "kind": "internal-dangling",
+   "law": "地方自治法施行令",
+   "law_id": "322CO0000000016",
+   "src_key": "215_4",
+   "ext": "",
+   "structural_path": "条215_4/項1",
+   "signatures": {
+    "plain": 44
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/complex-enumeration-in-subordinate-law": 23,
+    "candidate-real/plain-explicit-reference": 21
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "第四項まで、第四十八条の二、第四章の二（第四十八条の三（同令第四"
+  },
+  {
+   "rank": 45,
+   "count": 43,
+   "kind": "internal-dangling",
+   "law": "土地収用法施行令",
+   "law_id": "326CO0000000342",
+   "src_key": "7",
+   "ext": "",
+   "structural_path": "条7/項1/号2/表2/行2/列1",
+   "signatures": {
+    "table-or-column": 43
+   },
+   "dominant_label": "structural",
+   "label_distribution": {
+    "structural/table-or-list-layout": 43
+   },
+   "treatment": "対象外",
+   "reason": "表・列の構造片であり reading confirmation の fault 候補から外す",
+   "sample_ctx": "第十六条、第十八条"
+  },
+  {
+   "rank": 46,
+   "count": 43,
+   "kind": "internal-dangling",
+   "law": "沖縄の復帰に伴う地方税法の適用の特別措置等に関する政令",
+   "law_id": "347CO0000000161",
+   "src_key": "2",
+   "ext": "",
+   "structural_path": "条2/項2",
+   "signatures": {
+    "plain": 43
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 31,
+    "ambiguous/complex-enumeration-in-subordinate-law": 12
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "年法律第二百二十六号）の規定中第十三条、第十三条の二、第十四条"
+  },
+  {
+   "rank": 47,
+   "count": 42,
+   "kind": "internal-dangling",
+   "law": "道路整備特別措置法施行令",
+   "law_id": "331CO0000000319",
+   "src_key": "11_3",
+   "ext": "",
+   "structural_path": "条11_3/項1/表1/行7/列2",
+   "signatures": {
+    "table-or-column": 42
+   },
+   "dominant_label": "structural",
+   "label_distribution": {
+    "structural/table-or-list-layout": 42
+   },
+   "treatment": "対象外",
+   "reason": "表・列の構造片であり reading confirmation の fault 候補から外す",
+   "sample_ctx": "第二十条第五項、第二十一条、第二十二"
+  },
+  {
+   "rank": 48,
+   "count": 42,
+   "kind": "internal-dangling",
+   "law": "道路整備特別措置法施行令",
+   "law_id": "331CO0000000319",
+   "src_key": "15",
+   "ext": "",
+   "structural_path": "条15/項1/表1/行24/列2",
+   "signatures": {
+    "table-or-column": 42
+   },
+   "dominant_label": "structural",
+   "label_distribution": {
+    "structural/table-or-list-layout": 42
+   },
+   "treatment": "対象外",
+   "reason": "表・列の構造片であり reading confirmation の fault 候補から外す",
+   "sample_ctx": "第二十一条、第二十二"
+  },
+  {
+   "rank": 49,
+   "count": 41,
+   "kind": "relative-dangling",
+   "law": "企業価値担保権に関する信託業務に関する内閣府令",
+   "law_id": "507M60000002067",
+   "src_key": "11",
+   "ext": "",
+   "structural_path": "条11/項1",
+   "signatures": {
+    "relative": 41,
+    "quoted-text": 41
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/relative-resolution-requires-reading": 41
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "「準用法第二十三条の二第一項第二号」と、同項第一号イ中「手続"
+  },
+  {
+   "rank": 50,
+   "count": 40,
+   "kind": "internal-dangling",
+   "law": "不動産特定共同事業法施行規則",
+   "law_id": "407M50004040002",
+   "src_key": "71",
+   "ext": "",
+   "structural_path": "条71/項1",
+   "signatures": {
+    "quoted-text": 40,
+    "omitted-item-enumeration": 1
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/complex-enumeration-in-subordinate-law": 38,
+    "ambiguous/quoted-or-reading-replacement-context": 2
+   },
+   "treatment": "修正する",
+   "reason": "P6 の後段省略号展開で対処",
+   "sample_ctx": "る法第二十一条第四項」と、第三十九条中「第二十一条の二において準"
+  },
+  {
+   "rank": 51,
+   "count": 40,
+   "kind": "internal-dangling",
+   "law": "事業性融資の推進等に関する法律施行令",
+   "law_id": "507CO0000000243",
+   "src_key": "13",
+   "ext": "",
+   "structural_path": "条13/項1/表1/行2/列2",
+   "signatures": {
+    "table-or-column": 40
+   },
+   "dominant_label": "structural",
+   "label_distribution": {
+    "structural/table-or-list-layout": 40
+   },
+   "treatment": "対象外",
+   "reason": "表・列の構造片であり reading confirmation の fault 候補から外す",
+   "sample_ctx": "第六条第三項、第十条及びこの章（この条、第二十七条、第二十八"
+  },
+  {
+   "rank": 52,
+   "count": 40,
+   "kind": "internal-dangling",
+   "law": "商標法施行規則",
+   "law_id": "335M50000400013",
+   "src_key": "22",
+   "ext": "",
+   "structural_path": "条22/項1",
+   "signatures": {
+    "plain": 37,
+    "quoted-text": 3
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/complex-enumeration-in-subordinate-law": 21,
+    "extractor-remaining/internal-target-beyond-own-article-space": 15,
+    "candidate-real/plain-explicit-reference": 2,
+    "extractor-remaining/law-name-prefix-not-resolved": 2
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "十三条の三並びに第十九条を除く。）並びに第二十七条の三の三第一項、第二十八"
+  },
+  {
+   "rank": 53,
+   "count": 40,
+   "kind": "internal-dangling",
+   "law": "投資事業有限責任組合契約及び有限責任事業組合契約登記規則",
+   "law_id": "410M50000010047",
+   "src_key": "8",
+   "ext": "",
+   "structural_path": "条8/項1",
+   "signatures": {
+    "plain": 26,
+    "quoted-text": 14
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 32,
+    "extractor-remaining/law-name-prefix-not-resolved": 7,
+    "ambiguous/complex-enumeration-in-subordinate-law": 1
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "く。）、第二十二条第一項前段及び第二項、第二十七条から第二十九条まで、第三十条"
+  },
+  {
+   "rank": 54,
+   "count": 39,
+   "kind": "internal-dangling",
+   "law": "働き方改革を推進するための関係法律の整備に関する法律の一部の施行に伴う経過措置に関する政令",
+   "law_id": "430CO0000000251",
+   "src_key": "3",
+   "ext": "",
+   "structural_path": "条3/項2",
+   "signatures": {
+    "quoted-text": 23,
+    "plain": 15,
+    "omitted-item-enumeration": 4
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 37,
+    "ambiguous/complex-enumeration-in-subordinate-law": 2
+   },
+   "treatment": "修正する",
+   "reason": "P6 の後段省略号展開で対処",
+   "sample_ctx": "四条の規定の適用については、同条の表中「第三十四条第三項第四十条の"
+  },
+  {
+   "rank": 55,
+   "count": 38,
+   "kind": "internal-dangling",
+   "law": "投資信託及び投資法人に関する法律",
+   "law_id": "326AC0100000198",
+   "src_key": "139_10",
+   "ext": "",
+   "structural_path": "条139_10/項2",
+   "signatures": {
+    "plain": 23,
+    "quoted-text": 15
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 38
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "」と、同法第七百二十四条第二項第一号中「第七百六条第一項各号」とあ"
+  },
+  {
+   "rank": 56,
+   "count": 37,
+   "kind": "internal-dangling",
+   "law": "地方自治法施行令",
+   "law_id": "322CO0000000016",
+   "src_key": "184",
+   "ext": "",
+   "structural_path": "条184/項1",
+   "signatures": {
+    "plain": 37
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/complex-enumeration-in-subordinate-law": 20,
+    "candidate-real/plain-explicit-reference": 17
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "十八条第一項から第四項まで、第四章の二（第四十八条の三（同令第四"
+  },
+  {
+   "rank": 57,
+   "count": 37,
+   "kind": "internal-dangling",
+   "law": "森林組合法",
+   "law_id": "353AC0000000036",
+   "src_key": "92",
+   "ext": "",
+   "structural_path": "条92/項1",
+   "signatures": {
+    "plain": 32,
+    "quoted-text": 5
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 34,
+    "ambiguous/quoted-or-reading-replacement-context": 2,
+    "candidate-real/plain-explicit-reference": 1
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "百八十三条第一項本文、第二項及び第三項、第三百八十四条、第三百八"
+  },
+  {
+   "rank": 58,
+   "count": 37,
+   "kind": "internal-dangling",
+   "law": "水産業協同組合法",
+   "law_id": "323AC0000000242",
+   "src_key": "77",
+   "ext": "",
+   "structural_path": "条77/項1",
+   "signatures": {
+    "plain": 32,
+    "quoted-text": 5
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 34,
+    "ambiguous/quoted-or-reading-replacement-context": 2,
+    "candidate-real/plain-explicit-reference": 1
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "百八十三条第一項本文、第二項及び第三項、第三百八十四条、第三百八"
+  },
+  {
+   "rank": 59,
+   "count": 37,
+   "kind": "internal-dangling",
+   "law": "農業協同組合法",
+   "law_id": "322AC0000000132",
+   "src_key": "72_3",
+   "ext": "",
+   "structural_path": "条72_3/項1",
+   "signatures": {
+    "plain": 32,
+    "quoted-text": 5
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 35,
+    "ambiguous/quoted-or-reading-replacement-context": 2
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "百八十三条第一項本文、第二項及び第三項、第三百八十四条、第三百八"
+  },
+  {
+   "rank": 60,
+   "count": 36,
+   "kind": "internal-dangling",
+   "law": "意匠法施行規則",
+   "law_id": "335M50000400012",
+   "src_key": "19",
+   "ext": "",
+   "structural_path": "条19/項1",
+   "signatures": {
+    "plain": 28,
+    "quoted-text": 8
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 20,
+    "ambiguous/complex-enumeration-in-subordinate-law": 9,
+    "ambiguous/quoted-or-reading-replacement-context": 5,
+    "extractor-remaining/law-name-prefix-not-resolved": 2
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "定不服審判又は補正却下決定不服審判」と、第四条の二第五項中「特許権"
+  },
+  {
+   "rank": 61,
+   "count": 36,
+   "kind": "internal-dangling",
+   "law": "消費者の財産的被害等の集団的な回復のための民事の裁判手続の特例に関する法律",
+   "law_id": "425AC0000000096",
+   "src_key": "53",
+   "ext": "",
+   "structural_path": "条53/項1",
+   "signatures": {
+    "plain": 36
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 34,
+    "candidate-real/plain-explicit-reference": 2
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "第八十七条、第九十一条第一項及び第二項、第九十一条の二、第九十二"
+  },
+  {
+   "rank": 62,
+   "count": 36,
+   "kind": "internal-dangling",
+   "law": "行政手続法施行令",
+   "law_id": "406CO0000000265",
+   "src_key": "4",
+   "ext": "",
+   "structural_path": "条4/項1/号4",
+   "signatures": {
+    "plain": 36
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 34,
+    "ambiguous/quoted-or-reading-replacement-context": 2
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "第二項において準用する場合を含む。）及び第八条の三第二項において準"
+  },
+  {
+   "rank": 63,
+   "count": 36,
+   "kind": "internal-dangling",
+   "law": "電波法施行規則",
+   "law_id": "325M50080000014",
+   "src_key": "51_15",
+   "ext": "",
+   "structural_path": "条51_15/項1/号1",
+   "signatures": {
+    "plain": 36
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/complex-enumeration-in-subordinate-law": 22,
+    "extractor-remaining/internal-target-beyond-own-article-space": 9,
+    "extractor-remaining/law-name-prefix-not-resolved": 5
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "第七条から第十二条まで、第十四条第一項、第十四条の二、第十五条"
+  },
+  {
+   "rank": 64,
+   "count": 35,
+   "kind": "internal-dangling",
+   "law": "公職選挙法施行令",
+   "law_id": "325CO0000000089",
+   "src_key": "1_2",
+   "ext": "",
+   "structural_path": "条1_2/項1",
+   "signatures": {
+    "plain": 35
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 35
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "第百六十六条第一項に係る部分を除く。）、第百九十八条の四第三項（同条第四"
+  },
+  {
+   "rank": 65,
+   "count": 35,
+   "kind": "internal-dangling",
+   "law": "農林中央金庫法",
+   "law_id": "413AC0000000093",
+   "src_key": "95",
+   "ext": "",
+   "structural_path": "条95/項1",
+   "signatures": {
+    "plain": 32,
+    "quoted-text": 3
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 34,
+    "ambiguous/quoted-or-reading-replacement-context": 1
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "百八十三条第一項本文、第二項及び第三項、第三百八十四条、第三百八"
+  },
+  {
+   "rank": 66,
+   "count": 34,
+   "kind": "internal-dangling",
+   "law": "投資信託及び投資法人に関する法律",
+   "law_id": "326AC0100000198",
+   "src_key": "94",
+   "ext": "",
+   "structural_path": "条94/項1",
+   "signatures": {
+    "quoted-text": 19,
+    "plain": 15
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 34
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "会社法第三百条本文、第三百三条第二項、第三百四"
+  },
+  {
+   "rank": 67,
+   "count": 33,
+   "kind": "internal-dangling",
+   "law": "働き方改革を推進するための関係法律の整備に関する法律の一部の施行に伴う経過措置に関する政令",
+   "law_id": "430CO0000000251",
+   "src_key": "5",
+   "ext": "",
+   "structural_path": "条5/項2",
+   "signatures": {
+    "quoted-text": 25,
+    "plain": 7,
+    "omitted-item-enumeration": 4
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 31,
+    "ambiguous/complex-enumeration-in-subordinate-law": 2
+   },
+   "treatment": "修正する",
+   "reason": "P6 の後段省略号展開で対処",
+   "sample_ctx": "三条の規定の適用については、同条の表中「第三十四条第三項第四十条の"
+  },
+  {
+   "rank": 68,
+   "count": 33,
+   "kind": "internal-dangling",
+   "law": "地方独立行政法人法",
+   "law_id": "415AC0000000118",
+   "src_key": "123",
+   "ext": "",
+   "structural_path": "条123/項5",
+   "signatures": {
+    "plain": 29,
+    "quoted-text": 4
+   },
+   "dominant_label": "candidate-real",
+   "label_distribution": {
+    "candidate-real/plain-explicit-reference": 28,
+    "ambiguous/quoted-or-reading-replacement-context": 5
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "の規定の適用については、第五十条の二の表第三十八条の二第一項の項中「設"
+  },
+  {
+   "rank": 69,
+   "count": 32,
+   "kind": "internal-dangling",
+   "law": "森林組合法",
+   "law_id": "353AC0000000036",
+   "src_key": "100",
+   "ext": "",
+   "structural_path": "条100/項2",
+   "signatures": {
+    "quoted-text": 22,
+    "plain": 10
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 30,
+    "ambiguous/quoted-or-reading-replacement-context": 1,
+    "candidate-real/plain-explicit-reference": 1
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "四項並びに第三百二十五条の七を除く。）、第八百三十条、第八百三"
+  },
+  {
+   "rank": 70,
+   "count": 32,
+   "kind": "internal-dangling",
+   "law": "船員法の一部を改正する法律の一部の施行に伴う国土交通省関係省令の整備及び経過措置に関する省令",
+   "law_id": "425M60000800031",
+   "src_key": "13",
+   "ext": "",
+   "structural_path": "条13/項1",
+   "signatures": {
+    "quoted-text": 31,
+    "plain": 1
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/law-name-prefix-not-resolved": 19,
+    "extractor-remaining/internal-target-beyond-own-article-space": 12,
+    "candidate-real/plain-explicit-reference": 1
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "第一条の規定によ"
+  },
+  {
+   "rank": 71,
+   "count": 32,
+   "kind": "internal-dangling",
+   "law": "道路整備特別措置法施行令",
+   "law_id": "331CO0000000319",
+   "src_key": "16",
+   "ext": "",
+   "structural_path": "条16/項1/表1/行5/列2",
+   "signatures": {
+    "table-or-column": 32
+   },
+   "dominant_label": "structural",
+   "label_distribution": {
+    "structural/table-or-list-layout": 32
+   },
+   "treatment": "対象外",
+   "reason": "表・列の構造片であり reading confirmation の fault 候補から外す",
+   "sample_ctx": "第二十一条、第二十二"
+  },
+  {
+   "rank": 72,
+   "count": 31,
+   "kind": "internal-dangling",
+   "law": "宅地建物取引業法施行令",
+   "law_id": "339CO0000000383",
+   "src_key": "3",
+   "ext": "",
+   "structural_path": "条3/項1/号2",
+   "signatures": {
+    "plain": 31
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 31
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "条第二項において準用する場合を含む。）、第四十九条（同法第八"
+  },
+  {
+   "rank": 73,
+   "count": 31,
+   "kind": "internal-dangling",
+   "law": "租税特別措置法施行規則",
+   "law_id": "332M50000040015",
+   "src_key": "23_8",
+   "ext": "",
+   "structural_path": "条23_8/項28",
+   "signatures": {
+    "quoted-text": 31
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 23,
+    "ambiguous/quoted-or-reading-replacement-context": 5,
+    "ambiguous/complex-enumeration-in-subordinate-law": 3
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "合において、第二十三条の七第三十四項中「第七十条の四第二十二項」とあるの"
+  },
+  {
+   "rank": 74,
+   "count": 30,
+   "kind": "internal-dangling",
+   "law": "市町村の合併の特例に関する法律",
+   "law_id": "416AC0000000059",
+   "src_key": "47",
+   "ext": "",
+   "structural_path": "条47/項1",
+   "signatures": {
+    "plain": 29,
+    "quoted-text": 1
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 30
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "二十七条まで、第二百二十八条第一項前段、第二百三十一条、第二百三"
+  },
+  {
+   "rank": 75,
+   "count": 30,
+   "kind": "internal-dangling",
+   "law": "復興特別所得税に関する省令",
+   "law_id": "424M60000040006",
+   "src_key": "8",
+   "ext": "",
+   "structural_path": "条8/項4/号2",
+   "signatures": {
+    "plain": 30
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/complex-enumeration-in-subordinate-law": 11,
+    "extractor-remaining/law-name-prefix-not-resolved": 10,
+    "ambiguous/quoted-or-reading-replacement-context": 5,
+    "candidate-real/plain-explicit-reference": 4
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "号の場合において、租税条約等実施特例省令第一条の二第一項（第十二号"
+  },
+  {
+   "rank": 76,
+   "count": 30,
+   "kind": "internal-dangling",
+   "law": "沖縄振興開発金融公庫による産業労働者住宅資金の融通に関する命令",
+   "law_id": "348M50000042002",
+   "src_key": "2",
+   "ext": "",
+   "structural_path": "条2/項1",
+   "signatures": {
+    "plain": 15,
+    "quoted-text": 15,
+    "omitted-item-enumeration": 3
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 16,
+    "extractor-remaining/law-name-prefix-not-resolved": 7,
+    "ambiguous/complex-enumeration-in-subordinate-law": 5,
+    "ambiguous/quoted-or-reading-replacement-context": 2
+   },
+   "treatment": "修正する",
+   "reason": "P6 の後段省略号展開で対処",
+   "sample_ctx": "第一項第一号及び第二項第一号を除く。）、第十条第三項、第十一条"
+  },
+  {
+   "rank": 77,
+   "count": 30,
+   "kind": "internal-dangling",
+   "law": "証券取引等監視委員会の職員が検査及び犯則事件の調査をするときに携帯すべき証票等の様式を定める内閣府令",
+   "law_id": "404M50000040068",
+   "src_key": "1",
+   "ext": "",
+   "structural_path": "条1/項1/号1/枝1-1",
+   "signatures": {
+    "plain": 30
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 30
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "て準用する場合を含む。）から第四項まで、第五十七条の十第一項、第五十七"
+  },
+  {
+   "rank": 78,
+   "count": 30,
+   "kind": "internal-dangling",
+   "law": "警備業の要件に関する規則",
+   "law_id": "358M50400000001",
+   "src_key": "1",
+   "ext": "",
+   "structural_path": "条1/項1/号2/枝1-1",
+   "signatures": {
+    "plain": 30
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 30
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "二十四条第一項に係る部分を除く。）まで、第百四十六条、第百七十"
+  },
+  {
+   "rank": 79,
+   "count": 29,
+   "kind": "internal-dangling",
+   "law": "限定責任信託登記規則",
+   "law_id": "419M60000010046",
+   "src_key": "8",
+   "ext": "",
+   "structural_path": "条8/項1",
+   "signatures": {
+    "quoted-text": 21,
+    "plain": 8
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/law-name-prefix-not-resolved": 11,
+    "ambiguous/complex-enumeration-in-subordinate-law": 11,
+    "extractor-remaining/internal-target-beyond-own-article-space": 7
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "この場合において、同規則第一条の二第一項中「登記所"
+  },
+  {
+   "rank": 80,
+   "count": 29,
+   "kind": "internal-dangling",
+   "law": "電気事業法等の一部を改正する等の法律の施行に伴う経過措置に関する政令",
+   "law_id": "428CO0000000049",
+   "src_key": "4",
+   "ext": "",
+   "structural_path": "条4/項1/表1/行73/列2",
+   "signatures": {
+    "table-or-column": 29
+   },
+   "dominant_label": "structural",
+   "label_distribution": {
+    "structural/table-or-list-layout": 29
+   },
+   "treatment": "対象外",
+   "reason": "表・列の構造片であり reading confirmation の fault 候補から外す",
+   "sample_ctx": "第七条第四項（第八条第三項（第三十七条の七第一項において準"
+  },
+  {
+   "rank": 81,
+   "count": 29,
+   "kind": "internal-dangling",
+   "law": "電気事業法等の一部を改正する等の法律の施行に伴う経過措置に関する政令",
+   "law_id": "428CO0000000049",
+   "src_key": "6",
+   "ext": "",
+   "structural_path": "条6/項1/表1/行70/列2",
+   "signatures": {
+    "table-or-column": 29
+   },
+   "dominant_label": "structural",
+   "label_distribution": {
+    "structural/table-or-list-layout": 29
+   },
+   "treatment": "対象外",
+   "reason": "表・列の構造片であり reading confirmation の fault 候補から外す",
+   "sample_ctx": "第七条第四項（第八条第三項（第三十七条の七第一項において準"
+  },
+  {
+   "rank": 82,
+   "count": 28,
+   "kind": "internal-dangling",
+   "law": "原子力損害賠償補償契約に関する法律施行令",
+   "law_id": "337CO0000000045",
+   "src_key": "1",
+   "ext": "",
+   "structural_path": "条1/項1/号1",
+   "signatures": {
+    "plain": 28
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 21,
+    "ambiguous/complex-enumeration-in-subordinate-law": 6,
+    "ambiguous/quoted-or-reading-replacement-context": 1
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "項、第二十二条の六第二項において準用する第十二条の二第四項、第三十五"
+  },
+  {
+   "rank": 83,
+   "count": 28,
+   "kind": "internal-dangling",
+   "law": "地方自治法施行令",
+   "law_id": "322CO0000000016",
+   "src_key": "121_3",
+   "ext": "",
+   "structural_path": "条121_3/項1/号1",
+   "signatures": {
+    "plain": 28
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/complex-enumeration-in-subordinate-law": 17,
+    "ambiguous/quoted-or-reading-replacement-context": 11
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "八十三条において準用する場合を含む。）、第十一条第四項（同法第百"
+  },
+  {
+   "rank": 84,
+   "count": 28,
+   "kind": "internal-dangling",
+   "law": "金融商品取引法施行令",
+   "law_id": "340CO0000000321",
+   "src_key": "38_2",
+   "ext": "",
+   "structural_path": "条38_2/項2",
+   "signatures": {
+    "plain": 28
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 28
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "て準用する場合を含む。）から第四項まで、第五十七条の十第一項、第五十七"
+  },
+  {
+   "rank": 85,
+   "count": 27,
+   "kind": "internal-dangling",
+   "law": "内航海運組合法",
+   "law_id": "332AC1000000162",
+   "src_key": "41",
+   "ext": "",
+   "structural_path": "条41/項1",
+   "signatures": {
+    "plain": 17,
+    "quoted-text": 10
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 27
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "第五項を除く。）及び第七編第二章第二節（第八百四十七条第二項、第八百四"
+  },
+  {
+   "rank": 86,
+   "count": 27,
+   "kind": "internal-dangling",
+   "law": "各種法人等登記規則",
+   "law_id": "339M50000010046",
+   "src_key": "5",
+   "ext": "",
+   "structural_path": "条5/項1",
+   "signatures": {
+    "plain": 19,
+    "quoted-text": 8
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 21,
+    "extractor-remaining/law-name-prefix-not-resolved": 6
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "百二十五号）第四十六条第一項並びに同規則第一条の二第二項、第六十一"
+  },
+  {
+   "rank": 87,
+   "count": 26,
+   "kind": "internal-dangling",
+   "law": "一般社団法人等登記規則",
+   "law_id": "420M60000010048",
+   "src_key": "3",
+   "ext": "",
+   "structural_path": "条3/項1",
+   "signatures": {
+    "quoted-text": 24,
+    "plain": 2
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/law-name-prefix-not-resolved": 17,
+    "extractor-remaining/internal-target-beyond-own-article-space": 9
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "この場合において、同規則第一条の二第一項中「登記所"
+  },
+  {
+   "rank": 88,
+   "count": 26,
+   "kind": "internal-dangling",
+   "law": "医薬品、医療機器等の品質、有効性及び安全性の確保等に関する法律施行令",
+   "law_id": "336CO0000000011",
+   "src_key": "75",
+   "ext": "",
+   "structural_path": "条75/項6",
+   "signatures": {
+    "plain": 18,
+    "quoted-text": 8
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/complex-enumeration-in-subordinate-law": 15,
+    "ambiguous/quoted-or-reading-replacement-context": 9,
+    "candidate-real/plain-explicit-reference": 2
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "項において準用する場合を含む。）若しくは第十四条の三第一項（法第二十"
+  },
+  {
+   "rank": 89,
+   "count": 26,
+   "kind": "internal-dangling",
+   "law": "土地収用法施行令",
+   "law_id": "326CO0000000342",
+   "src_key": "7",
+   "ext": "",
+   "structural_path": "条7/項1/号3/表3/行3/列1",
+   "signatures": {
+    "table-or-column": 26
+   },
+   "dominant_label": "structural",
+   "label_distribution": {
+    "structural/table-or-list-layout": 26
+   },
+   "treatment": "対象外",
+   "reason": "表・列の構造片であり reading confirmation の fault 候補から外す",
+   "sample_ctx": "第三十条の二、第三十五"
+  },
+  {
+   "rank": 90,
+   "count": 26,
+   "kind": "internal-dangling",
+   "law": "税理士法",
+   "law_id": "326AC1000000237",
+   "src_key": "48_21",
+   "ext": "",
+   "structural_path": "条48_21/項2",
+   "signatures": {
+    "plain": 19,
+    "quoted-text": 7
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 26
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "五百九十四条の準用に係る部分を除く。）、第六百五十二条、第六百五"
+  },
+  {
+   "rank": 91,
+   "count": 26,
+   "kind": "internal-dangling",
+   "law": "行政書士法",
+   "law_id": "326AC1000000004",
+   "src_key": "13_21",
+   "ext": "",
+   "structural_path": "条13_21/項2",
+   "signatures": {
+    "plain": 19,
+    "quoted-text": 7
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 26
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "五百九十四条の準用に係る部分を除く。）、第六百五十二条、第六百五"
+  },
+  {
+   "rank": 92,
+   "count": 26,
+   "kind": "external-bad",
+   "law": "資産の流動化に関する法律",
+   "law_id": "410AC0000000105",
+   "src_key": "38",
+   "ext": "非訟事件手続法",
+   "structural_path": "条38/項1",
+   "signatures": {
+    "external": 26,
+    "quoted-text": 25,
+    "relative": 15
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/relative-resolution-requires-reading": 15,
+    "ambiguous/quoted-or-reading-replacement-context": 11
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "規則）の規定はこの条において準用する同法第百八十二条の四第一項の規定によ"
+  },
+  {
+   "rank": 93,
+   "count": 26,
+   "kind": "internal-dangling",
+   "law": "輸出入取引法",
+   "law_id": "327AC0000000299",
+   "src_key": "19",
+   "ext": "",
+   "structural_path": "条19/項1",
+   "signatures": {
+    "plain": 23,
+    "quoted-text": 3
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 24,
+    "ambiguous/quoted-or-reading-replacement-context": 2
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "条の四第三項、第六十三条の五第三項本文、第六十三条の六第三項、第六十四"
+  },
+  {
+   "rank": 94,
+   "count": 26,
+   "kind": "internal-dangling",
+   "law": "長期信用銀行法",
+   "law_id": "327AC0000000187",
+   "src_key": "17",
+   "ext": "",
+   "structural_path": "条17/項1",
+   "signatures": {
+    "plain": 26
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 23,
+    "candidate-real/plain-explicit-reference": 3
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "又は事業の譲渡若しくは譲受けの認可等）、第三十三条（合併の場"
+  },
+  {
+   "rank": 95,
+   "count": 25,
+   "kind": "relative-dangling",
+   "law": "企業価値担保権に関する信託業務に関する内閣府令",
+   "law_id": "507M60000002067",
+   "src_key": "23",
+   "ext": "",
+   "structural_path": "条23/項1",
+   "signatures": {
+    "relative": 25,
+    "quoted-text": 25
+   },
+   "dominant_label": "ambiguous",
+   "label_distribution": {
+    "ambiguous/relative-resolution-requires-reading": 25
+   },
+   "treatment": "ラベルのみ",
+   "reason": "機械的に確定できず reading confirmation 候補として残す",
+   "sample_ctx": "「準用法第八十五条の三第二項第五号」と、同項第一号及び第二号"
+  },
+  {
+   "rank": 96,
+   "count": 25,
+   "kind": "internal-dangling",
+   "law": "司法書士法",
+   "law_id": "325AC1000000197",
+   "src_key": "46",
+   "ext": "",
+   "structural_path": "条46/項3",
+   "signatures": {
+    "plain": 19,
+    "quoted-text": 6
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 25
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "五百九十四条の準用に係る部分を除く。）、第六百五十二条、第六百五"
+  },
+  {
+   "rank": 97,
+   "count": 25,
+   "kind": "internal-dangling",
+   "law": "土地家屋調査士法",
+   "law_id": "325AC1000000228",
+   "src_key": "41",
+   "ext": "",
+   "structural_path": "条41/項3",
+   "signatures": {
+    "plain": 19,
+    "quoted-text": 6
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 25
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "五百九十四条の準用に係る部分を除く。）、第六百五十二条、第六百五"
+  },
+  {
+   "rank": 98,
+   "count": 25,
+   "kind": "internal-dangling",
+   "law": "弁理士法",
+   "law_id": "412AC0000000049",
+   "src_key": "55",
+   "ext": "",
+   "structural_path": "条55/項2",
+   "signatures": {
+    "plain": 19,
+    "quoted-text": 6
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 25
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "五百九十四条の準用に係る部分を除く。）、第六百五十二条、第六百五"
+  },
+  {
+   "rank": 99,
+   "count": 25,
+   "kind": "internal-dangling",
+   "law": "弁護士法",
+   "law_id": "324AC1000000205",
+   "src_key": "30_30",
+   "ext": "",
+   "structural_path": "条30_30/項2",
+   "signatures": {
+    "plain": 19,
+    "quoted-text": 6
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 25
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "五百九十四条の準用に係る部分を除く。）、第六百五十二条、第六百五"
+  },
+  {
+   "rank": 100,
+   "count": 25,
+   "kind": "internal-dangling",
+   "law": "社会保険労務士法",
+   "law_id": "343AC1000000089",
+   "src_key": "25_25",
+   "ext": "",
+   "structural_path": "条25_25/項2",
+   "signatures": {
+    "plain": 19,
+    "quoted-text": 6
+   },
+   "dominant_label": "extractor-remaining",
+   "label_distribution": {
+    "extractor-remaining/internal-target-beyond-own-article-space": 25
+   },
+   "treatment": "対象外",
+   "reason": "抽出器残課題として分離し reading confirmation の fault 候補から外す",
+   "sample_ctx": "五百九十四条の準用に係る部分を除く。）、第六百五十二条、第六百五"
+  }
+ ],
+ "treatment_counts": {
+  "対象外": 73,
+  "ラベルのみ": 23,
+  "修正する": 4
+ }
+}

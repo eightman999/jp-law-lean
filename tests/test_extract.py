@@ -1188,3 +1188,75 @@ class Phase5RelativeResolutionTest(unittest.TestCase):
         self.assertTrue(hits[0]["ambiguous_structural"])
         self.assertEqual(hits[0]["ambiguity_reason"], "no-neighbor-frame-in-extraction-unit")
         self.assertNotIn("unresolvable", hits[0])
+
+
+class Phase6LongTailTest(unittest.TestCase):
+    def _extract(self, text, known=None):
+        from jp_law_lean.extract import extract_sentence
+        from jp_law_lean.parse import Article, Paragraph
+
+        article = Article(num=1, branch=0, paragraphs=[Paragraph(num=1, text=text, item_count=0)])
+        return extract_sentence(text, article, 1, known or [], own_order=[(1,)])
+
+    def test_old_style_connectors_continue_external_scope(self):
+        text = "民法第三百九十八条の二第二項及第三項並ニ第三百九十八条の三乃至第三百九十八条の四を参照する。"
+        internal, external, _relative, _frame = self._extract(text, ["民法"])
+        self.assertEqual(internal, [])
+        self.assertEqual([ref["dst"] for ref in external], [398, 398, 398])
+        self.assertEqual([ref["dst_branch"] for ref in external], [2, 3, 4])
+        self.assertTrue(all(ref["ext"] == "民法" for ref in external))
+
+    def test_old_style_connectors_do_not_reopen_scope_after_clause(self):
+        text = "民法第三百九十八条の二の規定は適用する。第三百九十八条の三は適用しない"
+        internal, external, _relative, _frame = self._extract(text, ["民法"])
+        self.assertEqual(len(external), 1)
+        self.assertEqual(len(internal), 1)
+        self.assertEqual(internal[0]["dst"], 398)
+
+    def test_omitted_following_item_is_expanded_as_explicit_reference(self):
+        internal, _external, _relative, _frame = self._extract("第四十条の六第一項第三号又は第四号を参照する。")
+        self.assertEqual(len(internal), 2)
+        self.assertEqual([(ref["dst"], ref["dst_branch"], ref["para"], ref["item"]) for ref in internal], [(40, 6, 1, 3), (40, 6, 1, 4)])
+        self.assertTrue(internal[1]["omitted_item_expansion"])
+
+    def test_omitted_item_chain_inherits_external_scope(self):
+        text = "民法第七百条第一項第一号又は第二号を参照する。"
+        internal, external, _relative, _frame = self._extract(text, ["民法"])
+        self.assertEqual(internal, [])
+        self.assertEqual([ref["item"] for ref in external], [1, 2])
+        self.assertTrue(all(ref["ext"] == "民法" for ref in external))
+
+    def test_old_katakana_no_article_branch_separator(self):
+        internal, _external, _relative, _frame = self._extract("第二十四条ノ二を参照する。")
+        self.assertEqual(len(internal), 1)
+        self.assertEqual(internal[0]["dst_path"], [24, 2])
+        self.assertEqual(internal[0]["dst_key"], "24_2")
+
+    def test_document_suffix_longtail_becomes_external_scope(self):
+        for name in ("保管物取扱規程", "無線局根本基準", "登記取扱細則", "特別取扱命令", "県営住宅条例"):
+            with self.subTest(name=name):
+                internal, external, _relative, _frame = self._extract(f"{name}第二十条を参照する。")
+                self.assertEqual(internal, [])
+                self.assertEqual(len(external), 1)
+                self.assertEqual(external[0]["ext"], name)
+                self.assertEqual(external[0]["dst"], 20)
+    def test_omitted_item_cascade_does_not_duplicate_missing_anchor_fault(self):
+        from jp_law_lean.parse import Article, LawStructure, Paragraph
+
+        source = Article(num=1, branch=0, paragraphs=[Paragraph(num=1, text="第二条第一項第一号又は第二号を参照する。", item_count=0)])
+        structure = LawStructure(articles=[source], main_articles=[source], supplements=[], title="テスト法", law_id="test")
+        report = analyze_structure(structure, {})
+        self.assertEqual(len(report["refs"]), 1)
+        self.assertEqual(report["dangling"]["count"], 1)
+        self.assertEqual(report["dangling"]["article"][0]["item"], 1)
+
+    def test_omitted_item_expansion_is_kept_when_anchor_resolves(self):
+        from jp_law_lean.parse import Article, LawStructure, Paragraph
+
+        source = Article(num=1, branch=0, paragraphs=[Paragraph(num=1, text="第二条第一項第一号又は第二号を参照する。", item_count=0)])
+        target = Article(num=2, branch=0, paragraphs=[Paragraph(num=1, text="対象条。", item_count=1)])
+        structure = LawStructure(articles=[source, target], main_articles=[source, target], supplements=[], title="テスト法", law_id="test")
+        report = analyze_structure(structure, {})
+        self.assertEqual(len(report["refs"]), 2)
+        self.assertEqual(report["dangling"]["count"], 1)
+        self.assertEqual(report["dangling"]["item"][0]["item"], 2)
