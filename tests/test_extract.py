@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from jp_law_lean.cli import load_external_laws
 from jp_law_lean.extract import analyze_structure
-from jp_law_lean.parse import parse_article_num, parse_law
+from jp_law_lean.parse import parse_article_num, parse_external_law, parse_law
 
 
 class DenshiShomeiExtractionTest(unittest.TestCase):
@@ -63,7 +63,7 @@ class DenshiShomeiExtractionTest(unittest.TestCase):
 
     def test_branch_article_number_representation(self):
         self.assertEqual(parse_article_num("5_2"), (5, 2))
-        self.assertEqual(parse_article_num("5"), (5, 0))
+        self.assertEqual(parse_article_num("5"), (5,))
 
 
 class ScopeRegressionTest(unittest.TestCase):
@@ -130,10 +130,170 @@ class ScopeRegressionTest(unittest.TestCase):
 
         text = "第二百七条の二第二項中「前条第五項本文の規定に違反して」とあるのは"
         article = Article(num=224, branch=0, paragraphs=[Paragraph(num=3, text=text, item_count=0)])
-        order = [(207, 0), (207, 2), (224, 0)]
+        order = [(207,), (207, 2), (224,)]
         _, _, relative, _ = extract_sentence(text, article, 3, [], own_order=order)
         zenjo = [ref for ref in relative if ref["type"] == "前条"]
         self.assertEqual([(ref["dst"], ref["para"]) for ref in zenjo], [(207, 5)])
+
+
+class MultiStageArticleKeyTest(unittest.TestCase):
+    """P3: 多段枝番 key と ordered keys 上の範囲展開。"""
+
+    def test_parse_article_num_returns_immutable_branch_path(self):
+        from jp_law_lean.parse import article_key, normalize_article_key
+
+        self.assertEqual(parse_article_num("5"), (5,))
+        self.assertEqual(parse_article_num("5_2"), (5, 2))
+        self.assertEqual(parse_article_num("2_25_2"), (2, 25, 2))
+        self.assertEqual(article_key((2, 25, 2)), "2_25_2")
+        self.assertEqual(normalize_article_key((2, 0)), (2,))
+
+    def test_structure_and_reference_resolve_to_same_multistage_key(self):
+        law_data = {
+            "law_info": {"law_id": "multi"},
+            "revision_info": {"law_title": "多段枝番テスト法", "law_revision_id": "multi"},
+            "law_full_text": {
+                "tag": "Law",
+                "attr": {},
+                "children": [{
+                    "tag": "LawBody",
+                    "attr": {},
+                    "children": [{
+                        "tag": "MainProvision",
+                        "attr": {},
+                        "children": [
+                            _article_node("1", [_paragraph_node(1, "第七条の二の二第一項を参照する。")]),
+                            _article_node("7_2_2", [_paragraph_node(1, "対象条。")]),
+                        ],
+                    }],
+                }],
+            },
+        }
+        structure = parse_law(law_data)
+        target = next(article for article in structure.main_articles if article.raw_num == "7_2_2")
+        self.assertEqual(target.key, (7, 2, 2))
+        report = analyze_structure(structure, {})
+        self.assertEqual(report["dangling"]["count"], 0)
+        self.assertEqual(report["refs"][0]["dst_path"], [7, 2, 2])
+        self.assertEqual(report["refs"][0]["dst_key"], "7_2_2")
+        # 旧式フィールドは先頭枝番への投影に過ぎず、canonical key は path/key 側である。
+        self.assertEqual((report["refs"][0]["dst"], report["refs"][0]["dst_branch"]), (7, 2))
+
+    def test_range_expands_on_ordered_keys_and_skips_missing_numbers(self):
+        from jp_law_lean.extract import extract_sentence
+
+        article = Article(num=99, branch=0, paragraphs=[])
+        order = [(2,), (2, 25), (2, 25, 2), (2, 25, 4), (3,), (4,)]
+        internal, _, _, _ = extract_sentence(
+            "第二条から第四条までを参照する。",
+            article,
+            1,
+            [],
+            own_order=order,
+        )
+        self.assertEqual(
+            [ref["dst_path"] for ref in internal],
+            [[2], [2, 25], [2, 25, 2], [2, 25, 4], [3], [4]],
+        )
+        self.assertNotIn([2, 25, 3], [ref["dst_path"] for ref in internal])
+
+    def test_branch_range_expands_multistage_keys_without_false_positive_holes(self):
+        from jp_law_lean.extract import extract_sentence
+
+        article = Article(num=99, branch=0, paragraphs=[])
+        order = [(2, 25, 2), (2, 25, 4)]
+        internal, _, _, _ = extract_sentence(
+            "第二条の二十五の二から第二条の二十五の四までを参照する。",
+            article,
+            1,
+            [],
+            own_order=order,
+        )
+        self.assertEqual([ref["dst_path"] for ref in internal], [[2, 25, 2], [2, 25, 4]])
+
+    def test_range_with_missing_endpoint_checks_endpoint_but_not_integer_holes(self):
+        from jp_law_lean.extract import extract_sentence
+
+        article = Article(num=99, branch=0, paragraphs=[])
+        order = [(10,), (13,)]
+        internal, _, _, _ = extract_sentence(
+            "第十条から第十二条までを参照する。",
+            article,
+            1,
+            [],
+            own_order=order,
+        )
+        self.assertEqual([ref["dst_path"] for ref in internal], [[10], [12]])
+
+    def test_external_existence_uses_full_multistage_key(self):
+        from jp_law_lean.extract import existence_for_ref
+        from jp_law_lean.parse import ExternalLaw
+
+        law = ExternalLaw("外部テスト法", "x", "", {(7, 2, 2): [1], (7, 2, 3): [0]})
+        self.assertTrue(existence_for_ref((7, 2, 2), 1, 0, law.para_counts, law.item_counts)["exists"])
+        self.assertFalse(existence_for_ref((7, 2), 0, 0, law.para_counts, law.item_counts)["article_exists"])
+
+    def test_deleted_articles_are_not_ordered_or_existing_keys(self):
+        law_data = {
+            "law_info": {"law_id": "deleted"},
+            "revision_info": {"law_title": "削除条テスト法", "law_revision_id": "deleted"},
+            "law_full_text": {
+                "tag": "Law",
+                "attr": {},
+                "children": [{
+                    "tag": "LawBody",
+                    "attr": {},
+                    "children": [{
+                        "tag": "MainProvision",
+                        "attr": {},
+                        "children": [
+                            _article_node("1", [_paragraph_node(1, "第二条から第四条までを参照する。")]),
+                            _article_node("2", [_paragraph_node(1, "現行条。")]),
+                            _article_node("3", [_paragraph_node(1, "削除")]),
+                            _article_node("4", [_paragraph_node(1, "現行条。")]),
+                        ],
+                    }],
+                }],
+            },
+        }
+        structure = parse_law(law_data)
+        self.assertEqual(len(structure.main_articles), 4)
+        self.assertEqual(structure.article_keys, [(1,), (2,), (4,)])
+        self.assertNotIn((3,), structure.para_counts)
+        report = analyze_structure(structure, {})
+        self.assertEqual([ref["dst_path"] for ref in report["refs"]], [[2], [4]])
+        self.assertEqual(report["dangling"]["count"], 0)
+
+    def test_external_colon_range_placeholder_is_not_existing_article(self):
+        law = parse_external_law({
+            "title": "削除範囲テスト法",
+            "law_id": "x",
+            "law_num": "",
+            "articles": [
+                {"num": "32:500", "paras": [0]},
+                {"num": "501", "paras": [0]},
+            ],
+        })
+        self.assertNotIn((32,), law.articles)
+        self.assertIn((501,), law.articles)
+
+    def test_external_range_uses_target_law_ordered_keys(self):
+        from jp_law_lean.extract import extract_sentence
+
+        article = Article(num=99, branch=0, paragraphs=[])
+        internal, external, _, _ = extract_sentence(
+            "テスト法第二条の二十五の二から第二条の二十五の四までを参照する。",
+            article,
+            1,
+            ["テスト法"],
+            own_order=[(2,)],
+            external_orders={"テスト法": [(2, 25, 2), (2, 25, 3), (2, 25, 4)]},
+        )
+        self.assertEqual(internal, [])
+        self.assertEqual(
+            [(ref["ext"], ref["dst_path"]) for ref in external],
+            [("テスト法", [2, 25, 2]), ("テスト法", [2, 25, 3]), ("テスト法", [2, 25, 4])],
+        )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,498 @@
+{
+ "denshi": {
+  "changes": []
+ },
+ "kenpo": {
+  "changes": []
+ },
+ "minpo": {
+  "changes": [
+   {
+    "list": "refs",
+    "legacy_after_entries": 659,
+    "final_after_entries": 672,
+    "added_entries_vs_legacy": 13,
+    "final_exact_vs_phase2": false,
+    "shallow_added_vs_phase2": 13,
+    "shallow_missing_vs_phase2": 0,
+    "added_sample": [
+     [
+      [
+       "dst",
+       [
+        520,
+        9
+       ]
+      ],
+      [
+       "dstItem",
+       0
+      ],
+      [
+       "dstPara",
+       0
+      ],
+      [
+       "src",
+       [
+        520,
+        18
+       ]
+      ],
+      [
+       "srcPara",
+       1
+      ]
+     ],
+     [
+      [
+       "dst",
+       [
+        520,
+        10
+       ]
+      ],
+      [
+       "dstItem",
+       0
+      ],
+      [
+       "dstPara",
+       0
+      ],
+      [
+       "src",
+       [
+        520,
+        18
+       ]
+      ],
+      [
+       "srcPara",
+       1
+      ]
+     ],
+     [
+      [
+       "dst",
+       [
+        520,
+        11
+       ]
+      ],
+      [
+       "dstItem",
+       0
+      ],
+      [
+       "dstPara",
+       0
+      ],
+      [
+       "src",
+       [
+        520,
+        18
+       ]
+      ],
+      [
+       "srcPara",
+       1
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "shoho": {
+  "changes": []
+ },
+ "keiho": {
+  "changes": [
+   {
+    "list": "refs",
+    "legacy_after_entries": 206,
+    "final_after_entries": 222,
+    "added_entries_vs_legacy": 16,
+    "final_exact_vs_phase2": false,
+    "shallow_added_vs_phase2": 16,
+    "shallow_missing_vs_phase2": 0,
+    "added_sample": [
+     [
+      [
+       "dst",
+       [
+        163,
+        3
+       ]
+      ],
+      [
+       "dstItem",
+       0
+      ],
+      [
+       "dstPara",
+       0
+      ],
+      [
+       "src",
+       [
+        2
+       ]
+      ],
+      [
+       "srcPara",
+       1
+      ]
+     ],
+     [
+      [
+       "dst",
+       [
+        163,
+        4
+       ]
+      ],
+      [
+       "dstItem",
+       0
+      ],
+      [
+       "dstPara",
+       0
+      ],
+      [
+       "src",
+       [
+        2
+       ]
+      ],
+      [
+       "srcPara",
+       1
+      ]
+     ],
+     [
+      [
+       "dst",
+       [
+        225,
+        2
+       ]
+      ],
+      [
+       "dstItem",
+       0
+      ],
+      [
+       "dstPara",
+       0
+      ],
+      [
+       "src",
+       [
+        3
+       ]
+      ],
+      [
+       "srcPara",
+       1
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "minso": {
+  "changes": [
+   {
+    "list": "refs",
+    "legacy_after_entries": 471,
+    "final_after_entries": 476,
+    "added_entries_vs_legacy": 5,
+    "final_exact_vs_phase2": false,
+    "shallow_added_vs_phase2": 5,
+    "shallow_missing_vs_phase2": 0,
+    "added_sample": [
+     [
+      [
+       "dst",
+       [
+        3,
+        3
+       ]
+      ],
+      [
+       "dstItem",
+       0
+      ],
+      [
+       "dstPara",
+       0
+      ],
+      [
+       "src",
+       [
+        3,
+        10
+       ]
+      ],
+      [
+       "srcPara",
+       1
+      ]
+     ],
+     [
+      [
+       "dst",
+       [
+        156,
+        2
+       ]
+      ],
+      [
+       "dstItem",
+       0
+      ],
+      [
+       "dstPara",
+       0
+      ],
+      [
+       "src",
+       [
+        170
+       ]
+      ],
+      [
+       "srcPara",
+       5
+      ]
+     ],
+     [
+      [
+       "dst",
+       [
+        157,
+        2
+       ]
+      ],
+      [
+       "dstItem",
+       0
+      ],
+      [
+       "dstPara",
+       0
+      ],
+      [
+       "src",
+       [
+        170
+       ]
+      ],
+      [
+       "srcPara",
+       5
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "keiso": {
+  "changes": [
+   {
+    "list": "keihoRefs",
+    "legacy_after_entries": 130,
+    "final_after_entries": 148,
+    "added_entries_vs_legacy": 18,
+    "final_exact_vs_phase2": false,
+    "shallow_added_vs_phase2": 18,
+    "shallow_missing_vs_phase2": 0,
+    "added_sample": [
+     [
+      [
+       "dst",
+       [
+        225,
+        2
+       ]
+      ],
+      [
+       "dstItem",
+       0
+      ],
+      [
+       "dstPara",
+       0
+      ],
+      [
+       "src",
+       [
+        316,
+        33
+       ]
+      ],
+      [
+       "srcPara",
+       1
+      ]
+     ],
+     [
+      [
+       "dst",
+       [
+        226,
+        2
+       ]
+      ],
+      [
+       "dstItem",
+       0
+      ],
+      [
+       "dstPara",
+       0
+      ],
+      [
+       "src",
+       [
+        316,
+        33
+       ]
+      ],
+      [
+       "srcPara",
+       1
+      ]
+     ],
+     [
+      [
+       "dst",
+       [
+        226,
+        3
+       ]
+      ],
+      [
+       "dstItem",
+       0
+      ],
+      [
+       "dstPara",
+       0
+      ],
+      [
+       "src",
+       [
+        316,
+        33
+       ]
+      ],
+      [
+       "srcPara",
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "list": "refs",
+    "legacy_after_entries": 1262,
+    "final_after_entries": 1300,
+    "added_entries_vs_legacy": 38,
+    "final_exact_vs_phase2": false,
+    "shallow_added_vs_phase2": 38,
+    "shallow_missing_vs_phase2": 0,
+    "added_sample": [
+     [
+      [
+       "dst",
+       [
+        112
+       ]
+      ],
+      [
+       "dstItem",
+       0
+      ],
+      [
+       "dstPara",
+       0
+      ],
+      [
+       "src",
+       [
+        142
+       ]
+      ],
+      [
+       "srcPara",
+       1
+      ]
+     ],
+     [
+      [
+       "dst",
+       [
+        113
+       ]
+      ],
+      [
+       "dstItem",
+       0
+      ],
+      [
+       "dstPara",
+       0
+      ],
+      [
+       "src",
+       [
+        142
+       ]
+      ],
+      [
+       "srcPara",
+       1
+      ]
+     ],
+     [
+      [
+       "dst",
+       [
+        123,
+        2
+       ]
+      ],
+      [
+       "dstItem",
+       0
+      ],
+      [
+       "dstPara",
+       0
+      ],
+      [
+       "src",
+       [
+        222
+       ]
+      ],
+      [
+       "srcPara",
+       1
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "kaishaho-seirei": {
+  "changes": []
+ },
+ "kaishaho-kisoku": {
+  "changes": []
+ }
+}

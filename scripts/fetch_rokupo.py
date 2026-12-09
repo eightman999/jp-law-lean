@@ -29,6 +29,7 @@ def main():
             'articles': [
                 {'num': a.raw_num, 'paras': [p.item_count for p in a.paragraphs]}
                 for a in law.main_articles
+                if not a.deleted
             ],
         }
         (BASE / f'external-{name}.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')

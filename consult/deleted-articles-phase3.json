@@ -1,0 +1,127 @@
+{
+ "corpus": {
+  "laws": 9582,
+  "laws_with_deleted_main_articles": 1347,
+  "deleted_main_articles": 3642,
+  "deleted_range_placeholders": 1146
+ },
+ "colon_placeholder_audit": {
+  "files_matching_colon_num_pattern": 1535,
+  "colon_main_articles": 1146,
+  "colon_main_articles_not_detected_deleted": 0,
+  "note": "rg --no-ignore で Num 属性が start:end 形の corpus JSON 1,535 件を parse_law し、main article の colon placeholder 1,146 件すべてが本文「削除」判定になることを確認"
+ },
+ "fixtures": {
+  "denshi": {
+   "main_articles": 47,
+   "deleted_articles": 0,
+   "deleted_nums": []
+  },
+  "kenpo": {
+   "main_articles": 103,
+   "deleted_articles": 0,
+   "deleted_nums": []
+  },
+  "minpo": {
+   "main_articles": 1173,
+   "deleted_articles": 21,
+   "deleted_nums": [
+    "38:84",
+    "155:157",
+    "170:174",
+    "208",
+    "363",
+    "365",
+    "367:368",
+    "480",
+    "516:517",
+    "534:535",
+    "571",
+    "635",
+    "638:640",
+    "733",
+    "737",
+    "746",
+    "753:754",
+    "757",
+    "842",
+    "888",
+    "1000"
+   ]
+  },
+  "shoho": {
+   "main_articles": 264,
+   "deleted_articles": 11,
+   "deleted_nums": [
+    "32:500",
+    "507",
+    "514",
+    "517:520",
+    "522:523",
+    "565:568",
+    "618:683",
+    "716:736",
+    "771:787",
+    "813:814",
+    "831:841"
+   ]
+  },
+  "keiho": {
+   "main_articles": 301,
+   "deleted_articles": 11,
+   "deleted_nums": [
+    "13",
+    "40",
+    "55",
+    "58",
+    "73:76",
+    "83:86",
+    "89",
+    "90:91",
+    "131",
+    "178",
+    "200"
+   ]
+  },
+  "minso": {
+   "main_articles": 475,
+   "deleted_articles": 1,
+   "deleted_nums": [
+    "400:402"
+   ]
+  },
+  "keiso": {
+   "main_articles": 724,
+   "deleted_articles": 1,
+   "deleted_nums": [
+    "368:371"
+   ]
+  },
+  "kaishaho-seirei": {
+   "main_articles": 4,
+   "deleted_articles": 0,
+   "deleted_nums": []
+  },
+  "kaishaho-kisoku": {
+   "main_articles": 303,
+   "deleted_articles": 3,
+   "deleted_nums": [
+    "74_2",
+    "127",
+    "219"
+   ]
+  }
+ },
+ "existing_article_key_depths": {
+  "existing_articles": 244931,
+  "depths": {
+   "1": 186434,
+   "2": 51272,
+   "3": 6980,
+   "4": 245
+  },
+  "branch_articles": 58497,
+  "laws_with_branch_articles": 2409,
+  "note": "削除 placeholder を除いた structure-index の existing article key。248,573 - 3,642 = 244,931 と一致する。"
+ }
+}

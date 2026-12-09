@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from jp_law_lean.cli import load_external_laws
 from jp_law_lean.extract import analyze_structure
-from jp_law_lean.parse import parse_law
+from jp_law_lean.parse import normalize_article_key, parse_law
 
 
 def _read_json(path: Path) -> dict:
@@ -59,15 +59,20 @@ def regenerate(case: dict) -> dict:
     return analyze_structure(structure, external_laws)
 
 
+def _ref_key(ref: dict, prefix: str) -> Tuple[int, ...]:
+    path = ref.get(f"{prefix}_path")
+    if path:
+        return normalize_article_key(path)
+    return normalize_article_key((int(ref.get(prefix, 0)), int(ref.get(f"{prefix}_branch", 0))))
+
+
 def _ref_identity(kind: str, ref: dict) -> Tuple:
     return (
         kind,
-        int(ref.get("src", 0)),
-        int(ref.get("src_branch", 0)),
+        _ref_key(ref, "src"),
         int(ref.get("para_src", 0)),
         str(ref.get("ext") or ""),
-        int(ref.get("dst", 0)),
-        int(ref.get("dst_branch", 0)),
+        _ref_key(ref, "dst"),
         int(ref.get("para", 0)),
         int(ref.get("item", 0)),
         str(ref.get("type") or ""),
@@ -97,11 +102,11 @@ def expand_counter(counter: Counter) -> List[Tuple]:
 
 def _position_key(key: Tuple) -> Tuple:
     # kind/ext/ctx を除いた、引用元と宛先の位置情報。分類変更を対応付ける。
-    return key[1:4] + key[5:12]
+    return key[1:3] + key[4:10]
 
 
 def _ctx_key(key: Tuple) -> Tuple:
-    return key[1:4] + key[5:12] + (key[12],)
+    return key[1:3] + key[4:10] + (key[10],)
 
 
 def diff_counters(before: Counter, after: Counter) -> dict:

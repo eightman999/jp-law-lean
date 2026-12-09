@@ -1,0 +1,236 @@
+{
+ "denshi": {
+  "deleted_main_articles": 0,
+  "main_structure_exact_after_removing_deleted": true,
+  "tables": {
+   "articles": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 47,
+    "filtered_after_entries": 47,
+    "deleted_entries_removed": 0
+   },
+   "paraCounts": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 47,
+    "filtered_after_entries": 47,
+    "deleted_entries_removed": 0
+   },
+   "itemCounts": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 14,
+    "filtered_after_entries": 14,
+    "deleted_entries_removed": 0
+   }
+  },
+  "ref_lists_exact": 8,
+  "ref_lists": 8
+ },
+ "kenpo": {
+  "deleted_main_articles": 0,
+  "main_structure_exact_after_removing_deleted": true,
+  "tables": {
+   "articles": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 103,
+    "filtered_after_entries": 103,
+    "deleted_entries_removed": 0
+   },
+   "paraCounts": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 103,
+    "filtered_after_entries": 103,
+    "deleted_entries_removed": 0
+   },
+   "itemCounts": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 2,
+    "filtered_after_entries": 2,
+    "deleted_entries_removed": 0
+   }
+  },
+  "ref_lists_exact": 4,
+  "ref_lists": 4
+ },
+ "minpo": {
+  "deleted_main_articles": 21,
+  "main_structure_exact_after_removing_deleted": true,
+  "tables": {
+   "articles": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 1152,
+    "filtered_after_entries": 1152,
+    "deleted_entries_removed": 21
+   },
+   "paraCounts": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 1152,
+    "filtered_after_entries": 1152,
+    "deleted_entries_removed": 21
+   },
+   "itemCounts": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 110,
+    "filtered_after_entries": 110,
+    "deleted_entries_removed": 0
+   }
+  },
+  "ref_lists_exact": 22,
+  "ref_lists": 22
+ },
+ "shoho": {
+  "deleted_main_articles": 11,
+  "main_structure_exact_after_removing_deleted": true,
+  "tables": {
+   "articles": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 253,
+    "filtered_after_entries": 253,
+    "deleted_entries_removed": 11
+   },
+   "paraCounts": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 253,
+    "filtered_after_entries": 253,
+    "deleted_entries_removed": 11
+   },
+   "itemCounts": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 30,
+    "filtered_after_entries": 30,
+    "deleted_entries_removed": 0
+   }
+  },
+  "ref_lists_exact": 14,
+  "ref_lists": 14
+ },
+ "keiho": {
+  "deleted_main_articles": 11,
+  "main_structure_exact_after_removing_deleted": true,
+  "tables": {
+   "articles": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 290,
+    "filtered_after_entries": 290,
+    "deleted_entries_removed": 11
+   },
+   "paraCounts": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 290,
+    "filtered_after_entries": 290,
+    "deleted_entries_removed": 11
+   },
+   "itemCounts": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 26,
+    "filtered_after_entries": 26,
+    "deleted_entries_removed": 0
+   }
+  },
+  "ref_lists_exact": 4,
+  "ref_lists": 4
+ },
+ "minso": {
+  "deleted_main_articles": 1,
+  "main_structure_exact_after_removing_deleted": true,
+  "tables": {
+   "articles": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 474,
+    "filtered_after_entries": 474,
+    "deleted_entries_removed": 1
+   },
+   "paraCounts": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 474,
+    "filtered_after_entries": 474,
+    "deleted_entries_removed": 1
+   },
+   "itemCounts": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 61,
+    "filtered_after_entries": 61,
+    "deleted_entries_removed": 0
+   }
+  },
+  "ref_lists_exact": 24,
+  "ref_lists": 24
+ },
+ "keiso": {
+  "deleted_main_articles": 1,
+  "main_structure_exact_after_removing_deleted": true,
+  "tables": {
+   "articles": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 723,
+    "filtered_after_entries": 723,
+    "deleted_entries_removed": 1
+   },
+   "paraCounts": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 723,
+    "filtered_after_entries": 723,
+    "deleted_entries_removed": 1
+   },
+   "itemCounts": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 93,
+    "filtered_after_entries": 93,
+    "deleted_entries_removed": 0
+   }
+  },
+  "ref_lists_exact": 40,
+  "ref_lists": 40
+ },
+ "kaishaho-seirei": {
+  "deleted_main_articles": 0,
+  "main_structure_exact_after_removing_deleted": true,
+  "tables": {
+   "articles": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 4,
+    "filtered_after_entries": 4,
+    "deleted_entries_removed": 0
+   },
+   "paraCounts": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 4,
+    "filtered_after_entries": 4,
+    "deleted_entries_removed": 0
+   },
+   "itemCounts": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 2,
+    "filtered_after_entries": 2,
+    "deleted_entries_removed": 0
+   }
+  },
+  "ref_lists_exact": 6,
+  "ref_lists": 6
+ },
+ "kaishaho-kisoku": {
+  "deleted_main_articles": 3,
+  "main_structure_exact_after_removing_deleted": true,
+  "tables": {
+   "articles": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 300,
+    "filtered_after_entries": 300,
+    "deleted_entries_removed": 3
+   },
+   "paraCounts": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 300,
+    "filtered_after_entries": 300,
+    "deleted_entries_removed": 3
+   },
+   "itemCounts": {
+    "exact_after_removing_deleted": true,
+    "filtered_before_entries": 313,
+    "filtered_after_entries": 313,
+    "deleted_entries_removed": 0
+   }
+  },
+  "ref_lists_exact": 31,
+  "ref_lists": 32
+ }
+}

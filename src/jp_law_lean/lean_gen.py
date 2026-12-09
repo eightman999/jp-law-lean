@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Dict, Iterable, List, Tuple
 
-from .parse import ExternalLaw, LawStructure
+from .parse import ArticleKey, ExternalLaw, LawStructure, normalize_article_key
 
 
 def sanitize_identifier(value: str, fallback: str = "external") -> str:
@@ -35,18 +35,30 @@ def external_identifiers(external_laws: Dict[str, ExternalLaw]) -> Dict[str, str
     return result
 
 
-def _article_literal(key: Tuple[int, int]) -> str:
-    return f"aid {key[0]} {key[1]}"
+def _path_literal(key: ArticleKey) -> str:
+    canonical = normalize_article_key(key)
+    return "[" + ", ".join(str(part) for part in canonical) + "]"
+
+
+def _article_literal(key: ArticleKey) -> str:
+    return f"aid {_path_literal(key)}"
+
+
+def _ref_article_key(ref: Dict[str, object], prefix: str) -> ArticleKey:
+    path = ref.get(f"{prefix}_path")
+    if path:
+        return normalize_article_key(path)  # type: ignore[arg-type]
+    return normalize_article_key((int(ref[prefix]), int(ref.get(f"{prefix}_branch", 0))))
 
 
 def _append_structure_tables(
     lines: List[str],
-    articles: Iterable[Tuple[int, int]],
-    para_counts: Dict[Tuple[int, int], int],
-    item_counts: Dict[Tuple[int, int, int], int],
+    articles: Iterable[ArticleKey],
+    para_counts: Dict[ArticleKey, int],
+    item_counts: Dict[Tuple[int, ...], int],
     prefix: str = "",
 ) -> None:
-    articles = list(articles)
+    articles = [normalize_article_key(key) for key in articles]
     article_name = f"{prefix}Articles" if prefix else "articles"
     para_name = f"{prefix}ParaCounts" if prefix else "paraCounts"
     item_name = f"{prefix}ItemCounts" if prefix else "itemCounts"
@@ -58,16 +70,16 @@ def _append_structure_tables(
     )
     lines.append("")
     para_literals = [
-        f"pc {num} {branch} {para_counts[(num, branch)]}"
-        for num, branch in articles
+        f"pc {_path_literal(key)} {para_counts[key]}"
+        for key in articles
     ]
     lines.append(f"def {para_name} : List ParaCount := [" + ", ".join(para_literals) + "]")
     lines.append("")
     item_literals = []
-    for num, branch in articles:
-        for (item_num, item_branch, para), count in item_counts.items():
-            if (item_num, item_branch) == (num, branch) and count > 0:
-                item_literals.append(f"ic {num} {branch} {para} {count}")
+    for key in articles:
+        for item_key, count in item_counts.items():
+            if item_key[:-1] == key and count > 0:
+                item_literals.append(f"ic {_path_literal(key)} {item_key[-1]} {count}")
     lines.append(f"def {item_name} : List ItemCount := [" + ", ".join(item_literals) + "]")
     lines.append("")
 
@@ -75,8 +87,8 @@ def _append_structure_tables(
 def _ref_literal(ref: Dict[str, object]) -> str:
     return (
         "mkRef "
-        f"{int(ref['src'])} {int(ref.get('src_branch', 0))} {int(ref['para_src'])} "
-        f"{int(ref['dst'])} {int(ref.get('dst_branch', 0))} "
+        f"{_path_literal(_ref_article_key(ref, 'src'))} {int(ref['para_src'])} "
+        f"{_path_literal(_ref_article_key(ref, 'dst'))} "
         f"{int(ref['para'])} {int(ref['item'])}"
     )
 
@@ -120,8 +132,7 @@ def generate_lean(
     lines.append("-- 相対参照・附則・準用の意味論は証明対象外")
     lines.append("")
     lines.append("structure ArticleId where")
-    lines.append("  num : Nat")
-    lines.append("  branch : Nat  -- 0 = 枝番なし")
+    lines.append("  path : List Nat  -- [条, 枝番, 孫枝番, ...]")
     lines.append("  deriving Repr, DecidableEq")
     lines.append("")
     lines.append("structure ParaCount where")
@@ -143,24 +154,24 @@ def generate_lean(
     lines.append("  dstItem : Nat  -- 0 = 号の指定なし")
     lines.append("  deriving Repr, DecidableEq")
     lines.append("")
-    lines.append("def aid (num branch : Nat) : ArticleId :=")
-    lines.append("  { num := num, branch := branch }")
+    lines.append("def aid (path : List Nat) : ArticleId :=")
+    lines.append("  { path := path }")
     lines.append("")
-    lines.append("def pc (num branch count : Nat) : ParaCount :=")
-    lines.append("  { article := aid num branch, count := count }")
+    lines.append("def pc (path : List Nat) (count : Nat) : ParaCount :=")
+    lines.append("  { article := aid path, count := count }")
     lines.append("")
-    lines.append("def ic (num branch para count : Nat) : ItemCount :=")
-    lines.append("  { article := aid num branch, para := para, count := count }")
+    lines.append("def ic (path : List Nat) (para count : Nat) : ItemCount :=")
+    lines.append("  { article := aid path, para := para, count := count }")
     lines.append("")
-    lines.append("def mkRef (srcNum srcBranch srcPara dstNum dstBranch dstPara dstItem : Nat) : Ref :=")
-    lines.append("  { src := aid srcNum srcBranch,")
+    lines.append("def mkRef (srcPath : List Nat) (srcPara : Nat) (dstPath : List Nat) (dstPara dstItem : Nat) : Ref :=")
+    lines.append("  { src := aid srcPath,")
     lines.append("    srcPara := srcPara,")
-    lines.append("    dst := aid dstNum dstBranch,")
+    lines.append("    dst := aid dstPath,")
     lines.append("    dstPara := dstPara,")
     lines.append("    dstItem := dstItem }")
     lines.append("")
     lines.append("def sameArticle (a b : ArticleId) : Bool :=")
-    lines.append("  a.num == b.num && a.branch == b.branch")
+    lines.append("  a.path == b.path")
     lines.append("")
     lines.append("def hasArticle (arts : List ArticleId) (article : ArticleId) : Bool :=")
     lines.append("  arts.any (fun entry => sameArticle entry article)")

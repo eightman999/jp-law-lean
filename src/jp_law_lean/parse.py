@@ -7,6 +7,9 @@ import re
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 
+ArticleKey = Tuple[int, ...]
+
+
 KANJI_DIGITS = {
     "〇": 0,
     "零": 0,
@@ -52,8 +55,13 @@ def kanji_num(text: Optional[str]) -> int:
     return total
 
 
-def parse_article_num(raw: Any) -> Tuple[int, int]:
-    """条番号を (条, 枝番) に分解する。枝番がなければ0。"""
+def parse_article_num(raw: Any) -> ArticleKey:
+    """条番号を immutable path `(条, 枝番...)` に分解する。
+
+    枝番がなければ `(条,)`、第2条の25の2なら `(2, 25, 2)`。
+    e-Gov の削除条項で使われる `32:500` 型は単一条ではなく範囲 placeholder
+    なので、従来互換のため先頭 endpoint だけを返す。
+    """
     if raw is None:
         raise ValueError("article Num is missing")
     value = str(raw).strip()
@@ -61,27 +69,58 @@ def parse_article_num(raw: Any) -> Tuple[int, int]:
         raise ValueError("article Num is empty")
 
     normalized = value.replace("-", "_").replace("－", "_").replace("—", "_")
-    parts = normalized.split("_", 1)
-    try:
-        num = int(parts[0])
-    except ValueError as exc:
-        match = re.search(r"\d+", parts[0])
+    normalized = normalized.split(":", 1)[0]
+    parts = [part for part in normalized.split("_") if part]
+    if not parts:
+        raise ValueError(f"unsupported article Num: {raw!r}")
+    key: List[int] = []
+    for part in parts:
+        match = re.match(r"\d+", part)
         if not match:
-            raise ValueError(f"unsupported article Num: {raw!r}") from exc
-        num = int(match.group(0))
-
-    branch = 0
-    if len(parts) == 2 and parts[1]:
-        match = re.search(r"\d+", parts[1])
-        if not match:
-            raise ValueError(f"unsupported article branch Num: {raw!r}")
-        branch = int(match.group(0))
-    return num, branch
+            raise ValueError(f"unsupported article Num part: {raw!r}")
+        key.append(int(match.group(0)))
+    return tuple(key)
 
 
-def article_key(num: int, branch: int = 0) -> str:
-    """外部JSONでも使われる条キー表記を返す。"""
-    return str(num) if branch == 0 else f"{num}_{branch}"
+def normalize_article_key(value: Any) -> ArticleKey:
+    """新旧の条キー表現を canonical path へ正規化する。
+
+    canonical は `(num,)` / `(num, branch...)`。互換入力として旧式の
+    `(num, 0)` は `(num,)`、`(num, branch)` はそのまま2段 path と見なす。
+    """
+    if isinstance(value, str):
+        return parse_article_num(value)
+    if not isinstance(value, (tuple, list)):
+        raise TypeError(f"article key must be a tuple/list/string: {value!r}")
+    parts = tuple(int(part) for part in value)
+    if not parts:
+        raise ValueError("article key is empty")
+    if len(parts) == 2 and parts[1] == 0:
+        return (parts[0],)
+    if any(part <= 0 for part in parts[1:]):
+        raise ValueError(f"article branch path contains non-positive component: {value!r}")
+    return parts
+
+
+def legacy_article_pair(key: ArticleKey) -> Tuple[int, int]:
+    """旧レポート形式の `(num, first_branch_or_zero)` 投影を返す。"""
+    canonical = normalize_article_key(key)
+    return canonical[0], canonical[1] if len(canonical) > 1 else 0
+
+
+def article_key(*parts: Any) -> str:
+    """外部JSON/レポートでも使われる条キー文字列表記を返す。
+
+    例: `(2, 25, 2)` -> `2_25_2`。枝番なしは `2`。
+    `article_key(num, branch)` の旧呼び出し形式も受け付ける。
+    """
+    if len(parts) == 1:
+        key = normalize_article_key(parts[0])
+    elif len(parts) == 2:
+        key = normalize_article_key((parts[0], parts[1]))
+    else:
+        raise TypeError("article_key expects a key tuple or num, branch")
+    return "_".join(str(part) for part in key)
 
 
 def text_of(node: Any) -> str:
@@ -156,10 +195,20 @@ class Article:
     kind: str = "main"
     raw_num: str = ""
     suppl_index: Optional[int] = None
+    path: ArticleKey = ()
+    deleted: bool = False
+
+    def __post_init__(self) -> None:
+        if self.path:
+            self.path = normalize_article_key(self.path)
+        else:
+            self.path = normalize_article_key((self.num, self.branch))
+        self.num = self.path[0]
+        self.branch = self.path[1] if len(self.path) > 1 else 0
 
     @property
-    def key(self) -> Tuple[int, int]:
-        return (self.num, self.branch)
+    def key(self) -> ArticleKey:
+        return self.path
 
     @property
     def item_counts(self) -> Dict[int, int]:
@@ -184,23 +233,25 @@ class LawStructure:
     revision_id: str = ""
 
     @property
-    def article_keys(self) -> List[Tuple[int, int]]:
-        return [article.key for article in self.main_articles]
+    def article_keys(self) -> List[ArticleKey]:
+        return [article.key for article in self.main_articles if not article.deleted]
 
     @property
-    def para_counts(self) -> Dict[Tuple[int, int], int]:
-        # 第X条のYのZ (孫枝番) は (条, 枝番) に潰れるため、先勝ちで本体を残す
-        counts: Dict[Tuple[int, int], int] = {}
+    def para_counts(self) -> Dict[ArticleKey, int]:
+        counts: Dict[ArticleKey, int] = {}
         for article in self.main_articles:
-            counts.setdefault(article.key, len(article.paragraphs))
+            if not article.deleted:
+                counts.setdefault(article.key, len(article.paragraphs))
         return counts
 
     @property
-    def item_counts(self) -> Dict[Tuple[int, int, int], int]:
-        counts: Dict[Tuple[int, int, int], int] = {}
+    def item_counts(self) -> Dict[Tuple[int, ...], int]:
+        counts: Dict[Tuple[int, ...], int] = {}
         for article in self.main_articles:
+            if article.deleted:
+                continue
             for paragraph in article.paragraphs:
-                counts[(article.num, article.branch, paragraph.num)] = paragraph.item_count
+                counts[article.key + (paragraph.num,)] = paragraph.item_count
         return counts
 
 
@@ -497,9 +548,28 @@ def _parse_structural_units(
     return units
 
 
+def _is_deleted_article_node(node: Dict[str, Any]) -> bool:
+    """統合XMLの削除 placeholder かどうかを判定する。
+
+    削除された条は Article ノードとして残り、ParagraphSentence が「削除」だけ
+    になる。`32:500` のような範囲 placeholder も同じ本文表現を持つ。
+    """
+    paragraph_nodes = _direct_children(node, "Paragraph")
+    if not paragraph_nodes:
+        return False
+    body_parts: List[str] = []
+    for paragraph_node in paragraph_nodes:
+        for child in _children(paragraph_node):
+            if not isinstance(child, dict) or child.get("tag") == "ParagraphNum":
+                continue
+            body_parts.append(text_of(child))
+    return "".join(body_parts).strip() == "削除"
+
+
 def _parse_article(node: Dict[str, Any], kind: str, suppl_index: Optional[int]) -> Article:
     raw_num = str(node.get("attr", {}).get("Num", ""))
-    num, branch = parse_article_num(raw_num)
+    path = parse_article_num(raw_num)
+    num, branch = legacy_article_pair(path)
     paragraphs: List[Paragraph] = []
     for index, paragraph_node in enumerate(_direct_children(node, "Paragraph"), 1):
         # JSONのNumが欠けていても条文順に項番号を付ける。
@@ -509,7 +579,7 @@ def _parse_article(node: Dict[str, Any], kind: str, suppl_index: Optional[int]) 
         except ValueError:
             paragraph_num = index
         items = _direct_children(paragraph_node, "Item")
-        article_label = raw_num or article_key(num, branch)
+        article_label = raw_num or article_key(path)
         paragraphs.append(
             Paragraph(
                 num=paragraph_num,
@@ -525,6 +595,8 @@ def _parse_article(node: Dict[str, Any], kind: str, suppl_index: Optional[int]) 
         kind=kind,
         raw_num=raw_num,
         suppl_index=suppl_index,
+        path=path,
+        deleted=_is_deleted_article_node(node),
     )
 
 
@@ -582,33 +654,44 @@ class ExternalLaw:
     name: str
     law_id: str
     law_num: str
-    articles: Dict[Tuple[int, int], List[int]]
+    articles: Dict[ArticleKey, List[int]]
     source_name: str = ""
 
+    def __post_init__(self) -> None:
+        normalized: Dict[ArticleKey, List[int]] = {}
+        for key, paras in self.articles.items():
+            normalized.setdefault(normalize_article_key(key), paras)
+        self.articles = normalized
+
     @property
-    def article_keys(self) -> List[Tuple[int, int]]:
+    def article_keys(self) -> List[ArticleKey]:
         return list(self.articles.keys())
 
     @property
-    def para_counts(self) -> Dict[Tuple[int, int], int]:
+    def para_counts(self) -> Dict[ArticleKey, int]:
         return {key: len(paras) for key, paras in self.articles.items()}
 
     @property
-    def item_counts(self) -> Dict[Tuple[int, int, int], int]:
-        counts: Dict[Tuple[int, int, int], int] = {}
-        for (num, branch), paras in self.articles.items():
+    def item_counts(self) -> Dict[Tuple[int, ...], int]:
+        counts: Dict[Tuple[int, ...], int] = {}
+        for key, paras in self.articles.items():
             for para_index, item_count in enumerate(paras, 1):
-                counts[(num, branch, para_index)] = item_count
+                counts[key + (para_index,)] = item_count
         return counts
 
 
 def parse_external_law(data: Dict[str, Any], source_name: str = "") -> ExternalLaw:
     """外部参照確認用の簡略構造JSONを読み込む。"""
-    articles: Dict[Tuple[int, int], List[int]] = {}
+    articles: Dict[ArticleKey, List[int]] = {}
     for entry in data.get("articles", []) or []:
-        num, branch = parse_article_num(entry.get("num", ""))
+        raw_num = str(entry.get("num", ""))
+        # `32:500` 型は単一条ではなく削除済み範囲の placeholder。
+        # 簡略JSONに削除フラグがある場合も存在表へ載せない。
+        if ":" in raw_num or entry.get("deleted"):
+            continue
+        key = parse_article_num(raw_num)
         paras = [int(count) for count in entry.get("paras", []) or []]
-        articles.setdefault((num, branch), paras)
+        articles.setdefault(key, paras)
     return ExternalLaw(
         name=str(data.get("title", "")),
         law_id=str(data.get("law_id", "")),

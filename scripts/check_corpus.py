@@ -23,7 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from jp_law_lean.extract import analyze_structure
-from jp_law_lean.parse import ExternalLaw, parse_law
+from jp_law_lean.parse import ExternalLaw, article_key, normalize_article_key, parse_law
 from jp_law_lean.textsearch import AhoCorasick
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,12 +35,24 @@ def structure_of(law_data: dict) -> dict:
     structure = parse_law(law_data)
     articles = []
     for art in structure.main_articles:
+        if art.deleted:
+            continue
         paras = {str(p.num): {"items": p.item_count} for p in art.paragraphs}
-        articles.append({"num": art.num, "branch": art.branch, "paras": paras})
+        articles.append({
+            "num": art.num,
+            "branch": art.branch,
+            "path": list(art.key),
+            "key": article_key(art.key),
+            "paras": paras,
+        })
     return {
         "title": structure.title,
         "law_id": structure.law_id,
         "articles": articles,
+        "deleted_articles": sum(1 for art in structure.main_articles if art.deleted),
+        "deleted_range_placeholders": sum(
+            1 for art in structure.main_articles if art.deleted and ":" in art.raw_num
+        ),
     }
 
 
@@ -98,7 +110,11 @@ def main() -> int:
             for art in entry["articles"]:
                 paras = {int(n): info["items"] for n, info in art["paras"].items()}
                 items = [paras.get(n, 0) for n in range(1, max(paras, default=0) + 1)]
-                articles[(art["num"], art["branch"])] = items
+                if "path" in art:
+                    key = normalize_article_key(art["path"])
+                else:
+                    key = normalize_article_key((art["num"], art.get("branch", 0)))
+                articles[key] = items
             ext_cache[title] = ExternalLaw(
                 name=entry["title"], law_id=entry["law_id"], law_num="",
                 articles=articles,

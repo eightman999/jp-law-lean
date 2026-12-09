@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
 from .extract import NUM
-from .parse import LawStructure, kanji_num
+from .parse import ArticleKey, LawStructure, kanji_num
 
 SCOPE = rf"(?:目次|第({NUM})条(?:の({NUM}))?(?:第({NUM})項)?|同条(?:第({NUM})項)?|同項)"
 SUBST_RE = re.compile(rf"{SCOPE}中(?:「[^」]+」を「[^」]*」に、?)+改め")
@@ -111,45 +111,47 @@ class BillLinter:
     def __init__(self, base: LawStructure, toc_text: str = ""):
         self.base = base
         self.toc_text = toc_text
-        self.article_texts: Dict[Tuple[int, int], str] = {}
-        self.para_texts: Dict[Tuple[int, int, int], str] = {}
+        self.article_texts: Dict[ArticleKey, str] = {}
+        self.para_texts: Dict[Tuple[int, ...], str] = {}
         for article in base.main_articles:
             self.article_texts[article.key] = "".join(p.text for p in article.paragraphs)
             for paragraph in article.paragraphs:
-                self.para_texts[(article.num, article.branch, paragraph.num)] = paragraph.text
+                self.para_texts[article.key + (paragraph.num,)] = paragraph.text
         self.full_text = "".join(self.article_texts.values())
-        self.last_article: Optional[Tuple[int, int]] = None
-        self.last_para: Optional[Tuple[int, int, int]] = None
+        self.last_article: Optional[ArticleKey] = None
+        self.last_para: Optional[Tuple[ArticleKey, int]] = None
 
-    def _resolve_scope(self, groups: Tuple[Optional[str], ...]) -> Optional[Tuple[int, int, int]]:
-        """SCOPE のキャプチャを (条, 枝番, 項) に解決する。項なしは0。"""
+    def _resolve_scope(self, groups: Tuple[Optional[str], ...]) -> Optional[Tuple[ArticleKey, int]]:
+        """SCOPE のキャプチャを (canonical article key, 項) に解決する。項なしは0。"""
         art_num, art_branch, para_in_art, para_in_dojo = groups
         if art_num:
-            key = (_num(art_num), _num(art_branch))
+            num = _num(art_num)
+            branch = _num(art_branch)
+            key: ArticleKey = (num,) if branch == 0 else (num, branch)
             para = _num(para_in_art)
             self.last_article = key
             if para:
-                self.last_para = (key[0], key[1], para)
-            return (key[0], key[1], para)
+                self.last_para = (key, para)
+            return (key, para)
         # 同条 / 同項
         if self.last_article is None:
             return None
         para = _num(para_in_dojo)
         if para:
-            return (self.last_article[0], self.last_article[1], para)
-        if self.last_para and self.last_para[:2] == self.last_article:
+            return (self.last_article, para)
+        if self.last_para and self.last_para[0] == self.last_article:
             return self.last_para
-        return (self.last_article[0], self.last_article[1], 0)
+        return (self.last_article, 0)
 
-    def _scope_text(self, scope: Optional[Tuple[int, int, int]], is_mokuji: bool) -> Optional[str]:
+    def _scope_text(self, scope: Optional[Tuple[ArticleKey, int]], is_mokuji: bool) -> Optional[str]:
         if is_mokuji:
             return self.toc_text if self.toc_text else None
         if scope is None:
             return None
-        num, branch, para = scope
+        key, para = scope
         if para:
-            return self.para_texts.get((num, branch, para))
-        return self.article_texts.get((num, branch))
+            return self.para_texts.get(key + (para,))
+        return self.article_texts.get(key)
 
     def lint_part(self, part_text: str) -> LintResult:
         result = LintResult()
@@ -198,7 +200,7 @@ class BillLinter:
                 result.record("add", ok, instruction,
                               "" if ok else "追加の錨となる条・項が現行法に見つからない")
             elif kind == "add_after":
-                key = (_num(match.group(1)), _num(match.group(2)))
+                key = (_num(match.group(1)),) if _num(match.group(2)) == 0 else (_num(match.group(1)), _num(match.group(2)))
                 self.last_article = key
                 ok = key in self.article_texts
                 result.record("add", ok, instruction,
@@ -211,7 +213,7 @@ class BillLinter:
                 result.record("delete", ok, instruction,
                               "" if ok else "削除対象の条・項が現行法に見つからない")
             elif kind == "heading":
-                key = (_num(match.group(1)), _num(match.group(2)))
+                key = (_num(match.group(1)),) if _num(match.group(2)) == 0 else (_num(match.group(1)), _num(match.group(2)))
                 self.last_article = key
                 ok = key in self.article_texts
                 result.record("heading", ok, instruction,

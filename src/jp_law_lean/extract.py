@@ -7,16 +7,51 @@ from functools import lru_cache
 import re
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
-from .parse import ExternalLaw, ExtractionUnit, LawStructure, SupplementBlock, article_key, kanji_num
+from .parse import (
+    ArticleKey,
+    ExternalLaw,
+    ExtractionUnit,
+    LawStructure,
+    SupplementBlock,
+    article_key,
+    kanji_num,
+    legacy_article_pair,
+    normalize_article_key,
+)
 
 
 NUM = r"[〇零一二三四五六七八九十百千0-9]+"
+ARTICLE_SUFFIX_RE = rf"((?:の{NUM})*)"
 REF_RE = re.compile(
-    rf"第({NUM})条(?:の({NUM}))?(?:第({NUM})項)?(?:第({NUM})号)?"
+    rf"第({NUM})条{ARTICLE_SUFFIX_RE}(?:第({NUM})項)?(?:第({NUM})号)?"
 )
 RANGE_RE = re.compile(
-    rf"第({NUM})条(?:の({NUM}))?から第({NUM})条(?:の({NUM}))?まで"
+    rf"第({NUM})条{ARTICLE_SUFFIX_RE}から第({NUM})条{ARTICLE_SUFFIX_RE}まで"
 )
+
+
+def _reference_article_key(base_text: str, suffix_text: Optional[str]) -> ArticleKey:
+    parts = [kanji_num(base_text)]
+    if suffix_text:
+        parts.extend(kanji_num(part) for part in re.findall(NUM, suffix_text))
+    return tuple(parts)
+
+
+def _put_article_key(record: Dict[str, object], prefix: str, key: ArticleKey) -> None:
+    """canonical path と旧 `(num, branch)` 投影の両方を参照レコードへ書く。"""
+    canonical = normalize_article_key(key)
+    num, branch = legacy_article_pair(canonical)
+    record[prefix] = num
+    record[f"{prefix}_branch"] = branch
+    record[f"{prefix}_path"] = list(canonical)
+    record[f"{prefix}_key"] = article_key(canonical)
+
+
+def _record_article_key(record: Dict[str, object], prefix: str) -> ArticleKey:
+    path = record.get(f"{prefix}_path")
+    if path:
+        return normalize_article_key(path)
+    return normalize_article_key((int(record[prefix]), int(record.get(f"{prefix}_branch", 0))))
 RELATIVE_RE = re.compile(
     rf"(前条|前項|同条|同項|次条)(?:第({NUM})項)?(?:第({NUM})号)?"
 )
@@ -356,15 +391,10 @@ def _reference_record(
     sentence: str,
     kind: str,
 ) -> Dict[str, object]:
-    branch_text = match.group(2)
     para_text = match.group(3)
     item_text = match.group(4)
-    return {
-        "src": article.num,
-        "src_branch": article.branch,
+    record: Dict[str, object] = {
         "para_src": para_num,
-        "dst": kanji_num(match.group(1)),
-        "dst_branch": kanji_num(branch_text) if branch_text else 0,
         "para": kanji_num(para_text) if para_text else 0,
         "item": kanji_num(item_text) if item_text else 0,
         "ext": None,
@@ -372,6 +402,9 @@ def _reference_record(
         "ctx": _context(sentence, match.start(), match.end()),
         "law_name_prefix": _has_law_name_prefix(sentence, match.start()),
     }
+    _put_article_key(record, "src", article.key)
+    _put_article_key(record, "dst", _reference_article_key(match.group(1), match.group(2)))
+    return record
 
 
 def _prev_next(order, key, delta):
@@ -383,14 +416,46 @@ def _prev_next(order, key, delta):
     return None
 
 
+def _ordered_range_keys(
+    order: Sequence[ArticleKey],
+    start_key: ArticleKey,
+    end_key: ArticleKey,
+) -> List[ArticleKey]:
+    """ordered article keys 上で range を展開する。
+
+    両端が見つかれば文書順の両端-inclusive を返すため、欠番は生成されず、
+    枝番・孫枝番は対象法令に実在するものだけが含まれる。端が欠けている、
+    逆順、または構造が無い場合は検証可能な両端だけを返す。
+    """
+    start_key = normalize_article_key(start_key)
+    end_key = normalize_article_key(end_key)
+    unique: List[ArticleKey] = []
+    positions: Dict[ArticleKey, int] = {}
+    for key in order:
+        canonical = normalize_article_key(key)
+        if canonical not in positions:
+            positions[canonical] = len(unique)
+            unique.append(canonical)
+    if start_key in positions and end_key in positions:
+        start_index = positions[start_key]
+        end_index = positions[end_key]
+        if start_index <= end_index:
+            return unique[start_index:end_index + 1]
+    endpoints: List[ArticleKey] = []
+    for key in (start_key, end_key):
+        if key not in endpoints:
+            endpoints.append(key)
+    return endpoints
+
+
 def extract_sentence(
     sentence: str,
     article,
     para_num: int,
     known_external_names: Sequence[str],
     state: Optional[Dict[str, object]] = None,
-    own_order: Sequence[Tuple[int, int]] = (),
-    external_orders: Optional[Dict[str, List[Tuple[int, int]]]] = None,
+    own_order: Sequence[ArticleKey] = (),
+    external_orders: Optional[Dict[str, List[ArticleKey]]] = None,
     alias_last: Optional[Dict[str, object]] = None,
     alias_map: Optional[Dict[str, str]] = None,
     unit: Optional[ExtractionUnit] = None,
@@ -402,10 +467,11 @@ def extract_sentence(
     文をまたいで引き継ぐ。相対参照の解決規則は _resolve_relative を参照。
     """
     if state is None:
-        state = {"key": (article.num, article.branch), "ext": None, "article_set": False,
-                 "pair_key": (article.num, article.branch), "pair_ext": None,
+        state = {"key": article.key, "ext": None, "article_set": False,
+                 "pair_key": article.key, "pair_ext": None,
                  "pair_para": para_num, "pair_set": False}
-    external_orders = external_orders or {}
+    # ordered keys は呼び出し側で 1 回だけ正規化する。文ごとに全外部法令の
+    # key を再構成すると、外部法令数×文数の二重ループになり非常に遅い。
     scopes = _external_scopes(sentence, known_external_names, alias_map)
     # 「同法」「同令」は、同じ条の中で直前に名前が出た法令を指す。
     # 直前の名前が無いときは、定義済みの「法」「令」略称を既定の先行詞にする。
@@ -434,35 +500,18 @@ def extract_sentence(
     order_counter = 0
 
     for range_match in RANGE_RE.finditer(sentence):
-        start_article = kanji_num(range_match.group(1))
-        start_branch = kanji_num(range_match.group(2)) if range_match.group(2) else 0
-        end_article = kanji_num(range_match.group(3))
-        end_branch = kanji_num(range_match.group(4)) if range_match.group(4) else 0
-        can_expand = (
-            start_branch == 0
-            and end_branch == 0
-            and 0 < start_article <= end_article
-        )
-        if not can_expand:
-            continue
+        start_key = _reference_article_key(range_match.group(1), range_match.group(2))
+        end_key = _reference_article_key(range_match.group(3), range_match.group(4))
         for index in range(range_match.start(), range_match.end()):
             covered[index] = True
-        for dst in range(start_article, end_article + 1):
-            record = {
-                "src": article.num,
-                "src_branch": article.branch,
-                "para_src": para_num,
-                "dst": dst,
-                "dst_branch": 0,
-                "para": 0,
-                "item": 0,
-                "ext": None,
-                "kind": "range",
-                "ctx": _context(sentence, range_match.start(), range_match.end()),
-                "law_name_prefix": _has_law_name_prefix(sentence, range_match.start()),
-            }
-            events.append((range_match.start(), order_counter, range_match.end(), "explicit", record))
-            order_counter += 1
+        payload = {
+            "start_key": start_key,
+            "end_key": end_key,
+            "ctx": _context(sentence, range_match.start(), range_match.end()),
+            "law_name_prefix": _has_law_name_prefix(sentence, range_match.start()),
+        }
+        events.append((range_match.start(), order_counter, range_match.end(), "range", payload))
+        order_counter += 1
 
     for match in REF_RE.finditer(sentence):
         if any(covered[index] for index in range(match.start(), match.end())):
@@ -477,14 +526,13 @@ def extract_sentence(
     for match in RELATIVE_RE.finditer(sentence):
         rel_spans.append((match.start(), match.end()))
         raw = {
-            "src": article.num,
-            "src_branch": article.branch,
             "para_src": para_num,
             "type": match.group(1),
             "para_spec": kanji_num(match.group(2)) if match.group(2) else 0,
             "item_spec": kanji_num(match.group(3)) if match.group(3) else 0,
             "ctx": _context(sentence, match.start(), match.end()),
         }
+        _put_article_key(raw, "src", article.key)
         events.append((match.start(), order_counter, match.end(), "relative", raw))
         order_counter += 1
 
@@ -518,7 +566,46 @@ def extract_sentence(
 
     quote_frame: Optional[Dict[str, object]] = None
     was_in_quote = False
-    src_key = (article.num, article.branch)
+    src_key = article.key
+
+    def _external_name_at(position: int, record: Dict[str, object]) -> Optional[str]:
+        nonlocal active_scope, scope_cursor, prev_end
+        while scope_cursor < len(scopes) and scopes[scope_cursor][0] <= position:
+            active_scope = scopes[scope_cursor]
+            prev_end = scopes[scope_cursor][0]
+            scope_cursor += 1
+        external_name = None
+        if active_scope is not None:
+            if _is_connector_gap(sentence[prev_end:position]):
+                external_name = active_scope[1]
+            else:
+                active_scope = None
+        if not external_name and structural_scope and structural_scope.get("mode") == "after_preparation":
+            token_position = sentence.rfind("準用する", 0, position)
+            if token_position >= 0:
+                external_name = str(structural_scope.get("ext") or "") or None
+                if external_name:
+                    record["scope_source"] = "reading_table_replacement_after_junyo"
+        return external_name
+
+    def _store_explicit(record: Dict[str, object], external_name: Optional[str], in_q: bool) -> None:
+        nonlocal state
+        if external_name:
+            record["ext"] = external_name
+            external_refs.append(record)
+        else:
+            internal_refs.append(record)
+        if not in_q:
+            # 引用文中の言及は引用される側の法の言葉なので、先行詞にしない
+            dst_key = _record_article_key(record, "dst")
+            state = {**state,
+                     "key": dst_key,
+                     "ext": external_name, "article_set": True}
+            if int(record["para"]) > 0:
+                state = {**state,
+                         "pair_key": dst_key,
+                         "pair_ext": external_name,
+                         "pair_para": int(record["para"]), "pair_set": True}
 
     for position, _, end, kind, payload in sorted(events, key=lambda item: (item[0], item[1])):
         in_q = _in_quote(position)
@@ -527,37 +614,39 @@ def extract_sentence(
         was_in_quote = in_q
         if kind == "explicit":
             record = payload  # type: ignore[assignment]
-            while scope_cursor < len(scopes) and scopes[scope_cursor][0] <= position:
-                active_scope = scopes[scope_cursor]
-                prev_end = scopes[scope_cursor][0]
-                scope_cursor += 1
-            external_name = None
-            if active_scope is not None:
-                if _is_connector_gap(sentence[prev_end:position]):
-                    external_name = active_scope[1]
-                else:
-                    active_scope = None
-            if not external_name and structural_scope and structural_scope.get("mode") == "after_preparation":
-                token_position = sentence.rfind("準用する", 0, position)
-                if token_position >= 0:
-                    external_name = str(structural_scope.get("ext") or "") or None
-                    if external_name:
-                        record["scope_source"] = "reading_table_replacement_after_junyo"
+            external_name = _external_name_at(position, record)
+            _store_explicit(record, external_name, in_q)
+            prev_end = end
+        elif kind == "range":
+            range_payload = payload  # type: ignore[assignment]
+            probe: Dict[str, object] = {}
+            external_name = _external_name_at(position, probe)
             if external_name:
-                record["ext"] = external_name
-                external_refs.append(record)
+                order = external_orders.get(str(external_name), [])
             else:
-                internal_refs.append(record)
-            if not in_q:
-                # 引用文中の言及は引用される側の法の言葉なので、先行詞にしない
-                state = {**state,
-                         "key": (int(record["dst"]), int(record.get("dst_branch", 0))),
-                         "ext": external_name, "article_set": True}
-                if int(record["para"]) > 0:
-                    state = {**state,
-                             "pair_key": (int(record["dst"]), int(record.get("dst_branch", 0))),
-                             "pair_ext": external_name,
-                             "pair_para": int(record["para"]), "pair_set": True}
+                order = own_order
+            keys = _ordered_range_keys(
+                order,
+                range_payload["start_key"],  # type: ignore[index]
+                range_payload["end_key"],  # type: ignore[index]
+            )
+            for key in keys:
+                record = {
+                    "para_src": para_num,
+                    "para": 0,
+                    "item": 0,
+                    "ext": None,
+                    "kind": "range",
+                    "ctx": range_payload["ctx"],  # type: ignore[index]
+                    "law_name_prefix": range_payload["law_name_prefix"],  # type: ignore[index]
+                    "range_start_key": article_key(range_payload["start_key"]),  # type: ignore[arg-type,index]
+                    "range_end_key": article_key(range_payload["end_key"]),  # type: ignore[arg-type,index]
+                }
+                if "scope_source" in probe:
+                    record["scope_source"] = probe["scope_source"]
+                _put_article_key(record, "src", article.key)
+                _put_article_key(record, "dst", key)
+                _store_explicit(record, external_name, in_q)
             prev_end = end
         elif kind == "para_mention":
             if not in_q:
@@ -654,20 +743,21 @@ def _resolve_relative(raw, state, src_key, src_para, in_quote, quote_frame, own_
             if para_spec > 0:
                 new_state.update({"pair_key": dst_key, "pair_ext": dst_ext, "pair_para": para_spec, "pair_set": True})
     record = {
-        "src": raw["src"],
-        "src_branch": raw["src_branch"],
         "para_src": raw["para_src"],
         "type": ref_type,
         "para_spec": para_spec,
         "item_spec": item_spec,
-        "dst": dst_key[0] if not unresolvable else 0,
-        "dst_branch": dst_key[1] if not unresolvable else 0,
         "para": para if para >= 0 else 0,
         "item": item_spec,
         "ext": dst_ext,
         "kind": "relative",
         "ctx": raw["ctx"],
     }
+    if "src_path" in raw:
+        _put_article_key(record, "src", normalize_article_key(raw["src_path"]))
+    else:
+        _put_article_key(record, "src", normalize_article_key((int(raw["src"]), int(raw.get("src_branch", 0)))))
+    _put_article_key(record, "dst", normalize_article_key(dst_key) if not unresolvable else (0,))
     if unresolvable:
         record["unresolvable"] = True
     return record, new_state
@@ -841,24 +931,24 @@ def extract_from_articles(
     articles = list(articles)
     structural = extraction_mode == "structural"
     alias_map = find_alias_definitions(articles, known_external_names, structured=structural)
-    own_order = [(a.num, a.branch) for a in articles]
-    external_orders: Dict[str, List[Tuple[int, int]]] = {}
+    own_order = [normalize_article_key(a.key) for a in articles if not getattr(a, "deleted", False)]
+    external_orders: Dict[str, List[ArticleKey]] = {}
     if external_laws:
         for name, law in external_laws.items():
-            external_orders[name] = sorted(law.articles.keys())
+            external_orders[name] = [normalize_article_key(key) for key in law.articles.keys()]
     internal_refs: List[Dict[str, object]] = []
     external_refs: List[Dict[str, object]] = []
     relative_refs: List[Dict[str, object]] = []
     extraction_units: List[Dict[str, object]] = []
     for article in articles:
         alias_last: Dict[str, object] = {"last": None}
-        article_label = getattr(article, "raw_num", "") or article_key(article.num, article.branch)
+        article_label = getattr(article, "raw_num", "") or article_key(article.key)
         for paragraph in article.paragraphs:
             frame: Dict[str, object] = {
-                "key": (article.num, article.branch),
+                "key": article.key,
                 "ext": None,
                 "article_set": False,
-                "pair_key": (article.num, article.branch),
+                "pair_key": article.key,
                 "pair_ext": None,
                 "pair_para": paragraph.num,
                 "pair_set": False,
@@ -905,7 +995,7 @@ def extract_from_articles(
                     extraction_units.append(unit.as_dict())
                 effective_alias_map = alias_map
                 if structural and unit.table_index:
-                    table_key = (article.num, article.branch, paragraph.num, unit.table_index)
+                    table_key = article.key + (paragraph.num, unit.table_index)
                     local_aliases = table_aliases.setdefault(table_key, {})
                     # 表内で定義される略称は同じ表の後続セルにだけ局所適用し、
                     # 条文冒頭の全局略称を表の外まで上書きしない。
@@ -963,15 +1053,14 @@ def extract_from_articles(
 
 
 def existence_for_ref(
-    dst: int,
-    dst_branch: int,
+    dst_key: ArticleKey,
     para: int,
     item: int,
-    para_counts: Dict[Tuple[int, int], int],
-    item_counts: Dict[Tuple[int, int, int], int],
+    para_counts: Dict[ArticleKey, int],
+    item_counts: Dict[Tuple[int, ...], int],
 ) -> Dict[str, bool]:
     """条・項・号の存在確認結果を返す。項なしの号はいずれかの項で確認する。"""
-    key = (dst, dst_branch)
+    key = normalize_article_key(dst_key)
     article_exists = key in para_counts
     para_count = para_counts.get(key, 0)
     paragraph_exists = article_exists and (para == 0 or para <= para_count)
@@ -980,12 +1069,12 @@ def existence_for_ref(
     elif not article_exists:
         item_exists = False
     elif para != 0:
-        item_exists = item_counts.get((dst, dst_branch, para), 0) >= item
+        item_exists = item_counts.get(key + (para,), 0) >= item
     else:
         item_exists = any(
             count >= item
-            for (num, branch, _), count in item_counts.items()
-            if (num, branch) == key
+            for item_key, count in item_counts.items()
+            if item_key[:-1] == key
         )
     return {
         "article_exists": article_exists,
@@ -1007,8 +1096,7 @@ def attach_internal_existence(
         record = dict(ref)
         record.update(
             existence_for_ref(
-                int(record["dst"]),
-                int(record.get("dst_branch", 0)),
+                _record_article_key(record, "dst"),
                 int(record["para"]),
                 int(record["item"]),
                 para_counts,
@@ -1025,7 +1113,7 @@ def attach_external_existence(
 ) -> List[Dict[str, object]]:
     """外部参照に対象法令側の存在確認結果を付ける。"""
     checked: List[Dict[str, object]] = []
-    structure_cache: Dict[str, Tuple[Dict[Tuple[int, int], int], Dict[Tuple[int, int, int], int]]] = {}
+    structure_cache: Dict[str, Tuple[Dict[ArticleKey, int], Dict[Tuple[int, ...], int]]] = {}
     for ref in refs:
         record = dict(ref)
         law = external_laws.get(str(record.get("ext") or ""))
@@ -1046,8 +1134,7 @@ def attach_external_existence(
             para_counts, item_counts = structure_cache[law_name]
             record.update(
                 existence_for_ref(
-                    int(record["dst"]),
-                    int(record.get("dst_branch", 0)),
+                    _record_article_key(record, "dst"),
                     int(record["para"]),
                     int(record["item"]),
                     para_counts,
