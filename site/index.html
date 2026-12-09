@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>日本の六法の論理エラーを Lean で検出する | eightman.dev</title>
-<meta name="description" content="e-Gov の公式法令データから六法すべてを Lean 4 に写し、5,000件超の条文参照を証明つきで検査した記録。参照切れは刑事訴訟法の未施行条文への前方参照2件だけだった。">
+<title>日本の法令ぜんぶ (9,582本) の参照を Lean で検証する | eightman.dev</title>
+<meta name="description" content="e-Gov の公式法令データから現行法令 9,582 本を Lean 4 に写し、条文参照 1,202,757 件を証明つきで検査した記録。参照切れ 63,524 件のうち、二重の読み確認で法令側の誤りと確定したものは 231 件。">
 <style>
   :root{
     --ink:#1a1d21; --muted:#5b6470; --line:#e3e6ea; --bg:#fdfdfc;
@@ -159,6 +159,18 @@ theorem relative_refs_ok : relativeRefs.all refOk = true := by native_decide</pr
   <h2>法案のリントを実装した</h2>
   <p>同じ検査は、国会に提出された法案にもかけられる。改正法案は「第X条中『…』を『…』に改める」という指示の列であり、その指示が指す場所と文言が現行法に実在するかを、成立前に機械的に検査できる。令和5年の刑事訴訟法等の一部を改正する法律案 (第211回国会) の刑訴法改正部分について、改正前の刑訴法に対して <strong>104 件の指示チェック (置換 40・追加 63・文言削除 1) を行い、全件通過</strong> した。指示が指す条・項の実在、引用文言の一致、目次への指示まで含めてである。</p>
   <p>ついでに、この改正法が完全施行された姿である刑訴法の 2028 年施行版 (未施行) を e-Gov から取得して通常の参照チェックにかけた。現行版で dangling だった前方参照 2 件は消え、内部 1,519 件・相対 786 件・外部 241 件のすべてがクリーンだった。前方参照が「やがて施行される条への意図的な参照」であることが、未来の版のデータでも裏づけられた。</p>
+
+  <h2>そして全法令へ (9,582 本)</h2>
+  <p>同じ検査を、e-Gov に収録された現行法令のほぼ全数に広げた。法律 2,142 本と憲法に加え、政令 2,443 本、勅令 74 本、省令・府令類 4,706 本 (内閣府令を含む)、規則類など、合計 <strong>9,582 本</strong>すべてについて Lean ファイルを生成し、全ファイルのコンパイル = 全定理の検証が完了した。</p>
+  <div class="stats">
+    <div class="stat"><div class="num">9,582</div><div class="lbl">対象法令</div></div>
+    <div class="stat"><div class="num">244,931</div><div class="lbl">条 (削除条を除く)</div></div>
+    <div class="stat"><div class="num">1,202,757</div><div class="lbl">Lean で決着した参照</div></div>
+    <div class="stat"><div class="num red">63,524</div><div class="lbl">参照切れ</div></div>
+    <div class="stat"><div class="num red">231</div><div class="lbl">法令側の誤り (確定)</div></div>
+  </div>
+  <p>参照切れ 63,524 件の内訳 (内部 45,139・相対 4,211・外部 14,174) は、独立に実装した Python チェッカーの結果と完全一致した。ただし「参照切れ」と「法令の誤り」は別物である。切れているように見える参照の大半は、抽出プログラムの読み違い、版の違い、附則への参照といった、法令側に非のないものだった。そこで候補となった参照はすべて AI の一次読み・二次読みで二重に確認し、両方が「法令側の誤り」と一致した <strong>231 件</strong>だけを、確定した誤りとして公開している。</p>
+  <p>保証の範囲も明記しておく。Lean が保証するのは「抽出した参照グラフの整合性」までで、抽出自体の忠実さや、条文の意味内容は保証の外である。だからこそ、抽出の誤りを潰す工程 (triage) と、読み確認の工程を分けて、それぞれ結果を公開している。</p>
 
   <h2>再現方法</h2>
   <pre>git clone https://github.com/eightman999/jp-law-lean
