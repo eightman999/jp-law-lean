@@ -118,7 +118,9 @@ def build_one(law_id: str) -> dict:
     # 巨大なリストリテラル (号表など) が既定の再帰上限を超える法令があるため、
     # 全法令版では上限を引き上げる (六法版ファイルは従来どおり 10000)
     text = text.replace(
-        "set_option maxRecDepth 10000", "set_option maxRecDepth 1000000", 1
+        "set_option maxRecDepth 10000",
+        "set_option maxRecDepth 1000000\nset_option maxHeartbeats 0",
+        1,
     )
     out_path.write_text(text, encoding="utf-8")
 

@@ -8,6 +8,11 @@ from typing import Dict, Iterable, List, Tuple
 from .parse import ArticleKey, ExternalLaw, LawStructure, normalize_article_key
 
 
+def _comment_text(value: str) -> str:
+    """コメント行に入れる文字列から改行を取り除く (法令名に改行が混ざる場合がある)。"""
+    return re.sub(r"[\r\n]+", " ", value)
+
+
 def sanitize_identifier(value: str, fallback: str = "external") -> str:
     """Leanの識別子に使えるASCII小文字名前を作る。"""
     value = re.sub(r"[^A-Za-z0-9_]", "_", value)
@@ -129,7 +134,7 @@ def generate_lean(
 
     lines: List[str] = []
     lines.append("set_option maxRecDepth 10000")
-    title = structure.title or "対象法令"
+    title = _comment_text(structure.title or "対象法令")
     lines.append(f"-- {title} 本則の参照構造 - 自動生成")
     if structure.law_id:
         lines.append(f"-- law_id: {structure.law_id}")
@@ -259,7 +264,7 @@ def generate_lean(
     ):
         prefix = identifiers[law_name]
         law = external_laws[law_name]
-        lines.append(f"-- 外部参照: {law_name} ({law.law_num})")
+        lines.append(f"-- 外部参照: {_comment_text(law_name)} ({_comment_text(law.law_num)})")
         _append_structure_tables(
             lines,
             law.article_keys,
