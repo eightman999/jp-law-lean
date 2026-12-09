@@ -1,0 +1,292 @@
+{
+  "before_unresolvable_relative": 1421,
+  "outcomes": {
+    "ambiguous-structural": 1344,
+    "resolved-not-fault": 21,
+    "table-caused": 47,
+    "resolved-target-missing": 9
+  },
+  "samples": {
+    "ambiguous-structural": [
+      {
+        "law": "健康保険法施行令",
+        "kind": "relative-dangling",
+        "type": "前項",
+        "structural_path": "条64_6/項1/表1/行2/列2",
+        "ctx": "前項"
+      },
+      {
+        "law": "健康保険法施行令",
+        "kind": "relative-dangling",
+        "type": "前項",
+        "structural_path": "条64_6/項1/表1/行7/列3",
+        "ctx": "及び同条第二項において準用する第二項から前項まで"
+      },
+      {
+        "law": "健康保険法施行令",
+        "kind": "relative-dangling",
+        "type": "前項",
+        "structural_path": "条64_11/項1/表1/行3/列2",
+        "ctx": "前項各号"
+      },
+      {
+        "law": "健康保険法施行令",
+        "kind": "relative-dangling",
+        "type": "前項",
+        "structural_path": "条64_11/項1/表1/行4/列3",
+        "ctx": "の二第一項及び同条第二項において準用する前項"
+      },
+      {
+        "law": "昭和二十年一復省令第二号（死亡等ニ関スル諸手続ヲ完了セル軍人及軍属中生還セル者ノアリタル場合ニ於ケル届出ニ関スル件）",
+        "kind": "relative-dangling",
+        "type": "前項",
+        "structural_path": "条3/項1/号1/リスト",
+        "ctx": "前項ニ依リ処理"
+      },
+      {
+        "law": "昭和二十年一復省令第二号（死亡等ニ関スル諸手続ヲ完了セル軍人及軍属中生還セル者ノアリタル場合ニ於ケル届出ニ関スル件）",
+        "kind": "relative-dangling",
+        "type": "前項",
+        "structural_path": "条3/項1/号2/リスト",
+        "ctx": "前項ノ者ノ取扱"
+      },
+      {
+        "law": "最高裁判所裁判官国民審査法",
+        "kind": "relative-dangling",
+        "type": "前項",
+        "structural_path": "条49/項1/表1/行8/列2",
+        "ctx": "前項"
+      },
+      {
+        "law": "最高裁判所裁判官国民審査法",
+        "kind": "relative-dangling",
+        "type": "前項",
+        "structural_path": "条49/項1/表1/行8/列3",
+        "ctx": "判官国民審査法第四十九条において準用する前項"
+      },
+      {
+        "law": "最高裁判所裁判官国民審査法",
+        "kind": "relative-dangling",
+        "type": "前項",
+        "structural_path": "条49/項1/表1/行14/列2",
+        "ctx": "前項"
+      },
+      {
+        "law": "最高裁判所裁判官国民審査法",
+        "kind": "relative-dangling",
+        "type": "前項",
+        "structural_path": "条49/項1/表1/行14/列3",
+        "ctx": "同法第四十九条において準用する前項"
+      }
+    ],
+    "resolved-not-fault": [
+      {
+        "law": "地方自治法施行令",
+        "kind": "external-bad",
+        "type": "次条",
+        "structural_path": "条174_32/項3",
+        "ctx": "臣又は都道府県知事」と、「以下この項及び次条第五項」とあるの"
+      },
+      {
+        "law": "地方自治法施行令",
+        "kind": "external-bad",
+        "type": "次条",
+        "structural_path": "条174_32/項3",
+        "ctx": "「以下この項及び次条第五項」とあるのは「次条第五項」と、「「"
+      },
+      {
+        "law": "輸入品に対する内国消費税の徴収等に関する法律",
+        "kind": "external-bad",
+        "type": "前条",
+        "structural_path": "条7/項8",
+        "ctx": "六十条」と、同法第七十七条の三第一項中「前条第一項」とあるの"
+      },
+      {
+        "law": "輸入品に対する内国消費税の徴収等に関する法律",
+        "kind": "external-bad",
+        "type": "前条",
+        "structural_path": "条7/項8",
+        "ctx": "内国消費税の納付等）」と、同条第二項中「前条第一項」とあるの"
+      },
+      {
+        "law": "輸入品に対する内国消費税の徴収等に関する法律",
+        "kind": "external-bad",
+        "type": "前条",
+        "structural_path": "条7/項8",
+        "ctx": "税通則法」とあるのは「国税通則法」と、「前条第一項」とあるの"
+      },
+      {
+        "law": "大学院設置基準",
+        "kind": "external-bad",
+        "type": "前条",
+        "structural_path": "条15/項1",
+        "ctx": "限る。）における学修」と、同条第二項中「前条第一項及び第二項"
+      },
+      {
+        "law": "大学院設置基準",
+        "kind": "external-bad",
+        "type": "前条",
+        "structural_path": "条15/項1",
+        "ctx": "置基準第十五条において読み替えて準用する前条第一項及び第二項"
+      },
+      {
+        "law": "確定拠出年金法施行令",
+        "kind": "external-bad",
+        "type": "次条",
+        "structural_path": "条44/項1",
+        "ctx": "金法の規定により連合会が行うものを除く。次条において同"
+      },
+      {
+        "law": "確定拠出年金法施行規則",
+        "kind": "relative-dangling",
+        "type": "前項",
+        "structural_path": "条59/項2",
+        "ctx": "第三十三条第二項各号」と、同項第二号中「前項又は前号」"
+      },
+      {
+        "law": "地方公共団体の議会の議員及び長の選挙に係る電磁的記録式投票機を用いて行う投票方法等の特例に関する法律施行令",
+        "kind": "external-bad",
+        "type": "前条",
+        "structural_path": "条4/項3",
+        "ctx": "十六条の四第八項」と、同令第七十三条中「前条」とあるの"
+      }
+    ],
+    "table-caused": [
+      {
+        "law": "国家公務員の寒冷地手当に関する法律",
+        "kind": "relative-dangling",
+        "type": "次条",
+        "structural_path": "条5/項1/表1/行2/列2",
+        "ctx": "関する法律（昭和二十五年法律第九十五号。次条において「"
+      },
+      {
+        "law": "船主相互保険組合法施行令",
+        "kind": "relative-dangling",
+        "type": "次条",
+        "structural_path": "条15/項1/表1/行2/列3",
+        "ctx": "一項に規定する組合をいう。以下この条及び次条において同"
+      },
+      {
+        "law": "海上衝突予防法施行規則",
+        "kind": "relative-dangling",
+        "type": "次条",
+        "structural_path": "条23/項1/表1/行7/列3",
+        "ctx": "かつ、当該マスト灯よりも後方の高い位置。次条第一項第一号及び第二項"
+      },
+      {
+        "law": "法人臨時特別税に関する政令",
+        "kind": "relative-dangling",
+        "type": "次条",
+        "structural_path": "条6/項1/表1/行2/列4",
+        "ctx": "限度額の計算）の規定により計算した金額（次条第五項において「"
+      },
+      {
+        "law": "救急救命士法施行令",
+        "kind": "relative-dangling",
+        "type": "次条",
+        "structural_path": "条5/項1/表1/行3/列1",
+        "ctx": "次条第二項"
+      },
+      {
+        "law": "救急救命士法施行令",
+        "kind": "relative-dangling",
+        "type": "次条",
+        "structural_path": "条5/項1/表1/行3/列2",
+        "ctx": "第四十一条において準用する次条第二項"
+      },
+      {
+        "law": "救急救命士法施行令",
+        "kind": "relative-dangling",
+        "type": "次条",
+        "structural_path": "条5/項1/表1/行12/列1",
+        "ctx": "次条第一項"
+      },
+      {
+        "law": "救急救命士法施行令",
+        "kind": "relative-dangling",
+        "type": "次条",
+        "structural_path": "条5/項1/表1/行12/列2",
+        "ctx": "第四十一条において準用する次条第一項"
+      },
+      {
+        "law": "国民年金基金及び国民年金基金連合会の財務及び会計に関する省令",
+        "kind": "relative-dangling",
+        "type": "次条",
+        "structural_path": "条20/項1/表1/行35/列1",
+        "ctx": "次条第一項第二号"
+      },
+      {
+        "law": "法人特別税法施行令",
+        "kind": "relative-dangling",
+        "type": "次条",
+        "structural_path": "条7/項1/表1/行2/列4",
+        "ctx": "限度額の計算）の規定により計算した金額（次条第五項において「"
+      }
+    ],
+    "resolved-target-missing": [
+      {
+        "law": "船舶復原性規則",
+        "kind": "relative-dangling",
+        "type": "次条",
+        "structural_path": "条26/項1",
+        "ctx": "く困難であるとして告示で定める仮想状態（次条において「"
+      },
+      {
+        "law": "医薬品、医療機器等の品質、有効性及び安全性の確保等に関する法律施行令",
+        "kind": "relative-dangling",
+        "type": "次条",
+        "structural_path": "条83/項1",
+        "ctx": "区域にある場合においては、市長又は区長。次条から第二条"
+      },
+      {
+        "law": "平成六年度における財政運営のための国債整理基金に充てるべき資金の繰入れの特例等に関する法律等の規定による労働保険特別会計法第二十条の規定等の技術的読替えに関する政令",
+        "kind": "relative-dangling",
+        "type": "前条",
+        "structural_path": "条1/項1/号2",
+        "ctx": "受け入れるべき金額平成十年度以降において前条第一項の規定によ"
+      },
+      {
+        "law": "平成六年度における財政運営のための国債整理基金に充てるべき資金の繰入れの特例等に関する法律等の規定による労働保険特別会計法第二十条の規定等の技術的読替えに関する政令",
+        "kind": "relative-dangling",
+        "type": "前条",
+        "structural_path": "条1/項1/号2",
+        "ctx": "受け入れるべき金額平成十年度以降において前条第一項又は平成六"
+      },
+      {
+        "law": "自動車損害賠償保障法第二十八条の三第一項に規定する準備金の積立て等に関する命令",
+        "kind": "relative-dangling",
+        "type": "次条",
+        "structural_path": "条3/項1",
+        "ctx": "支の改善」と、「前条第四号」とあるのは「次条第一項において準"
+      },
+      {
+        "law": "自動車損害賠償保障法第二十八条の三第一項に規定する準備金の積立て等に関する命令",
+        "kind": "relative-dangling",
+        "type": "次条",
+        "structural_path": "条3/項2",
+        "ctx": "支の改善」と、「前条第四号」とあるのは「次条第二項において準"
+      },
+      {
+        "law": "自動車損害賠償保障法第二十八条の三第一項に規定する準備金の積立て等に関する命令",
+        "kind": "relative-dangling",
+        "type": "次条",
+        "structural_path": "条3/項3",
+        "ctx": "支の改善」と、「前条第四号」とあるのは「次条第三項において準"
+      },
+      {
+        "law": "経済産業省関係構造改革特別区域法第二条第三項に規定する省令の特例に関する措置及びその適用を受ける特定事業を定める省令",
+        "kind": "relative-dangling",
+        "type": "前条",
+        "structural_path": "条3/項2",
+        "ctx": "前条第二項の規定は、"
+      },
+      {
+        "law": "中小企業による地域産業資源を活用した事業活動の促進に関する法律",
+        "kind": "relative-dangling",
+        "type": "次条",
+        "structural_path": "条15/項1",
+        "ctx": "に掲げる事業を行う市町村（特別区を含む。次条第二項において同"
+      }
+    ]
+  }
+}

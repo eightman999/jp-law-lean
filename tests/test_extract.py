@@ -901,3 +901,290 @@ class SupplementNamespaceTest(unittest.TestCase):
             ref["classification"] == "versioned-outdated-candidate"
             for ref in report["versioned_refs"]
         ))
+
+
+class Phase5RelativeResolutionTest(unittest.TestCase):
+    """P5: 構造単位ローカルな先行詞・引用 frame・ambiguous-structural。"""
+
+    def test_external_quoted_zenjo_uses_external_ordered_keys(self):
+        from jp_law_lean.extract import extract_sentence
+
+        text = "関税暫定措置法施行令第二十八条中「前条第一項」とあるのは「第二条第一項」と読み替える。"
+        article = Article(num=99, branch=0, paragraphs=[Paragraph(num=1, text=text, item_count=0)])
+        _internal, external, relative, _state = extract_sentence(
+            text,
+            article,
+            1,
+            ["関税暫定措置法施行令"],
+            own_order=[(99,)],
+            external_orders={"関税暫定措置法施行令": [(27,), (28,), (29,)]},
+        )
+        self.assertEqual(relative, [])
+        hits = [ref for ref in external if ref.get("kind") == "relative" and ref.get("type") == "前条"]
+        self.assertEqual(len(hits), 1)
+        self.assertEqual(hits[0]["ext"], "関税暫定措置法施行令")
+        self.assertEqual(hits[0]["dst_path"], [27])
+        self.assertEqual(hits[0]["para"], 1)
+
+    def test_dojo_after_external_reference_is_external_relative(self):
+        from jp_law_lean.extract import analyze_structure
+        from jp_law_lean.parse import ExternalLaw, LawStructure
+
+        text = "外部テスト法第五条第二項及び同条第三項を参照する。"
+        article = Article(num=1, branch=0, paragraphs=[Paragraph(num=1, text=text, item_count=0)])
+        structure = LawStructure(articles=[article], main_articles=[article], supplements=[], title="自法", law_id="self")
+        target = ExternalLaw("外部テスト法", "x", "", {(5,): [0, 0, 0]})
+        report = analyze_structure(structure, {"外部テスト法": target})
+        relative_external = [
+            ref for ref in report["externals"]
+            if ref.get("kind") == "relative" and ref.get("type") == "同条"
+        ]
+        self.assertEqual(len(relative_external), 1)
+        self.assertEqual(relative_external[0]["ext"], "外部テスト法")
+        self.assertEqual((relative_external[0]["dst_path"], relative_external[0]["para"]), ([5], 3))
+        self.assertTrue(relative_external[0]["exists"])
+        self.assertEqual(report["relative_refs"], [])
+
+    def test_same_paragraph_without_antecedent_is_ambiguous_not_self_reference(self):
+        from jp_law_lean.extract import analyze_structure
+        from jp_law_lean.parse import LawStructure
+
+        text = "同項第二号に掲げるものとする。"
+        article = Article(num=1, branch=0, paragraphs=[Paragraph(num=1, text=text, item_count=0)])
+        structure = LawStructure(articles=[article], main_articles=[article], supplements=[], title="自法", law_id="self")
+        report = analyze_structure(structure, {})
+        self.assertEqual(report["relative_refs"], [])
+        self.assertEqual(report["relative_dangling"]["count"], 0)
+        self.assertEqual(len(report["unchecked_structural_refs"]), 1)
+        ref = report["unchecked_structural_refs"][0]
+        self.assertEqual(ref["unchecked_reason"], "ambiguous-structural")
+        self.assertEqual(ref["type"], "同項")
+
+
+    def test_reading_table_inherited_scope_feeds_relative_state(self):
+        from jp_law_lean.extract import extract_sentence
+        from jp_law_lean.parse import ExtractionUnit
+
+        text = "第百三十四条第七項及び同条第十二項"
+        article = Article(num=1, branch=0, paragraphs=[Paragraph(num=1, text=text, item_count=0)])
+        unit = ExtractionUnit(text=text, unit_type="TableColumn", structural_path="条1/項1/表1/行2/列2", paragraph_num=1, table_index=1, table_row=2, table_column=2, table_role="準用元法令")
+        internal, external, relative, _state = extract_sentence(
+            text,
+            article,
+            1,
+            ["介護保険法"],
+            unit=unit,
+            inherited_ext="介護保険法",
+            inherited_scope_source="reading_table_source_column",
+        )
+        self.assertEqual(internal, [])
+        self.assertEqual(relative, [])
+        self.assertEqual(
+            [(ref.get("kind"), ref.get("type"), ref.get("ext"), ref.get("dst_path"), ref.get("para")) for ref in external],
+            [("explicit", None, "介護保険法", [134], 7), ("relative", "同条", "介護保険法", [134], 12)],
+        )
+
+    def test_table_cell_antecedent_does_not_leak_from_neighboring_cell(self):
+        table = {
+            "tag": "TableStruct",
+            "attr": {},
+            "children": [{
+                "tag": "Table",
+                "attr": {},
+                "children": [_table_row(["第二条", "同条第二項"])],
+            }],
+        }
+        law_data = {
+            "law_info": {"law_id": "phase5-table"},
+            "revision_info": {"law_title": "表分離テスト法", "law_revision_id": "phase5-table"},
+            "law_full_text": {
+                "tag": "Law",
+                "attr": {},
+                "children": [{
+                    "tag": "LawBody",
+                    "attr": {},
+                    "children": [{
+                        "tag": "MainProvision",
+                        "attr": {},
+                        "children": [
+                            _article_node("1", [_paragraph_node(1, "次の表のとおりとする。", [table])]),
+                            _article_node("2", [_paragraph_node(1, "対象条。")]),
+                        ],
+                    }],
+                }],
+            },
+        }
+        report = analyze_structure(parse_law(law_data), {})
+        self.assertEqual(report["relative_refs"], [])
+        self.assertEqual(report["relative_dangling"]["count"], 0)
+        ambiguous = [
+            ref for ref in report["unchecked_structural_refs"]
+            if ref.get("type") == "同条"
+        ]
+        self.assertEqual(len(ambiguous), 1)
+        self.assertEqual(ambiguous[0]["unchecked_reason"], "ambiguous-structural")
+        self.assertEqual(ambiguous[0]["structural_path"], "条1/項1/表1/行1/列2")
+
+    def test_table_zenko_without_unique_frame_is_ambiguous_not_fault(self):
+        table = {
+            "tag": "TableStruct",
+            "attr": {},
+            "children": [{
+                "tag": "Table",
+                "attr": {},
+                "children": [_table_row(["第百条の十一第二項", "前項", "健康保険法第二百四条の六第一項"])],
+            }],
+        }
+        law_data = {
+            "law_info": {"law_id": "phase5-table-zenko"},
+            "revision_info": {"law_title": "表前項テスト法", "law_revision_id": "phase5-table-zenko"},
+            "law_full_text": {
+                "tag": "Law",
+                "attr": {},
+                "children": [{
+                    "tag": "LawBody",
+                    "attr": {},
+                    "children": [{
+                        "tag": "MainProvision",
+                        "attr": {},
+                        "children": [_article_node("1", [_paragraph_node(1, "次の表のとおりとする。", [table])])],
+                    }],
+                }],
+            },
+        }
+        report = analyze_structure(parse_law(law_data), {})
+        zenko = [
+            ref for ref in report["unchecked_structural_refs"]
+            if ref.get("type") == "前項"
+        ]
+        self.assertEqual(len(zenko), 1)
+        self.assertEqual(zenko[0]["unchecked_reason"], "ambiguous-structural")
+        self.assertEqual(report["relative_dangling"]["count"], 0)
+
+
+    def test_relative_chain_inside_quote_uses_quote_local_state(self):
+        from jp_law_lean.extract import extract_sentence
+
+        text = "外部テスト法第二十八条中「前条第一項及び同条第二項」とあるのは「第二条」と読み替える。"
+        article = Article(num=99, branch=0, paragraphs=[Paragraph(num=1, text=text, item_count=0)])
+        _internal, external, relative, _state = extract_sentence(
+            text,
+            article,
+            1,
+            ["外部テスト法"],
+            own_order=[(99,)],
+            external_orders={"外部テスト法": [(27,), (28,)]},
+        )
+        self.assertEqual(relative, [])
+        hits = [
+            (ref.get("type"), ref.get("ext"), ref.get("dst_path"), ref.get("para"))
+            for ref in external
+            if ref.get("kind") == "relative"
+        ]
+        self.assertIn(("前条", "外部テスト法", [27], 1), hits)
+        self.assertIn(("同条", "外部テスト法", [27], 2), hits)
+
+
+    def test_law_name_inside_replacement_quote_does_not_capture_dono_antecedent(self):
+        from jp_law_lean.extract import extract_sentence
+
+        text = "会社法第二条中「甲」とあるのは「担保付社債信託法第二条」と、同法第三条中「乙」とあるのは「丙」とする。"
+        article = Article(num=99, branch=0, paragraphs=[Paragraph(num=1, text=text, item_count=0)])
+        _internal, external, _relative, _state = extract_sentence(
+            text,
+            article,
+            1,
+            ["会社法", "担保付社債信託法"],
+            alias_last={"last": None},
+            alias_map={},
+        )
+        explicit = [(ref.get("ext"), ref.get("dst_path")) for ref in external if ref.get("kind") != "relative"]
+        self.assertIn(("会社法", [2]), explicit)
+        self.assertIn(("担保付社債信託法", [2]), explicit)
+        self.assertIn(("会社法", [3]), explicit)
+
+    def test_quoted_zenko_without_paragraph_frame_is_ambiguous(self):
+        from jp_law_lean.extract import analyze_structure
+        from jp_law_lean.parse import ExternalLaw, LawStructure
+
+        text = "外部テスト法第二条中「前項」とあるのは「第一項」と読み替える。"
+        article = Article(num=1, branch=0, paragraphs=[Paragraph(num=1, text=text, item_count=0)])
+        structure = LawStructure(articles=[article], main_articles=[article], supplements=[], title="自法", law_id="self")
+        target = ExternalLaw("外部テスト法", "x", "", {(2,): [0, 0]})
+        report = analyze_structure(structure, {"外部テスト法": target})
+        self.assertEqual(report["relative_refs"], [])
+        self.assertEqual(report["relative_dangling"]["count"], 0)
+        zenko = [
+            ref for ref in report["unchecked_structural_refs"]
+            if ref.get("type") == "前項"
+        ]
+        self.assertEqual(len(zenko), 1)
+        self.assertEqual(zenko[0]["unchecked_reason"], "ambiguous-structural")
+
+    def test_quoted_zenko_with_paragraph_frame_uses_external_paragraph(self):
+        from jp_law_lean.extract import extract_sentence
+
+        text = "外部テスト法第二条第三項中「前項」とあるのは「第二項」と読み替える。"
+        article = Article(num=99, branch=0, paragraphs=[Paragraph(num=1, text=text, item_count=0)])
+        _internal, external, relative, _state = extract_sentence(
+            text,
+            article,
+            1,
+            ["外部テスト法"],
+            own_order=[(99,)],
+            external_orders={"外部テスト法": [(2,)]},
+        )
+        self.assertEqual(relative, [])
+        zenko = [ref for ref in external if ref.get("kind") == "relative" and ref.get("type") == "前項"]
+        self.assertEqual(len(zenko), 1)
+        self.assertEqual(zenko[0]["ext"], "外部テスト法")
+        self.assertEqual((zenko[0]["dst_path"], zenko[0]["para"]), ([2], 2))
+
+    def test_first_paragraph_zenko_is_ambiguous_not_unresolvable(self):
+        from jp_law_lean.extract import extract_sentence
+
+        article = Article(num=3, branch=0, paragraphs=[Paragraph(num=1, text="前項の代金額", item_count=0)])
+        _internal, _external, relative, _state = extract_sentence(
+            "前項の代金額", article, 1, [], own_order=[(3,)]
+        )
+        self.assertEqual(len(relative), 1)
+        self.assertTrue(relative[0]["ambiguous_structural"])
+        self.assertNotIn("unresolvable", relative[0])
+
+    def test_missing_external_neighbor_is_target_missing_not_unresolvable(self):
+        from jp_law_lean.extract import extract_sentence
+
+        text = "外部テスト法第一条中「前条」とあるのは「第二条」と読み替える。"
+        article = Article(num=99, branch=0, paragraphs=[Paragraph(num=1, text=text, item_count=0)])
+        _internal, external, _relative, _state = extract_sentence(
+            text,
+            article,
+            1,
+            ["外部テスト法"],
+            own_order=[(99,)],
+            external_orders={"外部テスト法": [(1,), (2,)]},
+        )
+        hits = [ref for ref in external if ref.get("kind") == "relative" and ref.get("type") == "前条"]
+        self.assertEqual(len(hits), 1)
+        self.assertTrue(hits[0]["target_missing"])
+        self.assertNotIn("unresolvable", hits[0])
+        self.assertEqual(hits[0]["dst_path"], [0])
+
+    def test_missing_quote_neighbor_frame_is_ambiguous(self):
+        from jp_law_lean.extract import extract_sentence
+
+        text = "外部テスト法第九条中「前条」とあるのは「第二条」と読み替える。"
+        article = Article(num=99, branch=0, paragraphs=[Paragraph(num=1, text=text, item_count=0)])
+        _internal, external, _relative, _state = extract_sentence(
+            text,
+            article,
+            1,
+            ["外部テスト法"],
+            own_order=[(99,)],
+            external_orders={"外部テスト法": [(1,), (2,)]},
+        )
+        hits = [ref for ref in external if ref.get("kind") == "relative" and ref.get("type") == "前条"]
+        self.assertEqual(len(hits), 1)
+        self.assertTrue(hits[0]["ambiguous_structural"])
+        self.assertEqual(hits[0]["ambiguity_reason"], "no-neighbor-frame-in-extraction-unit")
+        self.assertNotIn("unresolvable", hits[0])

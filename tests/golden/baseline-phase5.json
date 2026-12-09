@@ -1,0 +1,42 @@
+{
+ "description": "Phase 5 starting baseline frozen at Phase 4 completion before relative-reference implementation",
+ "summary": {
+  "laws": 9582,
+  "articles": 248573,
+  "internal": 367408,
+  "relative": 243277,
+  "external": 599972,
+  "external_checked": 567209,
+  "external_bad": 13457,
+  "dangling_internal": 46587,
+  "dangling_relative": 6610,
+  "supplement_refs": 28669,
+  "unchecked_structural": 28169,
+  "versioned_outdated": 12194
+ },
+ "fault_totals": {
+  "total": 66654,
+  "by_kind": {
+   "internal-dangling": 46587,
+   "relative-dangling": 6610,
+   "external-bad": 13457
+  },
+  "by_kind_and_failure_level": {
+   "internal-dangling": {
+    "article": 40032,
+    "item": 2089,
+    "paragraph": 4466
+   },
+   "relative-dangling": {
+    "article": 3322,
+    "paragraph": 2069,
+    "item": 1219
+   },
+   "external-bad": {
+    "paragraph": 2517,
+    "article": 9425,
+    "item": 1515
+   }
+  }
+ }
+}

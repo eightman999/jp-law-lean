@@ -1,0 +1,9 @@
+DenshiShomei.lean rc=0 elapsed=37s
+lean/KaishahoKisoku.lean rc=0 elapsed=160s
+lean/KaishahoSeirei.lean rc=0 elapsed=45s
+lean/Keiho.lean rc=0 elapsed=12s
+lean/Keiso.lean rc=0 elapsed=90s
+lean/Kenpo.lean rc=0 elapsed=7s
+lean/Minpo.lean rc=0 elapsed=64s
+lean/Minso.lean rc=0 elapsed=78s
+lean/Shoho.lean rc=0 elapsed=47s

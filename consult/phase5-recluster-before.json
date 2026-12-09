@@ -1,0 +1,2941 @@
+{
+  "source": "results/faults.csv",
+  "selected_total": 9097,
+  "selection": "relative-dangling plus external-bad rows whose ref kind is relative",
+  "kind_counts": {
+    "relative-dangling": 6610,
+    "external-bad": 2487
+  },
+  "type_counts": {
+    "同条": 3909,
+    "同項": 2837,
+    "前項": 1445,
+    "前条": 632,
+    "次条": 274
+  },
+  "clusters": [
+    {
+      "category": "resolved-table-or-column-target-missing",
+      "count": 2612,
+      "by_kind": {
+        "relative-dangling": 2219,
+        "external-bad": 393
+      },
+      "by_type": {
+        "同条": 1103,
+        "同項": 780,
+        "次条": 185,
+        "前条": 493,
+        "前項": 51
+      },
+      "by_level": {
+        "article": 1181,
+        "item": 418,
+        "paragraph": 1013
+      },
+      "by_unit_type": {
+        "TableColumn": 2386,
+        "Column": 226
+      },
+      "top_laws": [
+        [
+          "高齢者の医療の確保に関する法律施行令",
+          87
+        ],
+        [
+          "国民健康保険法施行令",
+          84
+        ],
+        [
+          "被用者年金制度の一元化等を図るための厚生年金保険法等の一部を改正する法律の施行及び国家公務員の退職給付の給付水準の見直し等のための国家公務員退職手当法等の一部を改正する法律の一部の施行に伴う国家公務員共済組合法による長期給付等に関する経過措置に関する政令",
+          80
+        ],
+        [
+          "被用者年金制度の一元化等を図るための厚生年金保険法等の一部を改正する法律及び地方公務員等共済組合法及び被用者年金制度の一元化等を図るための厚生年金保険法等の一部を改正する法律の一部を改正する法律の施行に伴う地方公務員等共済組合法による長期給付等に関する経過措置に関する政令",
+          75
+        ],
+        [
+          "租税特別措置法施行令",
+          69
+        ],
+        [
+          "公的年金制度の健全性及び信頼性の確保のための厚生年金保険法等の一部を改正する法律の施行に伴う経過措置に関する政令",
+          59
+        ],
+        [
+          "船員に関する育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律施行規則",
+          56
+        ],
+        [
+          "租税特別措置法施行規則",
+          53
+        ],
+        [
+          "東日本大震災に対処するための要介護認定有効期間及び要支援認定有効期間の特例に関する省令",
+          52
+        ],
+        [
+          "医薬品、医療機器等の品質、有効性及び安全性の確保等に関する法律施行令",
+          48
+        ]
+      ],
+      "top_external_targets": [
+        [
+          "国家公務員共済組合法",
+          57
+        ],
+        [
+          "厚生年金保険法",
+          37
+        ],
+        [
+          "我が国の防衛力の抜本的な強化等のために必要な財源の確保に関する特別措置法",
+          24
+        ],
+        [
+          "労働者災害補償保険法",
+          18
+        ],
+        [
+          "地方公務員等共済組合法",
+          15
+        ],
+        [
+          "租税特別措置法",
+          14
+        ],
+        [
+          "健康保険法施行令",
+          14
+        ],
+        [
+          "地方財政法",
+          12
+        ],
+        [
+          "中小企業による地域産業資源を活用した事業活動の促進に関する法律",
+          12
+        ],
+        [
+          "外国居住者等の所得に対する相互主義による所得税等の非課税等に関する法律",
+          12
+        ]
+      ],
+      "samples": [
+        {
+          "law": "健康保険法施行規則",
+          "law_id": "215M10000008036",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "109_3",
+          "para_src": 1,
+          "dst_key": "11_3_3",
+          "para": 3,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条109_3/項1/号2/表1/行6/列2",
+          "unresolvable": false,
+          "ctx": "当該支給額に七十歳以上高額療養費按分率（同条第三項に規定する"
+        },
+        {
+          "law": "健康保険法施行規則",
+          "law_id": "215M10000008036",
+          "kind": "relative-dangling",
+          "type": "同項",
+          "src_key": "109_3",
+          "para_src": 1,
+          "dst_key": "11_3_3",
+          "para": 3,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条109_3/項1/号2/表1/行6/列2",
+          "unresolvable": false,
+          "ctx": "する七十歳以上一部負担金等世帯合算額から同項の規定によ"
+        },
+        {
+          "law": "健康保険法施行規則",
+          "law_id": "215M10000008036",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "109_3",
+          "para_src": 1,
+          "dst_key": "11_3_3",
+          "para": 1,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条109_3/項1/号2/表1/行6/列2",
+          "unresolvable": false,
+          "ctx": "り支給される高額療養費の額を控除した額を同条第一項に規定する"
+        },
+        {
+          "law": "健康保険法施行規則",
+          "law_id": "215M10000008036",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "109_3",
+          "para_src": 1,
+          "dst_key": "11_3_3",
+          "para": 3,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条109_3/項1/号2/表1/行6/列2",
+          "unresolvable": false,
+          "ctx": "いう。）を乗じて得た額を控除した額とし、同条第三項から第五項"
+        },
+        {
+          "law": "船員保険法施行規則",
+          "law_id": "315M10000100005",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "101",
+          "para_src": 1,
+          "dst_key": "11_3_3",
+          "para": 3,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条101/項1/号2/表1/行6/列2",
+          "unresolvable": false,
+          "ctx": "当該支給額に七十歳以上高額療養費按分率（同条第三項に規定する"
+        },
+        {
+          "law": "船員保険法施行規則",
+          "law_id": "315M10000100005",
+          "kind": "relative-dangling",
+          "type": "同項",
+          "src_key": "101",
+          "para_src": 1,
+          "dst_key": "11_3_3",
+          "para": 3,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条101/項1/号2/表1/行6/列2",
+          "unresolvable": false,
+          "ctx": "する七十歳以上一部負担金等世帯合算額から同項の規定によ"
+        },
+        {
+          "law": "船員保険法施行規則",
+          "law_id": "315M10000100005",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "101",
+          "para_src": 1,
+          "dst_key": "11_3_3",
+          "para": 1,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条101/項1/号2/表1/行6/列2",
+          "unresolvable": false,
+          "ctx": "り支給される高額療養費の額を控除した額を同条第一項に規定する"
+        },
+        {
+          "law": "船員保険法施行規則",
+          "law_id": "315M10000100005",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "101",
+          "para_src": 1,
+          "dst_key": "11_3_3",
+          "para": 3,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条101/項1/号2/表1/行6/列2",
+          "unresolvable": false,
+          "ctx": "いう。）を乗じて得た額を控除した額とし、同条第三項から第五項"
+        },
+        {
+          "law": "皇室典範",
+          "law_id": "322AC0000000003",
+          "kind": "relative-dangling",
+          "type": "同項",
+          "src_key": "38",
+          "para_src": 9,
+          "dst_key": "38",
+          "para": 2,
+          "item": 6,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条38/項9/表1/行3/列2",
+          "unresolvable": false,
+          "ctx": "同項第六号"
+        },
+        {
+          "law": "皇室典範",
+          "law_id": "322AC0000000003",
+          "kind": "relative-dangling",
+          "type": "同項",
+          "src_key": "38",
+          "para_src": 9,
+          "dst_key": "38",
+          "para": 2,
+          "item": 6,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条38/項9/表1/行3/列3",
+          "unresolvable": false,
+          "ctx": "同項第六号及び第七号"
+        },
+        {
+          "law": "昭和二十二年法律第五十四号（私的独占の禁止及び公正取引の確保に関する法律）",
+          "law_id": "322AC0000000054",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "7_9",
+          "para_src": 3,
+          "dst_key": "8",
+          "para": 3,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条7_9/項3/表1/行14/列3",
+          "unresolvable": false,
+          "ctx": "次条第一項又は同条第三項において読"
+        },
+        {
+          "law": "昭和二十二年法律第五十四号（私的独占の禁止及び公正取引の確保に関する法律）",
+          "law_id": "322AC0000000054",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "7_9",
+          "para_src": 3,
+          "dst_key": "8",
+          "para": 3,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条7_9/項3/表1/行18/列3",
+          "unresolvable": false,
+          "ctx": "次条第一項並びに同条第三項において読"
+        }
+      ]
+    },
+    {
+      "category": "resolved-quoted-reading-target-missing",
+      "count": 2476,
+      "by_kind": {
+        "external-bad": 1009,
+        "relative-dangling": 1467
+      },
+      "by_type": {
+        "同条": 1401,
+        "同項": 941,
+        "前項": 56,
+        "前条": 62,
+        "次条": 16
+      },
+      "by_level": {
+        "article": 723,
+        "paragraph": 960,
+        "item": 793
+      },
+      "by_unit_type": {
+        "ParagraphSentence": 2476
+      },
+      "top_laws": [
+        [
+          "租税特別措置法施行令",
+          133
+        ],
+        [
+          "租税特別措置法施行規則",
+          71
+        ],
+        [
+          "企業価値担保権に関する信託業務に関する内閣府令",
+          66
+        ],
+        [
+          "法人税法施行令",
+          57
+        ],
+        [
+          "資産の流動化に関する法律",
+          55
+        ],
+        [
+          "法人税法施行規則",
+          52
+        ],
+        [
+          "中小企業における経営の承継の円滑化に関する法律施行規則",
+          48
+        ],
+        [
+          "保険業法",
+          41
+        ],
+        [
+          "租税特別措置法",
+          32
+        ],
+        [
+          "水産業協同組合法",
+          31
+        ]
+      ],
+      "top_external_targets": [
+        [
+          "租税特別措置法",
+          93
+        ],
+        [
+          "非訟事件手続法",
+          82
+        ],
+        [
+          "法人税法",
+          34
+        ],
+        [
+          "租税特別措置法施行令",
+          26
+        ],
+        [
+          "銀行法",
+          24
+        ],
+        [
+          "保険法",
+          21
+        ],
+        [
+          "法人税法施行令",
+          21
+        ],
+        [
+          "都市再生特別措置法",
+          19
+        ],
+        [
+          "地方税法",
+          18
+        ],
+        [
+          "会社更生法",
+          18
+        ]
+      ],
+      "samples": [
+        {
+          "law": "商法施行法",
+          "law_id": "132AC0000000049",
+          "kind": "external-bad",
+          "type": "同条",
+          "src_key": "48",
+          "para_src": 1,
+          "dst_key": "163",
+          "para": 2,
+          "item": 0,
+          "ext": "商法",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条48/項1",
+          "unresolvable": false,
+          "ctx": "テ招集シタル創業総会ノ決議ニ之ヲ準用ス但同条第二項ノ期間ハ商"
+        },
+        {
+          "law": "船舶法施行細則",
+          "law_id": "132M10001000024",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "28",
+          "para_src": 1,
+          "dst_key": "25",
+          "para": 3,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条28/項1",
+          "unresolvable": false,
+          "ctx": "条第一項、第二十四条及第二十五条第一項（同条第三項ニ於テ準用"
+        },
+        {
+          "law": "担保付社債信託法",
+          "law_id": "138AC0000000052",
+          "kind": "external-bad",
+          "type": "同条",
+          "src_key": "31",
+          "para_src": 1,
+          "dst_key": "735_2",
+          "para": 1,
+          "item": 0,
+          "ext": "信託法",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条31/項1",
+          "unresolvable": false,
+          "ctx": "者」とあるのは「信託契約の受託会社」と、同条第一項中「につい"
+        },
+        {
+          "law": "健康保険法施行規則",
+          "law_id": "215M10000008036",
+          "kind": "relative-dangling",
+          "type": "同項",
+          "src_key": "87_2",
+          "para_src": 1,
+          "dst_key": "87_2",
+          "para": 5,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条87_2/項1",
+          "unresolvable": false,
+          "ctx": "及び第五項中「法第九十九条第二項」及び「同項」とあるの"
+        },
+        {
+          "law": "船員保険法",
+          "law_id": "314AC0000000073",
+          "kind": "external-bad",
+          "type": "同条",
+          "src_key": "10",
+          "para_src": 1,
+          "dst_key": "7_37",
+          "para": 2,
+          "item": 0,
+          "ext": "保険法",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条10/項1",
+          "unresolvable": false,
+          "ctx": "のは「健康保険事業又は船員保険事業」と、同条第二項中「運営委"
+        },
+        {
+          "law": "船員保険法",
+          "law_id": "314AC0000000073",
+          "kind": "external-bad",
+          "type": "同条",
+          "src_key": "10",
+          "para_src": 1,
+          "dst_key": "207_2",
+          "para": 2,
+          "item": 0,
+          "ext": "保険法",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条10/項1",
+          "unresolvable": false,
+          "ctx": "第二百七条の二中「第七条の三十七第一項（同条第二項及び第二十"
+        },
+        {
+          "law": "船員保険法施行規則",
+          "law_id": "315M10000100005",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "27_3",
+          "para_src": 1,
+          "dst_key": "6_3",
+          "para": 2,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条27_3/項1",
+          "unresolvable": false,
+          "ctx": "は「第二十六条第一項の規定による届出又は同条第二項の規定によ"
+        },
+        {
+          "law": "金融機関の信託業務の兼営等に関する法律",
+          "law_id": "318AC0000000043",
+          "kind": "external-bad",
+          "type": "前項",
+          "src_key": "2_2",
+          "para_src": 1,
+          "dst_key": "39",
+          "para": 1,
+          "item": 1,
+          "ext": "信託業法",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条2_2/項1",
+          "unresolvable": false,
+          "ctx": "く。第三号において同じ。）の締結」と、「前項第一号」とあるの"
+        },
+        {
+          "law": "金融機関の信託業務の兼営等に関する法律",
+          "law_id": "318AC0000000043",
+          "kind": "external-bad",
+          "type": "同項",
+          "src_key": "2_2",
+          "para_src": 1,
+          "dst_key": "39",
+          "para": 2,
+          "item": 3,
+          "ext": "信託業法",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条2_2/項1",
+          "unresolvable": false,
+          "ctx": "補足をいう。第三号において同じ。）」と、同項第三号中「有価証"
+        },
+        {
+          "law": "金融機関の信託業務の兼営等に関する法律",
+          "law_id": "318AC0000000043",
+          "kind": "external-bad",
+          "type": "前項",
+          "src_key": "2_2",
+          "para_src": 1,
+          "dst_key": "39",
+          "para": 1,
+          "item": 3,
+          "ext": "信託業法",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条2_2/項1",
+          "unresolvable": false,
+          "ctx": "」とあるのは「特定信託契約の締結」と、「前項第三号の提供」と"
+        },
+        {
+          "law": "金融機関の信託業務の兼営等に関する法律",
+          "law_id": "318AC0000000043",
+          "kind": "external-bad",
+          "type": "同項",
+          "src_key": "12_4",
+          "para_src": 1,
+          "dst_key": "85_7",
+          "para": 5,
+          "item": 5,
+          "ext": "信託業法",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条12_4/項1",
+          "unresolvable": false,
+          "ctx": "等に関する法律第十二条の三第四号」と、「同項第五号」とあるの"
+        },
+        {
+          "law": "企業再建整備法施行令",
+          "law_id": "321IO0000000501",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "34",
+          "para_src": 1,
+          "dst_key": "18_2",
+          "para": 1,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条34/項1",
+          "unresolvable": false,
+          "ctx": "は、法第十八条の二第三項において準用する同条第一項の規定によ"
+        }
+      ]
+    },
+    {
+      "category": "unresolvable-table-or-column",
+      "count": 1327,
+      "by_kind": {
+        "relative-dangling": 1323,
+        "external-bad": 4
+      },
+      "by_type": {
+        "前項": 1271,
+        "次条": 35,
+        "前条": 21
+      },
+      "by_level": {
+        "article": 1327
+      },
+      "by_unit_type": {
+        "TableColumn": 1327
+      },
+      "top_laws": [
+        [
+          "介護保険法施行令",
+          205
+        ],
+        [
+          "高齢者の医療の確保に関する法律施行令",
+          141
+        ],
+        [
+          "国民健康保険法施行令",
+          139
+        ],
+        [
+          "北朝鮮当局によって拉致された被害者等の支援に関する法律施行規則",
+          58
+        ],
+        [
+          "被用者年金制度の一元化等を図るための厚生年金保険法等の一部を改正する法律の施行に伴う厚生年金保険の保険給付等に関する経過措置に関する政令",
+          37
+        ],
+        [
+          "貸金業法施行令",
+          30
+        ],
+        [
+          "被用者年金制度の一元化等を図るための厚生年金保険法等の一部を改正する法律の施行及び国家公務員の退職給付の給付水準の見直し等のための国家公務員退職手当法等の一部を改正する法律の一部の施行に伴う国家公務員共済組合法による長期給付等に関する経過措置に関する政令",
+          30
+        ],
+        [
+          "船員に関する育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律施行規則",
+          28
+        ],
+        [
+          "特定機器に係る適合性評価手続の結果の外国との相互承認の実施に関する法律施行令",
+          22
+        ],
+        [
+          "被用者年金制度の一元化等を図るための厚生年金保険法等の一部を改正する法律及び地方公務員等共済組合法及び被用者年金制度の一元化等を図るための厚生年金保険法等の一部を改正する法律の一部を改正する法律の施行に伴う地方公務員等共済組合法による長期給付等に関する経過措置に関する政令",
+          22
+        ]
+      ],
+      "top_external_targets": [
+        [
+          "国家公務員共済組合法",
+          4
+        ]
+      ],
+      "samples": [
+        {
+          "law": "健康保険法施行令",
+          "law_id": "215IO0000000243",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "64_6",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条64_6/項1/表1/行2/列2",
+          "unresolvable": true,
+          "ctx": "前項"
+        },
+        {
+          "law": "健康保険法施行令",
+          "law_id": "215IO0000000243",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "64_6",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条64_6/項1/表1/行7/列3",
+          "unresolvable": true,
+          "ctx": "及び同条第二項において準用する第二項から前項まで"
+        },
+        {
+          "law": "健康保険法施行令",
+          "law_id": "215IO0000000243",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "64_11",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条64_11/項1/表1/行3/列2",
+          "unresolvable": true,
+          "ctx": "前項各号"
+        },
+        {
+          "law": "健康保険法施行令",
+          "law_id": "215IO0000000243",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "64_11",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条64_11/項1/表1/行4/列3",
+          "unresolvable": true,
+          "ctx": "の二第一項及び同条第二項において準用する前項"
+        },
+        {
+          "law": "最高裁判所裁判官国民審査法",
+          "law_id": "322AC1000000136",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "49",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条49/項1/表1/行8/列2",
+          "unresolvable": true,
+          "ctx": "前項"
+        },
+        {
+          "law": "最高裁判所裁判官国民審査法",
+          "law_id": "322AC1000000136",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "49",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条49/項1/表1/行8/列3",
+          "unresolvable": true,
+          "ctx": "判官国民審査法第四十九条において準用する前項"
+        },
+        {
+          "law": "最高裁判所裁判官国民審査法",
+          "law_id": "322AC1000000136",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "49",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条49/項1/表1/行14/列2",
+          "unresolvable": true,
+          "ctx": "前項"
+        },
+        {
+          "law": "最高裁判所裁判官国民審査法",
+          "law_id": "322AC1000000136",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "49",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条49/項1/表1/行14/列3",
+          "unresolvable": true,
+          "ctx": "同法第四十九条において準用する前項"
+        },
+        {
+          "law": "最高裁判所裁判官国民審査法",
+          "law_id": "322AC1000000136",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "49",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条49/項1/表1/行19/列2",
+          "unresolvable": true,
+          "ctx": "前項に"
+        },
+        {
+          "law": "最高裁判所裁判官国民審査法",
+          "law_id": "322AC1000000136",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "49",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条49/項1/表1/行19/列3",
+          "unresolvable": true,
+          "ctx": "判官国民審査法第四十九条において準用する前項に"
+        },
+        {
+          "law": "最高裁判所裁判官国民審査法",
+          "law_id": "322AC1000000136",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "49",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条49/項1/表1/行21/列2",
+          "unresolvable": true,
+          "ctx": "前項と"
+        },
+        {
+          "law": "最高裁判所裁判官国民審査法",
+          "law_id": "322AC1000000136",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "49",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "TableColumn",
+          "structural_path": "条49/項1/表1/行21/列3",
+          "unresolvable": true,
+          "ctx": "同法第四十九条において準用する前項と"
+        }
+      ]
+    },
+    {
+      "category": "resolved-internal-plain-target-missing",
+      "count": 1067,
+      "by_kind": {
+        "relative-dangling": 1067
+      },
+      "by_type": {
+        "同条": 547,
+        "同項": 480,
+        "前項": 21,
+        "次条": 6,
+        "前条": 13
+      },
+      "by_level": {
+        "article": 466,
+        "paragraph": 355,
+        "item": 246
+      },
+      "by_unit_type": {
+        "ParagraphSentence": 1067
+      },
+      "top_laws": [
+        [
+          "地方自治法施行令",
+          38
+        ],
+        [
+          "租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律の施行に関する省令",
+          34
+        ],
+        [
+          "租税特別措置法施行令",
+          27
+        ],
+        [
+          "海上衝突予防法施行規則",
+          26
+        ],
+        [
+          "職業安定法施行規則",
+          16
+        ],
+        [
+          "電波法施行規則",
+          16
+        ],
+        [
+          "医薬品、医療機器等の品質、有効性及び安全性の確保等に関する法律",
+          15
+        ],
+        [
+          "無線局免許手続規則",
+          14
+        ],
+        [
+          "昭和四十二年度以後における国家公務員等共済組合等からの年金の額の改定に関する法律施行令",
+          14
+        ],
+        [
+          "電気事業法施行規則",
+          14
+        ]
+      ],
+      "top_external_targets": [],
+      "samples": [
+        {
+          "law": "民法施行法",
+          "law_id": "131AC0000000011",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "46",
+          "para_src": 1,
+          "dst_key": "276",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条46/項1",
+          "unresolvable": false,
+          "ctx": "及ヒ第二百七十六条ノ期間ハ民法施行前ヨリ同条ニ定メタル"
+        },
+        {
+          "law": "日西特別通商条約",
+          "law_id": "134IO0000000001",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "3",
+          "para_src": 1,
+          "dst_key": "14",
+          "para": 2,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条3/項1",
+          "unresolvable": false,
+          "ctx": "交通条約第十四条第一項ヲ適用セサルコトヲ同条第二項末段ニ於テ"
+        },
+        {
+          "law": "大正五年大蔵省令第三十二号（証券ヲ以テスル歳入納付ニ関スル法律施行細則）",
+          "law_id": "205M10000040032",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "2",
+          "para_src": 5,
+          "dst_key": "21_6",
+          "para": 2,
+          "item": 2,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条2/項5",
+          "unresolvable": false,
+          "ctx": "ビ第九号ニ掲グル納入告知書又ハ納付書並ニ同条第二項第二号乃至第四号"
+        },
+        {
+          "law": "大正五年大蔵省令第三十二号（証券ヲ以テスル歳入納付ニ関スル法律施行細則）",
+          "law_id": "205M10000040032",
+          "kind": "relative-dangling",
+          "type": "同項",
+          "src_key": "2",
+          "para_src": 5,
+          "dst_key": "3",
+          "para": 3,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条2/項5",
+          "unresolvable": false,
+          "ctx": "リ指定代理店ニ送付スベキ領収済通知書又ハ同項但書ノ規定"
+        },
+        {
+          "law": "健康保険法",
+          "law_id": "211AC0000000070",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "188",
+          "para_src": 1,
+          "dst_key": "29",
+          "para": 3,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条188/項1",
+          "unresolvable": false,
+          "ctx": "第二項の規定に違反した指定健康保険組合、同条第三項の求めに応"
+        },
+        {
+          "law": "恩給法",
+          "law_id": "212AC0000000048",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "6_2",
+          "para_src": 1,
+          "dst_key": "74",
+          "para": 2,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条6_2/項1",
+          "unresolvable": false,
+          "ctx": "第七十四条ノ二第一項ノ扶助料及同条第二項ノ一時扶助"
+        },
+        {
+          "law": "恩給給与規則",
+          "law_id": "212IO0000000369",
+          "kind": "relative-dangling",
+          "type": "同項",
+          "src_key": "33",
+          "para_src": 1,
+          "dst_key": "33",
+          "para": 6,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条33/項1",
+          "unresolvable": false,
+          "ctx": "ル額ノ扶助料ヲ給セラルル者アル場合ニ於テ同項ノ規定ニ依"
+        },
+        {
+          "law": "健康保険法施行令",
+          "law_id": "215IO0000000243",
+          "kind": "relative-dangling",
+          "type": "同項",
+          "src_key": "41_3",
+          "para_src": 1,
+          "dst_key": "41_3",
+          "para": 5,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条41_3/項1",
+          "unresolvable": false,
+          "ctx": "七十歳以上一部負担金等年間世帯合算額から同項の七十歳以"
+        },
+        {
+          "law": "健康保険法施行令",
+          "law_id": "215IO0000000243",
+          "kind": "relative-dangling",
+          "type": "同項",
+          "src_key": "64_2",
+          "para_src": 1,
+          "dst_key": "64_2",
+          "para": 7,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条64_2/項1",
+          "unresolvable": false,
+          "ctx": "第三十四条第一項の適用事業所にあつては、同項の規定によ"
+        },
+        {
+          "law": "健康保険法施行規則",
+          "law_id": "215M10000008036",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "39",
+          "para_src": 1,
+          "dst_key": "24_4",
+          "para": 2,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条39/項1",
+          "unresolvable": false,
+          "ctx": "合が第三十八条第一項の規定による届出又は同条第二項の規定によ"
+        },
+        {
+          "law": "農村負債整理組合法",
+          "law_id": "308AC0000000021",
+          "kind": "relative-dangling",
+          "type": "同項",
+          "src_key": "20",
+          "para_src": 1,
+          "dst_key": "20",
+          "para": 1,
+          "item": 1,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条20/項1",
+          "unresolvable": false,
+          "ctx": "グル事項ヲ、保証責任ノ組合ニ在リテハ同条同項第一号、第二号及"
+        },
+        {
+          "law": "会社経理応急措置法施行令",
+          "law_id": "321IO0000000391",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "8_5",
+          "para_src": 1,
+          "dst_key": "12",
+          "para": 4,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条8_5/項1",
+          "unresolvable": false,
+          "ctx": "は設定の登記の抹消の登記がされたものが、同条第四項の規定によ"
+        }
+      ]
+    },
+    {
+      "category": "resolved-external-plain-target-missing",
+      "count": 797,
+      "by_kind": {
+        "external-bad": 797
+      },
+      "by_type": {
+        "同条": 467,
+        "同項": 319,
+        "次条": 4,
+        "前項": 5,
+        "前条": 2
+      },
+      "by_level": {
+        "article": 340,
+        "paragraph": 276,
+        "item": 181
+      },
+      "by_unit_type": {
+        "ParagraphSentence": 797
+      },
+      "top_laws": [
+        [
+          "新型コロナウイルス感染症等の影響に対応するための国税関係法律の臨時特例に関する法律",
+          35
+        ],
+        [
+          "阪神・淡路大震災の被災者等に係る国税関係法律の臨時特例に関する法律",
+          27
+        ],
+        [
+          "租税特別措置法施行令",
+          24
+        ],
+        [
+          "租税特別措置法",
+          15
+        ],
+        [
+          "沖縄の復帰に伴う運輸省関係法令の適用の特別措置等に関する政令",
+          14
+        ],
+        [
+          "地方公務員等共済組合法等の一部を改正する法律の施行に伴う経過措置に関する政令",
+          14
+        ],
+        [
+          "防衛特別所得税に関する政令",
+          12
+        ],
+        [
+          "沖縄の復帰に伴う労働省関係法令の適用の特別措置等に関する政令",
+          11
+        ],
+        [
+          "被用者年金制度の一元化等を図るための厚生年金保険法等の一部を改正する法律の施行に伴う厚生年金保険の保険給付等に関する経過措置に関する政令",
+          11
+        ],
+        [
+          "昭和四十二年度以後における地方公務員等共済組合法の年金の額の改定等に関する法律",
+          10
+        ]
+      ],
+      "top_external_targets": [
+        [
+          "租税特別措置法",
+          90
+        ],
+        [
+          "地方公務員等共済組合法",
+          36
+        ],
+        [
+          "国家公務員共済組合法",
+          34
+        ],
+        [
+          "法人税法",
+          33
+        ],
+        [
+          "厚生年金保険法",
+          31
+        ],
+        [
+          "沖縄の復帰に伴う特別措置に関する法律",
+          28
+        ],
+        [
+          "所得税法",
+          22
+        ],
+        [
+          "会社法",
+          21
+        ],
+        [
+          "保険法",
+          21
+        ],
+        [
+          "商法",
+          17
+        ]
+      ],
+      "samples": [
+        {
+          "law": "商法施行法",
+          "law_id": "132AC0000000049",
+          "kind": "external-bad",
+          "type": "同条",
+          "src_key": "62",
+          "para_src": 1,
+          "dst_key": "163",
+          "para": 2,
+          "item": 0,
+          "ext": "商法",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条62/項1",
+          "unresolvable": false,
+          "ctx": "前ニ決議ヲ為シタル場合ニモ亦之ヲ適用ス但同条第二項ノ期間ハ商"
+        },
+        {
+          "law": "軌道法施行規則",
+          "law_id": "212M10000808000",
+          "kind": "external-bad",
+          "type": "同項",
+          "src_key": "37",
+          "para_src": 1,
+          "dst_key": "36_8",
+          "para": 1,
+          "item": 2,
+          "ext": "軌道法",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条37/項1",
+          "unresolvable": false,
+          "ctx": "一項第一号中法第十九条トアルハ第三十条ト同項第二号中法第十九"
+        },
+        {
+          "law": "企業再建整備法",
+          "law_id": "321AC0000000040",
+          "kind": "external-bad",
+          "type": "同条",
+          "src_key": "34_5",
+          "para_src": 2,
+          "dst_key": "288",
+          "para": 0,
+          "item": 0,
+          "ext": "商法",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条34_5/項2",
+          "unresolvable": false,
+          "ctx": "を商法第二百八十八条の規定による準備金に同条の額に達す"
+        },
+        {
+          "law": "企業再建整備法施行令",
+          "law_id": "321IO0000000501",
+          "kind": "external-bad",
+          "type": "同項",
+          "src_key": "3_2",
+          "para_src": 1,
+          "dst_key": "168",
+          "para": 1,
+          "item": 5,
+          "ext": "商法",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条3_2/項1",
+          "unresolvable": false,
+          "ctx": "ときには、その財産及びその価格の記載は、同項第五号又は第六号"
+        },
+        {
+          "law": "農業協同組合法",
+          "law_id": "322AC0000000132",
+          "kind": "external-bad",
+          "type": "同条",
+          "src_key": "37_2",
+          "para_src": 4,
+          "dst_key": "439",
+          "para": 2,
+          "item": 0,
+          "ext": "会社法",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条37_2/項4",
+          "unresolvable": false,
+          "ctx": "協同組合法第三十六条第六項の承認を受けた同条第二項に規定する"
+        },
+        {
+          "law": "地方自治法施行令",
+          "law_id": "322CO0000000016",
+          "kind": "external-bad",
+          "type": "同項",
+          "src_key": "174_26",
+          "para_src": 7,
+          "dst_key": "3_3",
+          "para": 2,
+          "item": 3,
+          "ext": "児童福祉法",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条174_26/項7",
+          "unresolvable": false,
+          "ctx": "一項第二号（イを除く。）に掲げる業務及び同項第三号に掲げる業"
+        },
+        {
+          "law": "地方自治法施行令",
+          "law_id": "322CO0000000016",
+          "kind": "external-bad",
+          "type": "同項",
+          "src_key": "174_26",
+          "para_src": 7,
+          "dst_key": "12",
+          "para": 3,
+          "item": 2,
+          "ext": "児童福祉法",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条174_26/項7",
+          "unresolvable": false,
+          "ctx": "る業務（市町村職員の研修を除く。）並びに同項第二号（イを除く"
+        },
+        {
+          "law": "地方自治法施行令",
+          "law_id": "322CO0000000016",
+          "kind": "external-bad",
+          "type": "同項",
+          "src_key": "174_32",
+          "para_src": 3,
+          "dst_key": "51_32",
+          "para": 2,
+          "item": 0,
+          "ext": "障害者の日常生活及び社会生活を総合的に支援するための法律施行令",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条174_32/項3",
+          "unresolvable": false,
+          "ctx": "関係市町村長と、指定都市又は中核市の長が同項の権限を行"
+        },
+        {
+          "law": "地方自治法施行令",
+          "law_id": "322CO0000000016",
+          "kind": "external-bad",
+          "type": "同条",
+          "src_key": "174_35",
+          "para_src": 1,
+          "dst_key": "7_3",
+          "para": 8,
+          "item": 0,
+          "ext": "医療法施行令",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条174_35/項1",
+          "unresolvable": false,
+          "ctx": "第二項、第四項及び第七項（これらの規定を同条第八項において準"
+        },
+        {
+          "law": "地方自治法施行令",
+          "law_id": "322CO0000000016",
+          "kind": "external-bad",
+          "type": "同項",
+          "src_key": "174_38",
+          "para_src": 1,
+          "dst_key": "32",
+          "para": 1,
+          "item": 0,
+          "ext": "難病の患者に対する医療等に関する法律施行令",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条174_38/項1",
+          "unresolvable": false,
+          "ctx": "る事務（同法第三十二条第一項の規定による同項に規定する"
+        },
+        {
+          "law": "地方自治法施行令",
+          "law_id": "322CO0000000016",
+          "kind": "external-bad",
+          "type": "同条",
+          "src_key": "174_39",
+          "para_src": 1,
+          "dst_key": "55",
+          "para": 13,
+          "item": 0,
+          "ext": "土地区画整理法施行令",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条174_39/項1",
+          "unresolvable": false,
+          "ctx": "定による認可並びに同法第五十五条第四項（同条第十三項において準"
+        },
+        {
+          "law": "地方自治法施行令",
+          "law_id": "322CO0000000016",
+          "kind": "external-bad",
+          "type": "同条",
+          "src_key": "174_49_12",
+          "para_src": 1,
+          "dst_key": "82",
+          "para": 2,
+          "item": 0,
+          "ext": "障害者の日常生活及び社会生活を総合的に支援するための法律施行令",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条174_49_12/項1",
+          "unresolvable": false,
+          "ctx": "第一項の規定による制限又は停止の命令及び同条第二項の規定によ"
+        }
+      ]
+    },
+    {
+      "category": "resolved-item-context-target-missing",
+      "count": 724,
+      "by_kind": {
+        "external-bad": 242,
+        "relative-dangling": 482
+      },
+      "by_type": {
+        "同項": 317,
+        "同条": 391,
+        "前条": 4,
+        "次条": 5,
+        "前項": 7
+      },
+      "by_level": {
+        "article": 290,
+        "paragraph": 267,
+        "item": 167
+      },
+      "by_unit_type": {
+        "Item": 577,
+        "Subitem1": 128,
+        "Subitem3": 5,
+        "Subitem2": 12,
+        "List": 2
+      },
+      "top_laws": [
+        [
+          "租税特別措置法施行令",
+          49
+        ],
+        [
+          "租税特別措置法施行規則",
+          44
+        ],
+        [
+          "地方独立行政法人法別表及び地方独立行政法人法施行令第五条第一項の総務省令で定める事務を定める省令",
+          34
+        ],
+        [
+          "復興特別所得税に関する省令",
+          25
+        ],
+        [
+          "租税条約等の実施に伴う所得税法、法人税法及び地方税法の特例等に関する法律の施行に関する省令",
+          21
+        ],
+        [
+          "行政手続法施行令",
+          19
+        ],
+        [
+          "東日本大震災の被災者等に係る国税関係法律の臨時特例に関する法律施行令",
+          17
+        ],
+        [
+          "電波法施行規則",
+          16
+        ],
+        [
+          "地方公共団体金融機構の財務及び会計に関する省令",
+          16
+        ],
+        [
+          "租税特別措置法",
+          14
+        ]
+      ],
+      "top_external_targets": [
+        [
+          "法人税法",
+          18
+        ],
+        [
+          "租税特別措置法",
+          18
+        ],
+        [
+          "地方独立行政法人法",
+          18
+        ],
+        [
+          "商法",
+          16
+        ],
+        [
+          "東日本大震災の被災者等に係る国税関係法律の臨時特例に関する法律",
+          13
+        ],
+        [
+          "所得税法",
+          12
+        ],
+        [
+          "厚生年金保険法",
+          10
+        ],
+        [
+          "福島復興再生特別措置法",
+          9
+        ],
+        [
+          "農林中央金庫法",
+          8
+        ],
+        [
+          "電気通信事業法",
+          5
+        ]
+      ],
+      "samples": [
+        {
+          "law": "健康保険法施行規則",
+          "law_id": "215M10000008036",
+          "kind": "external-bad",
+          "type": "同項",
+          "src_key": "168",
+          "para_src": 2,
+          "dst_key": "8_2",
+          "para": 1,
+          "item": 0,
+          "ext": "国民健康保険法",
+          "unit_type": "Item",
+          "structural_path": "条168/項2/号4",
+          "unresolvable": false,
+          "ctx": "であった期間が十年以上であることをもって同項に規定する"
+        },
+        {
+          "law": "無尽業法施行細則",
+          "law_id": "306M10000040023",
+          "kind": "external-bad",
+          "type": "同条",
+          "src_key": "21_2_2",
+          "para_src": 1,
+          "dst_key": "21",
+          "para": 2,
+          "item": 0,
+          "ext": "無尽業法",
+          "unit_type": "Item",
+          "structural_path": "条21_2_2/項1/号5",
+          "unresolvable": false,
+          "ctx": "一条ノ四第一項の規定による公告及び催告（同条第二項の規定によ"
+        },
+        {
+          "law": "会社経理応急措置法施行令",
+          "law_id": "321IO0000000391",
+          "kind": "relative-dangling",
+          "type": "前条",
+          "src_key": "9",
+          "para_src": 1,
+          "dst_key": "8_7",
+          "para": 2,
+          "item": 0,
+          "ext": null,
+          "unit_type": "Item",
+          "structural_path": "条9/項1/号1",
+          "unresolvable": false,
+          "ctx": "前条第二項の規定によ"
+        },
+        {
+          "law": "会社経理応急措置法施行令",
+          "law_id": "321IO0000000391",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "9",
+          "para_src": 1,
+          "dst_key": "8_7",
+          "para": 3,
+          "item": 0,
+          "ext": null,
+          "unit_type": "Item",
+          "structural_path": "条9/項1/号1",
+          "unresolvable": false,
+          "ctx": "の規定によつて、旧勘定で負担する退職金（同条第三項の規定によ"
+        },
+        {
+          "law": "企業再建整備法施行令",
+          "law_id": "321IO0000000501",
+          "kind": "relative-dangling",
+          "type": "同項",
+          "src_key": "6_2",
+          "para_src": 1,
+          "dst_key": "2",
+          "para": 1,
+          "item": 6,
+          "ext": null,
+          "unit_type": "Item",
+          "structural_path": "条6_2/項1/号4",
+          "unresolvable": false,
+          "ctx": "条第一項第一号乃至第四号の器具機械並びに同項第六号及び第七号"
+        },
+        {
+          "law": "金融機関再建整備法施行規則",
+          "law_id": "321M30000640001",
+          "kind": "relative-dangling",
+          "type": "同項",
+          "src_key": "20",
+          "para_src": 1,
+          "dst_key": "13",
+          "para": 1,
+          "item": 2,
+          "ext": null,
+          "unit_type": "Item",
+          "structural_path": "条20/項1/号3",
+          "unresolvable": false,
+          "ctx": "法第十三条第一項第一号の金額から同項第二号の金額を差"
+        },
+        {
+          "law": "金融機関再建整備法施行規則",
+          "law_id": "321M30000640001",
+          "kind": "relative-dangling",
+          "type": "同項",
+          "src_key": "23",
+          "para_src": 1,
+          "dst_key": "14",
+          "para": 1,
+          "item": 2,
+          "ext": null,
+          "unit_type": "Item",
+          "structural_path": "条23/項1/号3",
+          "unresolvable": false,
+          "ctx": "法第十四条第一項第一号の金額から同項第二号の金額を差"
+        },
+        {
+          "law": "金融機関再建整備法施行規則",
+          "law_id": "321M30000640001",
+          "kind": "relative-dangling",
+          "type": "同項",
+          "src_key": "25",
+          "para_src": 1,
+          "dst_key": "14",
+          "para": 1,
+          "item": 2,
+          "ext": null,
+          "unit_type": "Item",
+          "structural_path": "条25/項1/号3",
+          "unresolvable": false,
+          "ctx": "法第十四条第一項第一号の金額から同項第二号の金額を差"
+        },
+        {
+          "law": "企業再建整備法施行規則",
+          "law_id": "321M30000F50001",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "7",
+          "para_src": 1,
+          "dst_key": "29_6",
+          "para": 3,
+          "item": 0,
+          "ext": null,
+          "unit_type": "Subitem1",
+          "structural_path": "条7/項1/号3/枝1-5",
+          "unresolvable": false,
+          "ctx": "名及び選任又は解任を必要とする事由並びに同条第三項の規定によ"
+        },
+        {
+          "law": "企業再建整備法施行規則",
+          "law_id": "321M30000F50001",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "7",
+          "para_src": 1,
+          "dst_key": "34_4",
+          "para": 4,
+          "item": 0,
+          "ext": null,
+          "unit_type": "Subitem1",
+          "structural_path": "条7/項1/号7/枝1-8",
+          "unresolvable": false,
+          "ctx": "一項の規定により留保する積立金の金額及び同条第四項の規定によ"
+        },
+        {
+          "law": "企業再建整備法施行規則",
+          "law_id": "321M30000F50001",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "7",
+          "para_src": 1,
+          "dst_key": "34_4",
+          "para": 4,
+          "item": 0,
+          "ext": null,
+          "unit_type": "Subitem1",
+          "structural_path": "条7/項1/号72/枝1-9",
+          "unresolvable": false,
+          "ctx": "一項の規定により留保する積立金の金額及び同条第四項の規定によ"
+        },
+        {
+          "law": "企業再建整備法施行規則",
+          "law_id": "321M30000F50001",
+          "kind": "relative-dangling",
+          "type": "同条",
+          "src_key": "7",
+          "para_src": 1,
+          "dst_key": "30",
+          "para": 1,
+          "item": 2,
+          "ext": null,
+          "unit_type": "Subitem1",
+          "structural_path": "条7/項1/号15/枝1-1",
+          "unresolvable": false,
+          "ctx": "令第三十条の規定により減少する資本の額（同条第一項第二号の額を除く"
+        }
+      ]
+    },
+    {
+      "category": "unresolvable-quoted-reading",
+      "count": 70,
+      "by_kind": {
+        "external-bad": 36,
+        "relative-dangling": 34
+      },
+      "by_type": {
+        "次条": 13,
+        "前条": 33,
+        "前項": 24
+      },
+      "by_level": {
+        "article": 70
+      },
+      "by_unit_type": {
+        "ParagraphSentence": 68,
+        "Item": 2
+      },
+      "top_laws": [
+        [
+          "特定障害者に対する特別障害給付金の支給に関する法律施行令",
+          6
+        ],
+        [
+          "公的年金制度の健全性及び信頼性の確保のための厚生年金保険法等の一部を改正する法律の施行に伴う経過措置に関する政令",
+          5
+        ],
+        [
+          "租税特別措置法施行令",
+          4
+        ],
+        [
+          "輸入品に対する内国消費税の徴収等に関する法律",
+          3
+        ],
+        [
+          "自動車損害賠償保障法第二十八条の三第一項に規定する準備金の積立て等に関する命令",
+          3
+        ],
+        [
+          "日本道路公団等の民営化に伴う経過措置及び関係政令の整備等に関する政令",
+          3
+        ],
+        [
+          "被用者年金制度の一元化等を図るための厚生年金保険法等の一部を改正する法律の施行に伴う経過措置に関する省令",
+          3
+        ],
+        [
+          "地方自治法施行令",
+          2
+        ],
+        [
+          "合名会社等再建整備令",
+          2
+        ],
+        [
+          "私立学校教職員共済法施行規則",
+          2
+        ]
+      ],
+      "top_external_targets": [
+        [
+          "学校教育法",
+          6
+        ],
+        [
+          "非訟事件手続法",
+          4
+        ],
+        [
+          "確定給付企業年金法",
+          4
+        ],
+        [
+          "国税通則法",
+          3
+        ],
+        [
+          "障害者の日常生活及び社会生活を総合的に支援するための法律施行令",
+          2
+        ],
+        [
+          "国際連合大学本部に関する国際連合と日本国との間の協定の実施に伴う特別措置法",
+          2
+        ],
+        [
+          "日本道路公団等民営化関係法施行法",
+          2
+        ],
+        [
+          "特定非営利活動促進法",
+          2
+        ],
+        [
+          "関税法",
+          1
+        ],
+        [
+          "保険法",
+          1
+        ]
+      ],
+      "samples": [
+        {
+          "law": "地方自治法施行令",
+          "law_id": "322CO0000000016",
+          "kind": "external-bad",
+          "type": "次条",
+          "src_key": "174_32",
+          "para_src": 3,
+          "dst_key": "0",
+          "para": 5,
+          "item": 0,
+          "ext": "障害者の日常生活及び社会生活を総合的に支援するための法律施行令",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条174_32/項3",
+          "unresolvable": true,
+          "ctx": "臣又は都道府県知事」と、「以下この項及び次条第五項」とあるの"
+        },
+        {
+          "law": "地方自治法施行令",
+          "law_id": "322CO0000000016",
+          "kind": "external-bad",
+          "type": "次条",
+          "src_key": "174_32",
+          "para_src": 3,
+          "dst_key": "0",
+          "para": 5,
+          "item": 0,
+          "ext": "障害者の日常生活及び社会生活を総合的に支援するための法律施行令",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条174_32/項3",
+          "unresolvable": true,
+          "ctx": "「以下この項及び次条第五項」とあるのは「次条第五項」と、「「"
+        },
+        {
+          "law": "合名会社等再建整備令",
+          "law_id": "322CO0000000075",
+          "kind": "relative-dangling",
+          "type": "前条",
+          "src_key": "2",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条2/項1",
+          "unresolvable": true,
+          "ctx": "再建整備令第四条第一項」と、法第九条中「前条」とあるの"
+        },
+        {
+          "law": "合名会社等再建整備令",
+          "law_id": "322CO0000000075",
+          "kind": "relative-dangling",
+          "type": "前条",
+          "src_key": "2",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条2/項1",
+          "unresolvable": true,
+          "ctx": "一項」と、法第九条中「前条」とあるのは「前条又は合名会"
+        },
+        {
+          "law": "文化財保護法",
+          "law_id": "325AC0100000214",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "133",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条133/項1",
+          "unresolvable": true,
+          "ctx": "項の規定を準用する」とあるのは「抹消は、前項の規定によ"
+        },
+        {
+          "law": "ドイツ財産管理令",
+          "law_id": "325CO0000000252",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "16_12",
+          "para_src": 2,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条16_12/項2",
+          "unresolvable": true,
+          "ctx": "同条第二項に規定するその添附書類」又は「前項の清算計画"
+        },
+        {
+          "law": "朝鮮総督府交通局共済組合の本邦内にある財産の整理に関する政令",
+          "law_id": "326CO0000000040",
+          "kind": "relative-dangling",
+          "type": "前条",
+          "src_key": "14",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "Item",
+          "structural_path": "条14/項1/号4",
+          "unresolvable": true,
+          "ctx": "第十八条第一項中「前条」とあるの"
+        },
+        {
+          "law": "船舶職員及び小型船舶操縦者法施行規則",
+          "law_id": "326M50000800091",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "90",
+          "para_src": 2,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条90/項2",
+          "unresolvable": true,
+          "ctx": "この場合において、同条中「前項」とあるの"
+        },
+        {
+          "law": "私立学校教職員共済法施行規則",
+          "law_id": "328M50000080028",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "7",
+          "para_src": 13,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条7/項13",
+          "unresolvable": true,
+          "ctx": "あるのは「記載事項に変更があつた」と、「前項の資格喪失"
+        },
+        {
+          "law": "私立学校教職員共済法施行規則",
+          "law_id": "328M50000080028",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "7",
+          "para_src": 13,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条7/項13",
+          "unresolvable": true,
+          "ctx": "項第一号に該当するに至つた」とあるのは「前項の資格喪失"
+        },
+        {
+          "law": "自衛隊法",
+          "law_id": "329AC0000000165",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "115_8",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条115_8/項1",
+          "unresolvable": true,
+          "ctx": "中「とあるのは「港湾管理者と協議し」と、前項中「許可を"
+        },
+        {
+          "law": "自衛隊法",
+          "law_id": "329AC0000000165",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "115_25",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条115_25/項1",
+          "unresolvable": true,
+          "ctx": "のは「国土交通大臣と協議しなければ」と、前項中「許可を"
+        }
+      ]
+    },
+    {
+      "category": "unresolvable-no-prior-in-source",
+      "count": 14,
+      "by_kind": {
+        "relative-dangling": 12,
+        "external-bad": 2
+      },
+      "by_type": {
+        "前項": 10,
+        "前条": 4
+      },
+      "by_level": {
+        "article": 14
+      },
+      "by_unit_type": {
+        "List": 2,
+        "Item": 3,
+        "ParagraphSentence": 9
+      },
+      "top_laws": [
+        [
+          "昭和二十年一復省令第二号（死亡等ニ関スル諸手続ヲ完了セル軍人及軍属中生還セル者ノアリタル場合ニ於ケル届出ニ関スル件）",
+          2
+        ],
+        [
+          "平成六年度における財政運営のための国債整理基金に充てるべき資金の繰入れの特例等に関する法律等の規定による労働保険特別会計法第二十条の規定等の技術的読替えに関する政令",
+          2
+        ],
+        [
+          "被用者年金制度の一元化等を図るための厚生年金保険法等の一部を改正する法律の施行に伴う経過措置に関する省令",
+          2
+        ],
+        [
+          "働き方改革を推進するための関係法律の整備に関する法律の一部の施行に伴う経過措置に関する政令",
+          2
+        ],
+        [
+          "昭和二十二年大蔵省令第四十六号（社寺等に無償で貸し付けてある国有財産の処分に関する法律施行規則）",
+          1
+        ],
+        [
+          "昭和二十二年総理庁・大蔵省・外務省・商工省・運輸省・農林省・厚生省・司法省令第三号（閉鎖機関の未払込株金等の払込に関する命令）",
+          1
+        ],
+        [
+          "文化財保護法",
+          1
+        ],
+        [
+          "人口が急増している地域の指定に関する細目を定める省令",
+          1
+        ],
+        [
+          "経済産業省関係構造改革特別区域法第二条第三項に規定する省令の特例に関する措置及びその適用を受ける特定事業を定める省令",
+          1
+        ],
+        [
+          "人事院規則九―一四六（令和元年改正法附則第三条の規定による住居手当）",
+          1
+        ]
+      ],
+      "top_external_targets": [
+        [
+          "港湾労働法",
+          2
+        ]
+      ],
+      "samples": [
+        {
+          "law": "昭和二十年一復省令第二号（死亡等ニ関スル諸手続ヲ完了セル軍人及軍属中生還セル者ノアリタル場合ニ於ケル届出ニ関スル件）",
+          "law_id": "320M30002000002",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "3",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "List",
+          "structural_path": "条3/項1/号1/リスト",
+          "unresolvable": true,
+          "ctx": "前項ニ依リ処理"
+        },
+        {
+          "law": "昭和二十年一復省令第二号（死亡等ニ関スル諸手続ヲ完了セル軍人及軍属中生還セル者ノアリタル場合ニ於ケル届出ニ関スル件）",
+          "law_id": "320M30002000002",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "3",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "List",
+          "structural_path": "条3/項1/号2/リスト",
+          "unresolvable": true,
+          "ctx": "前項ノ者ノ取扱"
+        },
+        {
+          "law": "昭和二十二年大蔵省令第四十六号（社寺等に無償で貸し付けてある国有財産の処分に関する法律施行規則）",
+          "law_id": "322M30000040046",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "3",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "Item",
+          "structural_path": "条3/項1/号2",
+          "unresolvable": true,
+          "ctx": "前項の代金額の"
+        },
+        {
+          "law": "昭和二十二年総理庁・大蔵省・外務省・商工省・運輸省・農林省・厚生省・司法省令第三号（閉鎖機関の未払込株金等の払込に関する命令）",
+          "law_id": "322M40010B72003",
+          "kind": "relative-dangling",
+          "type": "前条",
+          "src_key": "2",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条2/項1",
+          "unresolvable": true,
+          "ctx": "七条第一項の規定により報告があつた株式が前条各号に掲げ"
+        },
+        {
+          "law": "文化財保護法",
+          "law_id": "325AC0100000214",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "133",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条133/項1",
+          "unresolvable": true,
+          "ctx": "所有者又は権原に基づく占有者に対しては、前項の規定によ"
+        },
+        {
+          "law": "人口が急増している地域の指定に関する細目を定める省令",
+          "law_id": "349M50000008014",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "2",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条2/項1",
+          "unresolvable": true,
+          "ctx": "された市町村について施行令附則第二項及び前項に規定する"
+        },
+        {
+          "law": "平成六年度における財政運営のための国債整理基金に充てるべき資金の繰入れの特例等に関する法律等の規定による労働保険特別会計法第二十条の規定等の技術的読替えに関する政令",
+          "law_id": "406CO0000000191",
+          "kind": "relative-dangling",
+          "type": "前条",
+          "src_key": "1",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 1,
+          "item": 0,
+          "ext": null,
+          "unit_type": "Item",
+          "structural_path": "条1/項1/号2",
+          "unresolvable": true,
+          "ctx": "受け入れるべき金額平成十年度以降において前条第一項の規定によ"
+        },
+        {
+          "law": "平成六年度における財政運営のための国債整理基金に充てるべき資金の繰入れの特例等に関する法律等の規定による労働保険特別会計法第二十条の規定等の技術的読替えに関する政令",
+          "law_id": "406CO0000000191",
+          "kind": "relative-dangling",
+          "type": "前条",
+          "src_key": "1",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 1,
+          "item": 0,
+          "ext": null,
+          "unit_type": "Item",
+          "structural_path": "条1/項1/号2",
+          "unresolvable": true,
+          "ctx": "受け入れるべき金額平成十年度以降において前条第一項又は平成六"
+        },
+        {
+          "law": "経済産業省関係構造改革特別区域法第二条第三項に規定する省令の特例に関する措置及びその適用を受ける特定事業を定める省令",
+          "law_id": "415M60000400039",
+          "kind": "relative-dangling",
+          "type": "前条",
+          "src_key": "3",
+          "para_src": 2,
+          "dst_key": "0",
+          "para": 2,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条3/項2",
+          "unresolvable": true,
+          "ctx": "前条第二項の規定は、"
+        },
+        {
+          "law": "被用者年金制度の一元化等を図るための厚生年金保険法等の一部を改正する法律の施行に伴う経過措置に関する省令",
+          "law_id": "427M60000100135",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "11",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条11/項1",
+          "unresolvable": true,
+          "ctx": "年経過措置政令第五十一条第二項（同項の表前項の規定によ"
+        },
+        {
+          "law": "被用者年金制度の一元化等を図るための厚生年金保険法等の一部を改正する法律の施行に伴う経過措置に関する省令",
+          "law_id": "427M60000100135",
+          "kind": "relative-dangling",
+          "type": "前項",
+          "src_key": "11",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条11/項1",
+          "unresolvable": true,
+          "ctx": "合を含む。）、第五十五条第二項（同項の表前項の規定によ"
+        },
+        {
+          "law": "働き方改革を推進するための関係法律の整備に関する法律の一部の施行に伴う経過措置に関する政令",
+          "law_id": "430CO0000000251",
+          "kind": "external-bad",
+          "type": "前項",
+          "src_key": "5",
+          "para_src": 2,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": "港湾労働法",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条5/項2",
+          "unresolvable": true,
+          "ctx": "第四十条の六第一項第三号第三十五条第二項前項前項又は働"
+        }
+      ]
+    },
+    {
+      "category": "unresolvable-next-boundary",
+      "count": 10,
+      "by_kind": {
+        "relative-dangling": 6,
+        "external-bad": 4
+      },
+      "by_type": {
+        "次条": 10
+      },
+      "by_level": {
+        "article": 10
+      },
+      "by_unit_type": {
+        "ParagraphSentence": 10
+      },
+      "top_laws": [
+        [
+          "外国居住者等の所得に対する相互主義による所得税等の非課税等に関する法律施行令",
+          2
+        ],
+        [
+          "地方自治法施行令",
+          1
+        ],
+        [
+          "医薬品、医療機器等の品質、有効性及び安全性の確保等に関する法律施行令",
+          1
+        ],
+        [
+          "確定拠出年金法施行令",
+          1
+        ],
+        [
+          "平成十六年度、平成十七年度、平成十九年度及び平成二十年度の国民年金制度及び厚生年金保険制度並びに国家公務員共済組合制度の改正に伴う厚生労働省関係法令に関する経過措置に関する政令",
+          1
+        ],
+        [
+          "中小企業による地域産業資源を活用した事業活動の促進に関する法律",
+          1
+        ],
+        [
+          "東日本大震災の被災者等に係る国税関係法律の臨時特例に関する法律",
+          1
+        ],
+        [
+          "緑の気候基金への拠出及びこれに伴う措置に関する法律",
+          1
+        ],
+        [
+          "企業価値担保権に関する信託業務に関する内閣府令",
+          1
+        ]
+      ],
+      "top_external_targets": [
+        [
+          "外国居住者等の所得に対する相互主義による所得税等の非課税等に関する法律",
+          2
+        ],
+        [
+          "確定拠出年金法",
+          1
+        ],
+        [
+          "租税特別措置法",
+          1
+        ]
+      ],
+      "samples": [
+        {
+          "law": "地方自治法施行令",
+          "law_id": "322CO0000000016",
+          "kind": "relative-dangling",
+          "type": "次条",
+          "src_key": "174_35",
+          "para_src": 3,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条174_35/項3",
+          "unresolvable": true,
+          "ctx": "四第一項に規定する医療計画（以下この条、次条及び第七条"
+        },
+        {
+          "law": "医薬品、医療機器等の品質、有効性及び安全性の確保等に関する法律施行令",
+          "law_id": "336CO0000000011",
+          "kind": "relative-dangling",
+          "type": "次条",
+          "src_key": "83",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条83/項1",
+          "unresolvable": true,
+          "ctx": "区域にある場合においては、市長又は区長。次条から第二条"
+        },
+        {
+          "law": "外国居住者等の所得に対する相互主義による所得税等の非課税等に関する法律施行令",
+          "law_id": "337CO0000000227",
+          "kind": "external-bad",
+          "type": "次条",
+          "src_key": "28",
+          "para_src": 3,
+          "dst_key": "0",
+          "para": 1,
+          "item": 0,
+          "ext": "外国居住者等の所得に対する相互主義による所得税等の非課税等に関する法律",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条28/項3",
+          "unresolvable": true,
+          "ctx": "第十七条に規定する特別過誤納金等をいう。次条第一項において同"
+        },
+        {
+          "law": "外国居住者等の所得に対する相互主義による所得税等の非課税等に関する法律施行令",
+          "law_id": "337CO0000000227",
+          "kind": "external-bad",
+          "type": "次条",
+          "src_key": "28",
+          "para_src": 8,
+          "dst_key": "0",
+          "para": 1,
+          "item": 0,
+          "ext": "外国居住者等の所得に対する相互主義による所得税等の非課税等に関する法律",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条28/項8",
+          "unresolvable": true,
+          "ctx": "第十七条に規定する特別過誤納金等をいう。次条第一項において同"
+        },
+        {
+          "law": "確定拠出年金法施行令",
+          "law_id": "413CO0000000248",
+          "kind": "external-bad",
+          "type": "次条",
+          "src_key": "44",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": "確定拠出年金法",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条44/項1",
+          "unresolvable": true,
+          "ctx": "金法の規定により連合会が行うものを除く。次条において同"
+        },
+        {
+          "law": "平成十六年度、平成十七年度、平成十九年度及び平成二十年度の国民年金制度及び厚生年金保険制度並びに国家公務員共済組合制度の改正に伴う厚生労働省関係法令に関する経過措置に関する政令",
+          "law_id": "416CO0000000298",
+          "kind": "relative-dangling",
+          "type": "次条",
+          "src_key": "19_2",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 1,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条19_2/項1",
+          "unresolvable": true,
+          "ctx": "する政令（平成十六年政令第二百九十七号。次条第一項及び第百二"
+        },
+        {
+          "law": "中小企業による地域産業資源を活用した事業活動の促進に関する法律",
+          "law_id": "419AC0000000039",
+          "kind": "relative-dangling",
+          "type": "次条",
+          "src_key": "15",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 2,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条15/項1",
+          "unresolvable": true,
+          "ctx": "に掲げる事業を行う市町村（特別区を含む。次条第二項において同"
+        },
+        {
+          "law": "東日本大震災の被災者等に係る国税関係法律の臨時特例に関する法律",
+          "law_id": "423AC0000000029",
+          "kind": "external-bad",
+          "type": "次条",
+          "src_key": "13",
+          "para_src": 2,
+          "dst_key": "0",
+          "para": 1,
+          "item": 0,
+          "ext": "租税特別措置法",
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条13/項2",
+          "unresolvable": true,
+          "ctx": "六項、第十項、第十三項及び第十六項並びに次条第一項において同"
+        },
+        {
+          "law": "緑の気候基金への拠出及びこれに伴う措置に関する法律",
+          "law_id": "427AC0000000024",
+          "kind": "relative-dangling",
+          "type": "次条",
+          "src_key": "3",
+          "para_src": 3,
+          "dst_key": "0",
+          "para": 0,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条3/項3",
+          "unresolvable": true,
+          "ctx": "号）第一条に規定する緑の気候基金をいう。次条において同"
+        },
+        {
+          "law": "企業価値担保権に関する信託業務に関する内閣府令",
+          "law_id": "507M60000002067",
+          "kind": "relative-dangling",
+          "type": "次条",
+          "src_key": "23",
+          "para_src": 1,
+          "dst_key": "0",
+          "para": 2,
+          "item": 0,
+          "ext": null,
+          "unit_type": "ParagraphSentence",
+          "structural_path": "条23/項1",
+          "unresolvable": true,
+          "ctx": "第一項第二号に規定する業務規程等をいう。次条第二項において同"
+        }
+      ]
+    }
+  ],
+  "category_type_level": [
+    {
+      "category": "unresolvable-table-or-column",
+      "type": "前項",
+      "level": "article",
+      "count": 1271
+    },
+    {
+      "category": "resolved-table-or-column-target-missing",
+      "type": "同条",
+      "level": "article",
+      "count": 738
+    },
+    {
+      "category": "resolved-quoted-reading-target-missing",
+      "type": "同条",
+      "level": "paragraph",
+      "count": 631
+    },
+    {
+      "category": "resolved-quoted-reading-target-missing",
+      "type": "同条",
+      "level": "article",
+      "count": 503
+    },
+    {
+      "category": "resolved-quoted-reading-target-missing",
+      "type": "同項",
+      "level": "item",
+      "count": 477
+    },
+    {
+      "category": "resolved-table-or-column-target-missing",
+      "type": "同項",
+      "level": "article",
+      "count": 443
+    },
+    {
+      "category": "resolved-table-or-column-target-missing",
+      "type": "前条",
+      "level": "paragraph",
+      "count": 402
+    },
+    {
+      "category": "resolved-internal-plain-target-missing",
+      "type": "同条",
+      "level": "article",
+      "count": 320
+    },
+    {
+      "category": "resolved-table-or-column-target-missing",
+      "type": "同条",
+      "level": "paragraph",
+      "count": 284
+    },
+    {
+      "category": "resolved-quoted-reading-target-missing",
+      "type": "同項",
+      "level": "paragraph",
+      "count": 274
+    },
+    {
+      "category": "resolved-quoted-reading-target-missing",
+      "type": "同条",
+      "level": "item",
+      "count": 267
+    },
+    {
+      "category": "resolved-external-plain-target-missing",
+      "type": "同条",
+      "level": "paragraph",
+      "count": 213
+    },
+    {
+      "category": "resolved-item-context-target-missing",
+      "type": "同条",
+      "level": "article",
+      "count": 207
+    },
+    {
+      "category": "resolved-table-or-column-target-missing",
+      "type": "同項",
+      "level": "paragraph",
+      "count": 193
+    },
+    {
+      "category": "resolved-quoted-reading-target-missing",
+      "type": "同項",
+      "level": "article",
+      "count": 190
+    },
+    {
+      "category": "resolved-external-plain-target-missing",
+      "type": "同条",
+      "level": "article",
+      "count": 186
+    },
+    {
+      "category": "resolved-internal-plain-target-missing",
+      "type": "同項",
+      "level": "paragraph",
+      "count": 173
+    },
+    {
+      "category": "resolved-internal-plain-target-missing",
+      "type": "同条",
+      "level": "paragraph",
+      "count": 169
+    },
+    {
+      "category": "resolved-internal-plain-target-missing",
+      "type": "同項",
+      "level": "item",
+      "count": 167
+    },
+    {
+      "category": "resolved-external-plain-target-missing",
+      "type": "同項",
+      "level": "article",
+      "count": 151
+    },
+    {
+      "category": "resolved-table-or-column-target-missing",
+      "type": "同項",
+      "level": "item",
+      "count": 144
+    },
+    {
+      "category": "resolved-internal-plain-target-missing",
+      "type": "同項",
+      "level": "article",
+      "count": 140
+    },
+    {
+      "category": "resolved-item-context-target-missing",
+      "type": "同条",
+      "level": "paragraph",
+      "count": 138
+    },
+    {
+      "category": "resolved-table-or-column-target-missing",
+      "type": "次条",
+      "level": "paragraph",
+      "count": 133
+    },
+    {
+      "category": "resolved-item-context-target-missing",
+      "type": "同項",
+      "level": "paragraph",
+      "count": 124
+    },
+    {
+      "category": "resolved-item-context-target-missing",
+      "type": "同項",
+      "level": "item",
+      "count": 110
+    },
+    {
+      "category": "resolved-external-plain-target-missing",
+      "type": "同項",
+      "level": "item",
+      "count": 109
+    },
+    {
+      "category": "resolved-table-or-column-target-missing",
+      "type": "前条",
+      "level": "item",
+      "count": 91
+    },
+    {
+      "category": "resolved-item-context-target-missing",
+      "type": "同項",
+      "level": "article",
+      "count": 83
+    },
+    {
+      "category": "resolved-table-or-column-target-missing",
+      "type": "同条",
+      "level": "item",
+      "count": 81
+    },
+    {
+      "category": "resolved-external-plain-target-missing",
+      "type": "同条",
+      "level": "item",
+      "count": 68
+    },
+    {
+      "category": "resolved-external-plain-target-missing",
+      "type": "同項",
+      "level": "paragraph",
+      "count": 59
+    },
+    {
+      "category": "resolved-internal-plain-target-missing",
+      "type": "同条",
+      "level": "item",
+      "count": 58
+    },
+    {
+      "category": "resolved-table-or-column-target-missing",
+      "type": "次条",
+      "level": "item",
+      "count": 52
+    },
+    {
+      "category": "resolved-table-or-column-target-missing",
+      "type": "前項",
+      "level": "item",
+      "count": 50
+    },
+    {
+      "category": "resolved-item-context-target-missing",
+      "type": "同条",
+      "level": "item",
+      "count": 46
+    },
+    {
+      "category": "unresolvable-table-or-column",
+      "type": "次条",
+      "level": "article",
+      "count": 35
+    },
+    {
+      "category": "unresolvable-quoted-reading",
+      "type": "前条",
+      "level": "article",
+      "count": 33
+    },
+    {
+      "category": "resolved-quoted-reading-target-missing",
+      "type": "前条",
+      "level": "paragraph",
+      "count": 32
+    },
+    {
+      "category": "resolved-quoted-reading-target-missing",
+      "type": "前条",
+      "level": "item",
+      "count": 30
+    },
+    {
+      "category": "resolved-quoted-reading-target-missing",
+      "type": "前項",
+      "level": "article",
+      "count": 30
+    },
+    {
+      "category": "unresolvable-quoted-reading",
+      "type": "前項",
+      "level": "article",
+      "count": 24
+    },
+    {
+      "category": "unresolvable-table-or-column",
+      "type": "前条",
+      "level": "article",
+      "count": 21
+    },
+    {
+      "category": "resolved-quoted-reading-target-missing",
+      "type": "前項",
+      "level": "paragraph",
+      "count": 17
+    },
+    {
+      "category": "resolved-internal-plain-target-missing",
+      "type": "前項",
+      "level": "item",
+      "count": 15
+    },
+    {
+      "category": "unresolvable-quoted-reading",
+      "type": "次条",
+      "level": "article",
+      "count": 13
+    },
+    {
+      "category": "resolved-quoted-reading-target-missing",
+      "type": "次条",
+      "level": "item",
+      "count": 10
+    },
+    {
+      "category": "unresolvable-next-boundary",
+      "type": "次条",
+      "level": "article",
+      "count": 10
+    },
+    {
+      "category": "unresolvable-no-prior-in-source",
+      "type": "前項",
+      "level": "article",
+      "count": 10
+    },
+    {
+      "category": "resolved-quoted-reading-target-missing",
+      "type": "前項",
+      "level": "item",
+      "count": 9
+    },
+    {
+      "category": "resolved-internal-plain-target-missing",
+      "type": "前条",
+      "level": "paragraph",
+      "count": 7
+    },
+    {
+      "category": "resolved-internal-plain-target-missing",
+      "type": "前条",
+      "level": "item",
+      "count": 6
+    },
+    {
+      "category": "resolved-internal-plain-target-missing",
+      "type": "前項",
+      "level": "article",
+      "count": 6
+    },
+    {
+      "category": "resolved-internal-plain-target-missing",
+      "type": "次条",
+      "level": "paragraph",
+      "count": 6
+    },
+    {
+      "category": "resolved-quoted-reading-target-missing",
+      "type": "次条",
+      "level": "paragraph",
+      "count": 6
+    },
+    {
+      "category": "resolved-item-context-target-missing",
+      "type": "前項",
+      "level": "item",
+      "count": 5
+    },
+    {
+      "category": "resolved-external-plain-target-missing",
+      "type": "次条",
+      "level": "item",
+      "count": 4
+    },
+    {
+      "category": "resolved-item-context-target-missing",
+      "type": "次条",
+      "level": "item",
+      "count": 4
+    },
+    {
+      "category": "unresolvable-no-prior-in-source",
+      "type": "前条",
+      "level": "article",
+      "count": 4
+    },
+    {
+      "category": "resolved-external-plain-target-missing",
+      "type": "前項",
+      "level": "article",
+      "count": 3
+    },
+    {
+      "category": "resolved-external-plain-target-missing",
+      "type": "前条",
+      "level": "paragraph",
+      "count": 2
+    },
+    {
+      "category": "resolved-external-plain-target-missing",
+      "type": "前項",
+      "level": "paragraph",
+      "count": 2
+    },
+    {
+      "category": "resolved-item-context-target-missing",
+      "type": "前条",
+      "level": "item",
+      "count": 2
+    },
+    {
+      "category": "resolved-item-context-target-missing",
+      "type": "前条",
+      "level": "paragraph",
+      "count": 2
+    },
+    {
+      "category": "resolved-item-context-target-missing",
+      "type": "前項",
+      "level": "paragraph",
+      "count": 2
+    },
+    {
+      "category": "resolved-item-context-target-missing",
+      "type": "次条",
+      "level": "paragraph",
+      "count": 1
+    },
+    {
+      "category": "resolved-table-or-column-target-missing",
+      "type": "前項",
+      "level": "paragraph",
+      "count": 1
+    }
+  ]
+}

@@ -382,7 +382,22 @@ def _has_law_name_prefix(sentence: str, start: int) -> bool:
     読替表の列スコープは bare reference にだけ伝播し、`この法律第…` や
     `○○規則第…` のような名前つき参照を列の基準法令へ移さないために使う。
     """
-    prefix = sentence[max(0, start - 160):start]
+    prefix = sentence[max(0, start - 160):start].rstrip()
+    while prefix.endswith("）"):
+        depth = 0
+        open_index = -1
+        for index in range(len(prefix) - 1, -1, -1):
+            char = prefix[index]
+            if char == "）":
+                depth += 1
+            elif char == "（":
+                depth -= 1
+                if depth == 0:
+                    open_index = index
+                    break
+        if open_index < 0:
+            break
+        prefix = prefix[:open_index].rstrip()
     return bool(re.search(r"(?:法律|法|令|規則|命令|条例|憲法)[\s　]*$", prefix))
 
 
@@ -549,6 +564,8 @@ def extract_sentence(
     alias_map: Optional[Dict[str, str]] = None,
     unit: Optional[ExtractionUnit] = None,
     structural_scope: Optional[Dict[str, object]] = None,
+    inherited_ext: Optional[str] = None,
+    inherited_scope_source: str = "",
 ) -> Tuple[List[Dict[str, object]], List[Dict[str, object]], List[Dict[str, object]], Dict[str, object]]:
     """1文から明示参照・外部参照・相対参照を抽出する。
 
@@ -564,6 +581,18 @@ def extract_sentence(
     # ordered keys は呼び出し側で 1 回だけ正規化する。文ごとに全外部法令の
     # key を再構成すると、外部法令数×文数の二重ループになり非常に遅い。
     scopes = _external_scopes(sentence, known_external_names, alias_map)
+    quote_spans: List[Tuple[int, int]] = []
+    q_start: Optional[int] = None
+    for idx, ch in enumerate(sentence):
+        if ch == "「" and q_start is None:
+            q_start = idx
+        elif ch == "」" and q_start is not None:
+            quote_spans.append((q_start, idx))
+            q_start = None
+
+    def _position_in_quote(pos: int) -> bool:
+        return any(start <= pos <= end for start, end in quote_spans)
+
     # 「同法」「同令」は、同じ条の中で直前に名前が出た法令を指す。
     # 直前の名前が無いときは、定義済みの「法」「令」略称を既定の先行詞にする。
     if alias_last is not None:
@@ -581,7 +610,8 @@ def extract_sentence(
                 resolved_scopes.append((pos, str(target) if target else name))
             else:
                 resolved_scopes.append((pos, name))
-                current_last = name
+                if not _position_in_quote(pos):
+                    current_last = name
         if current_last is not None:
             alias_last["last"] = current_last
         scopes = resolved_scopes
@@ -687,20 +717,11 @@ def extract_sentence(
         else:
             active_versioned = None
 
-    # 「」の引用範囲。引用文中の相対参照は引用直前の言及が基準になる。
-    quote_spans: List[Tuple[int, int]] = []
-    q_start: Optional[int] = None
-    for idx, ch in enumerate(sentence):
-        if ch == "「" and q_start is None:
-            q_start = idx
-        elif ch == "」" and q_start is not None:
-            quote_spans.append((q_start, idx))
-            q_start = None
-
     def _in_quote(pos: int) -> bool:
-        return any(s <= pos <= e for s, e in quote_spans)
+        return _position_in_quote(pos)
 
     quote_frame: Optional[Dict[str, object]] = None
+    quote_state: Optional[Dict[str, object]] = None
     was_in_quote = False
     src_key = article.key
 
@@ -716,6 +737,14 @@ def extract_sentence(
                 external_name = active_scope[1]
             else:
                 active_scope = None
+        if (
+            not external_name
+            and inherited_ext
+            and not record.get("law_name_prefix")
+        ):
+            external_name = inherited_ext
+            if inherited_scope_source:
+                record["scope_source"] = inherited_scope_source
         if not external_name and structural_scope and structural_scope.get("mode") == "after_preparation":
             token_position = sentence.rfind("準用する", 0, position)
             if token_position >= 0:
@@ -724,35 +753,50 @@ def extract_sentence(
                     record["scope_source"] = "reading_table_replacement_after_junyo"
         return external_name
 
+    def _reference_state_update(
+        base_state: Dict[str, object],
+        record: Dict[str, object],
+        external_name: Optional[str],
+    ) -> Dict[str, object]:
+        dst_key = _record_article_key(record, "dst")
+        dst_namespace = str(record.get("dst_namespace") or "main")
+        suppl_qualifier = str(record.get("suppl_qualifier") or "")
+        updated = {**base_state,
+                   "key": dst_key,
+                   "ext": external_name, "article_set": True,
+                   "namespace": dst_namespace,
+                   "suppl_qualifier": suppl_qualifier}
+        if int(record["para"]) > 0:
+            updated = {**updated,
+                       "pair_key": dst_key,
+                       "pair_ext": external_name,
+                       "pair_para": int(record["para"]), "pair_set": True,
+                       "pair_namespace": dst_namespace,
+                       "pair_suppl_qualifier": suppl_qualifier}
+        return updated
+
     def _store_explicit(record: Dict[str, object], external_name: Optional[str], in_q: bool) -> None:
-        nonlocal state
+        nonlocal state, quote_state
         if external_name:
             record["ext"] = external_name
             external_refs.append(record)
         else:
             internal_refs.append(record)
-        if not in_q:
-            # 引用文中の言及は引用される側の法の言葉なので、先行詞にしない
-            dst_key = _record_article_key(record, "dst")
-            dst_namespace = str(record.get("dst_namespace") or "main")
-            suppl_qualifier = str(record.get("suppl_qualifier") or "")
-            state = {**state,
-                     "key": dst_key,
-                     "ext": external_name, "article_set": True,
-                     "namespace": dst_namespace,
-                     "suppl_qualifier": suppl_qualifier}
-            if int(record["para"]) > 0:
-                state = {**state,
-                         "pair_key": dst_key,
-                         "pair_ext": external_name,
-                         "pair_para": int(record["para"]), "pair_set": True,
-                         "pair_namespace": dst_namespace,
-                         "pair_suppl_qualifier": suppl_qualifier}
+        if in_q:
+            # 引用文の内部では、引用された条文どうしの照応関係を追う。
+            # ただし引用を抜けた後の引用元側 state には反映しない。
+            if quote_state is not None:
+                quote_state = _reference_state_update(quote_state, record, external_name)
+        else:
+            state = _reference_state_update(state, record, external_name)
 
     for position, _, end, kind, payload in sorted(events, key=lambda item: (item[0], item[1])):
         in_q = _in_quote(position)
         if in_q and not was_in_quote:
             quote_frame = dict(state)  # type: ignore[arg-type]
+            quote_state = dict(state)
+        elif not in_q and was_in_quote:
+            quote_state = None
         was_in_quote = in_q
         if kind == "explicit":
             record = payload  # type: ignore[assignment]
@@ -800,16 +844,40 @@ def extract_sentence(
             prev_end = end
             reference_chain_end = end
         elif kind == "para_mention":
-            if not in_q:
-                # 素の「第X項」は自条のその項を指すものとして pair を自条に置く
-                state = {**state, "pair_key": src_key, "pair_ext": None,
-                         "pair_para": int(payload), "pair_set": True}  # type: ignore[arg-type]
+            # 素の「第X項」は自条のその項を指すものとして pair を自条に置く。
+            # 引用文内では quote-local state だけを更新する。
+            target_state = quote_state if in_q and quote_state is not None else state
+            if in_q:
+                pair_key = target_state.get("key", src_key)
+                pair_ext = target_state.get("ext")
+                pair_namespace = str(target_state.get("namespace") or getattr(article, "kind", "main"))
+                pair_qualifier = str(target_state.get("suppl_qualifier") or "")
+            else:
+                pair_key = src_key
+                pair_ext = None
+                pair_namespace = getattr(article, "kind", "main")
+                pair_qualifier = ""
+            updated_pair_state = {**target_state, "pair_key": pair_key, "pair_ext": pair_ext,
+                                  "pair_para": int(payload), "pair_set": True,
+                                  "pair_namespace": pair_namespace,
+                                  "pair_suppl_qualifier": pair_qualifier}  # type: ignore[arg-type]
+            if in_q and quote_state is not None:
+                quote_state = updated_pair_state
+            elif not in_q:
+                state = updated_pair_state
         elif kind == "relative":
             raw = payload  # type: ignore[assignment]
             _apply_reference_context(raw, position)
-            resolved, state = _resolve_relative(
-                raw, state, src_key, para_num, in_q, quote_frame, own_order, external_orders
+            relative_base_state = quote_state if in_q and quote_state is not None else state
+            resolved, relative_new_state = _resolve_relative(
+                raw, relative_base_state, src_key, para_num, in_q, quote_frame, own_order, external_orders, unit
             )
+            if in_q and quote_state is not None:
+                quote_state = relative_new_state
+            else:
+                state = relative_new_state
+            # 同条/同項を含む relative の internal/external 振り分けはここに一元化する。
+            # ext が付いた relative は internal relative ではなく external reference として検証する。
             if resolved.get("ext"):
                 external_refs.append(resolved)
             else:
@@ -835,7 +903,7 @@ def extract_sentence(
     return internal_refs, external_refs, relative_refs, state
 
 
-def _resolve_relative(raw, state, src_key, src_para, in_quote, quote_frame, own_order, external_orders):
+def _resolve_relative(raw, state, src_key, src_para, in_quote, quote_frame, own_order, external_orders, unit=None):
     """相対参照を解決する。
 
     先行詞の状態は2つに分けて持つ: article 状態 (同条の先行詞。明示参照と
@@ -855,12 +923,18 @@ def _resolve_relative(raw, state, src_key, src_para, in_quote, quote_frame, own_
     dst_suppl_qualifier = ""
     para = 0
     unresolvable = False
+    ambiguous_structural = False
+    missing_target = False
+    ambiguity_reason = ""
     new_state = dict(state)
     if ref_type == "同条":
         if state.get("article_set"):
             dst_key, dst_ext = state["key"], state["ext"]
             dst_namespace = str(state.get("namespace") or src_namespace)
             dst_suppl_qualifier = str(state.get("suppl_qualifier") or "")
+        else:
+            ambiguous_structural = True
+            ambiguity_reason = "no-article-antecedent-in-extraction-unit"
         para = para_spec
         new_state = {**state, "key": dst_key, "ext": dst_ext, "article_set": True,
                      "namespace": dst_namespace, "suppl_qualifier": dst_suppl_qualifier}
@@ -873,11 +947,20 @@ def _resolve_relative(raw, state, src_key, src_para, in_quote, quote_frame, own_
             dst_namespace = str(state.get("pair_namespace") or src_namespace)
             dst_suppl_qualifier = str(state.get("pair_suppl_qualifier") or "")
         else:
-            para = src_para
+            ambiguous_structural = True
+            ambiguity_reason = "no-paragraph-antecedent-in-extraction-unit"
+            para = 0
     elif ref_type == "前項":
+        quote_lacks_paragraph_frame = False
         if in_quote and quote_frame is not None:
             base_key, base_ext = quote_frame["key"], quote_frame["ext"]
-            base_para = quote_frame["pair_para"] if quote_frame.get("pair_set") else src_para
+            if quote_frame.get("pair_set"):
+                base_para = quote_frame["pair_para"]
+            else:
+                # 引用元が条だけでは「前項」の項を一意に決められない。
+                # 引用元法令名は frame に残しつつ、caller の項番号へ fallback しない。
+                base_para = 0
+                quote_lacks_paragraph_frame = True
             base_namespace = str(quote_frame.get("namespace") or src_namespace)
             base_qualifier = str(quote_frame.get("suppl_qualifier") or "")
         else:
@@ -888,11 +971,19 @@ def _resolve_relative(raw, state, src_key, src_para, in_quote, quote_frame, own_
         dst_namespace = base_namespace
         dst_suppl_qualifier = base_qualifier
         para = base_para - 1
-        if para < 1:
-            unresolvable = True
-        if not in_quote:
-            new_state = {**state, "pair_key": dst_key, "pair_ext": dst_ext, "pair_para": para, "pair_set": True,
-                         "pair_namespace": dst_namespace, "pair_suppl_qualifier": dst_suppl_qualifier}
+        if quote_lacks_paragraph_frame:
+            ambiguous_structural = True
+            ambiguity_reason = "quote-frame-has-article-but-no-unique-paragraph"
+            para = 0
+        elif para < 1:
+            unit_type = str(getattr(unit, "unit_type", "") or "") if unit is not None else ""
+            # 先頭項の Item/号・附則片などでは「前項」が parent paragraph を
+            # 指すのか同項内の直前部分を指すのか構造だけでは一意に決まらない。
+            # caller paragraph への不確実な fallback はせず、fault にもしない。
+            ambiguous_structural = True
+            ambiguity_reason = "non-unique-zenko-in-structural-unit"
+        new_state = {**state, "pair_key": dst_key, "pair_ext": dst_ext, "pair_para": para, "pair_set": True,
+                     "pair_namespace": dst_namespace, "pair_suppl_qualifier": dst_suppl_qualifier}
     elif ref_type in ("前条", "次条"):
         delta = -1 if ref_type == "前条" else 1
         if in_quote and quote_frame is not None:
@@ -904,21 +995,29 @@ def _resolve_relative(raw, state, src_key, src_para, in_quote, quote_frame, own_
             base_namespace = src_namespace
             base_qualifier = ""
         order = own_order if base_ext is None else external_orders.get(str(base_ext), [])
-        target = _prev_next(list(order), base_key, delta)
+        ordered_keys = list(order)
+        target = _prev_next(ordered_keys, base_key, delta)
         if target is None:
-            unresolvable = True
+            # 前条/次条の方向自体は一意なので、基準条が ordered keys にあり
+            # 端で隣条が無い場合は「解決不能」ではなく target missing として
+            # 検証する。逆に基準条自体が外部/構造 order に無い場合は、
+            # 引用元や表の frame が不確実なので ambiguous-structural に落とす。
+            if base_key not in ordered_keys:
+                ambiguous_structural = True
+                ambiguity_reason = "no-neighbor-frame-in-extraction-unit"
+            else:
+                missing_target = True
         else:
             dst_key = target
         dst_ext = base_ext
         dst_namespace = base_namespace
         dst_suppl_qualifier = base_qualifier
         para = para_spec
-        if not in_quote:
-            new_state = {**state, "key": dst_key, "ext": dst_ext, "article_set": True,
-                         "namespace": dst_namespace, "suppl_qualifier": dst_suppl_qualifier}
-            if para_spec > 0:
-                new_state.update({"pair_key": dst_key, "pair_ext": dst_ext, "pair_para": para_spec, "pair_set": True,
-                                  "pair_namespace": dst_namespace, "pair_suppl_qualifier": dst_suppl_qualifier})
+        new_state = {**state, "key": dst_key, "ext": dst_ext, "article_set": True,
+                     "namespace": dst_namespace, "suppl_qualifier": dst_suppl_qualifier}
+        if para_spec > 0:
+            new_state.update({"pair_key": dst_key, "pair_ext": dst_ext, "pair_para": para_spec, "pair_set": True,
+                              "pair_namespace": dst_namespace, "pair_suppl_qualifier": dst_suppl_qualifier})
     record = {
         "para_src": raw["para_src"],
         "type": ref_type,
@@ -941,9 +1040,15 @@ def _resolve_relative(raw, state, src_key, src_para, in_quote, quote_frame, own_
         _put_article_key(record, "src", normalize_article_key(raw["src_path"]))
     else:
         _put_article_key(record, "src", normalize_article_key((int(raw["src"]), int(raw.get("src_branch", 0)))))
-    _put_article_key(record, "dst", normalize_article_key(dst_key) if not unresolvable else (0,))
+    unresolved_key = unresolvable or ambiguous_structural or missing_target
+    _put_article_key(record, "dst", normalize_article_key(dst_key) if not unresolved_key else (0,))
     if unresolvable:
         record["unresolvable"] = True
+    if missing_target:
+        record["target_missing"] = True
+    if ambiguous_structural:
+        record["ambiguous_structural"] = True
+        record["ambiguity_reason"] = ambiguity_reason or "ambiguous-structural"
     return record, new_state
 
 
@@ -1043,7 +1148,7 @@ def reading_table_application_law(
             candidates.append((match.start(), target))
 
     positions: List[int] = []
-    for pattern in (r"について準用する", r"を準用する場合"):
+    for pattern in (r"について準用する", r"を準用する場合", r"に準用する", r"と読み替える"):
         positions.extend(match.start() for match in re.finditer(pattern, lead_text))
     for position in positions:
         window_start = max(0, position - 240)
@@ -1051,6 +1156,15 @@ def reading_table_application_law(
         target = _nearest_prior_law(window, len(window), known_names)
         if target:
             candidates.append((position, target))
+        if alias_map:
+            alias_hits: List[Tuple[int, str]] = []
+            for alias, alias_target in alias_map.items():
+                if not alias or alias in {"同法", "同令"}:
+                    continue
+                for alias_match in re.finditer(rf"(?<![一-龥ァ-ヶー]){re.escape(alias)}(?=第)", window):
+                    alias_hits.append((alias_match.start(), alias_target))
+            if alias_hits:
+                candidates.append((position, max(alias_hits, key=lambda item: item[0])[1]))
     if not candidates:
         return None
     return max(candidates, key=lambda item: item[0])[1]
@@ -1128,19 +1242,6 @@ def extract_from_articles(
         alias_last: Dict[str, object] = {"last": None}
         article_label = getattr(article, "raw_num", "") or article_key(article.key)
         for paragraph in article.paragraphs:
-            frame: Dict[str, object] = {
-                "key": article.key,
-                "ext": None,
-                "article_set": False,
-                "pair_key": article.key,
-                "pair_ext": None,
-                "pair_para": paragraph.num,
-                "pair_set": False,
-                "namespace": getattr(article, "kind", "main"),
-                "pair_namespace": getattr(article, "kind", "main"),
-                "suppl_qualifier": "",
-                "pair_suppl_qualifier": "",
-            }
             if structural and getattr(paragraph, "units", None):
                 units = list(paragraph.units)
             else:
@@ -1178,7 +1279,38 @@ def extract_from_articles(
                         if target:
                             header_target_laws[unit.table_index] = target
             table_aliases: Dict[Tuple[int, int, int, int], Dict[str, str]] = {}
+            column_item_states: Dict[Tuple[int, ...], Dict[str, object]] = {}
+
+            def fresh_unit_frame() -> Dict[str, object]:
+                return {
+                    "key": article.key,
+                    "ext": None,
+                    "article_set": False,
+                    "pair_key": article.key,
+                    "pair_ext": None,
+                    "pair_para": paragraph.num,
+                    "pair_set": False,
+                    "namespace": getattr(article, "kind", "main"),
+                    "pair_namespace": getattr(article, "kind", "main"),
+                    "suppl_qualifier": "",
+                    "pair_suppl_qualifier": "",
+                }
+
             for unit in units:
+                # 先行詞 state は extraction unit ごとに独立させる。表セルや Item が
+                # 構造上分離された以上、直前セル/別号の言及を無条件に跨がない。
+                frame = fresh_unit_frame()
+                column_key = article.key + (paragraph.num, unit.item_num) + tuple(unit.subitem_nums)
+                if (
+                    structural
+                    and unit.unit_type == "Column"
+                    and unit.item_num
+                    and unit.column_index > 1
+                    and column_key in column_item_states
+                ):
+                    # ItemSentence の Column は条件列と結果列の対で一つの号を構成する。
+                    # 別号や表セルには持ち越さず、同じ号の後続列だけに限り先行詞を継ぐ。
+                    frame = dict(column_item_states[column_key])
                 if structural:
                     extraction_units.append(unit.as_dict())
                 effective_alias_map = alias_map
@@ -1220,6 +1352,8 @@ def extract_from_articles(
                         alias_map=effective_alias_map,
                         unit=unit if structural else None,
                         structural_scope=structural_scope,
+                        inherited_ext=inherited_ext if structural else None,
+                        inherited_scope_source=scope_source,
                     )
                     _apply_inherited_external_scope(
                         internal,
@@ -1230,6 +1364,8 @@ def extract_from_articles(
                     internal_refs.extend(internal)
                     external_refs.extend(external)
                     relative_refs.extend(relative)
+                if structural and unit.unit_type == "Column" and unit.item_num:
+                    column_item_states[column_key] = dict(frame)
     result: Dict[str, object] = {
         "internal_refs": internal_refs,
         "external_refs": external_refs,
@@ -1475,6 +1611,9 @@ def classify_internal_references(
         if ref.get("versioned_outdated"):
             versioned.append(_as_versioned(ref))
             continue
+        if ref.get("ambiguous_structural"):
+            unchecked.append(_as_unchecked_structural(dict(ref), "ambiguous-structural"))
+            continue
         if str(ref.get("dst_namespace") or "main") == "suppl":
             qualifier = str(ref.get("suppl_qualifier") or "")
             if qualifier and qualifier != "この法律" and not _law_num_keys(qualifier):
@@ -1512,6 +1651,9 @@ def classify_external_references(
     for ref in refs:
         if ref.get("versioned_outdated"):
             versioned.append(_as_versioned(ref))
+            continue
+        if ref.get("ambiguous_structural"):
+            unchecked.append(_as_unchecked_structural(dict(ref), "ambiguous-structural"))
             continue
         record = dict(ref)
         law = external_laws.get(str(record.get("ext") or ""))
