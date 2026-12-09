@@ -1,0 +1,40 @@
+{"id": "P041", "verdict": "versioned", "subcode": "old-law-reference", "confidence": "medium", "reason": "現行民法の条一覧を確認し最大1050条で1051条は本則・附則とも無い。引用元は昭和21年の企業再建整備法施行令で、改正前民法の番号引用と解される。"}
+{"id": "P042", "verdict": "extractor", "subcode": "other-reading", "confidence": "high", "reason": "列挙は厚生年金保険法施行規則の条であり、同規則第48条の2は実在する（1項・5号まで）。自規程の条として解決した scope の誤り。"}
+{"id": "P043", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "「同法」は引用元の協同組合による金融事業に関する法律自体を指し、同法第6条の3は第3項まで実在する。金融商品取引法への解決が誤り。"}
+{"id": "P044", "verdict": "versioned", "subcode": "stale-renumbering", "confidence": "high", "reason": "現行第46条第28項に号は無いが、滞在快適性等向上区域の周知は第32項第一号にあり、項の挿入による繰り下がり先が内容上特定できる。"}
+{"id": "P045", "verdict": "versioned", "subcode": "stale-renumbering", "confidence": "medium", "reason": "現行金商法の枝番は第24条の4の6までで、4の7は附則の歴史的言及にのみ残る。内部統制報告書は現行第24条の4の4（6項）に移っており旧番号引用と見られる。"}
+{"id": "P046", "verdict": "versioned", "subcode": "old-law-reference", "confidence": "high", "reason": "引用文自体が「改正前の国家戦略特別区域法第十二条の五」と明示する旧法参照。現行法は第12条の3までで12条の5は無い。"}
+{"id": "P047", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "対象は労災保険法（労働者災害補償保険法）第35条第1項で7号まで実在する。「労災保険法」を保険法に解決した誤り。"}
+{"id": "P048", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "対象は鉄道事業法施行規則第36条の8第1項で9号まで実在する。軌道法への解決が誤り。"}
+{"id": "P049", "verdict": "versioned", "subcode": "old-law-reference", "confidence": "medium", "reason": "現行商法に第365条は無い（旧会社編は会社法へ分離し欠番）。引用は会社法施行前の商法第365条第3項を前提とするもの。"}
+{"id": "P050", "verdict": "extractor", "subcode": "other-reading", "confidence": "high", "reason": "列挙は公職選挙法施行令の条であり、同令第129条第1項は実在する。自令（地方自治法施行令）の条として解決した scope の誤り。"}
+{"id": "P051", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "「同法」は地方独立行政法人法（法律）を指し第68条は実在する。同法施行令への解決が誤り。"}
+{"id": "P052", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "「同法」は民間事業者等が行う書面の保存等における情報通信の技術の利用に関する法律を指し、第2条は10号まで実在する。計算証明規則への解決が誤り。"}
+{"id": "P053", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "対象は租税特別措置法第37条の14の4で6項まで実在する。所得税法施行令の条として解決した誤り。"}
+{"id": "P054", "verdict": "extractor", "subcode": "other-reading", "confidence": "high", "reason": "列挙は厚生年金保険法施行規則の条であり、同規則第74条は第5項まで実在する。自規程の条として解決した scope の誤り。"}
+{"id": "P055", "verdict": "extractor", "subcode": "other-reading", "confidence": "high", "reason": "列挙は不動産登記法の条（第16条から第22条までの範囲）であり、自令の条として解決した scope の誤り。"}
+{"id": "P056", "verdict": "versioned", "subcode": "stale-renumbering", "confidence": "high", "reason": "現行医師法施行規則第13条は4号までで、引用が手がかりにする（（イ））記号は現行第四号（写真）にあり、旧第五号の繰り上がりと内容が一致する。"}
+{"id": "P057", "verdict": "versioned", "subcode": "stale-renumbering", "confidence": "medium", "reason": "現行産業技術力強化法施行令（2019年施行版）は本則2条のみで第1条の3・第4条とも無い。施行規則の引用は改正前の施行令番号への参照と見られる。"}
+{"id": "P058", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "対象は人事院規則九―三〇第11条で3項まで実在する。自規則の条として解決した誤り。"}
+{"id": "P059", "verdict": "ambiguous", "subcode": "", "confidence": "medium", "reason": "現行第249条の4は課徴金の条で号が無い。2019年の課徴金関係条の挿入で旧第249条の4・5が繰り下がった可能性が高いが、対応先を一意に特定できない。"}
+{"id": "P060", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "「同令」は公職選挙法施行令を指し第59条の4は4項まで実在する。公職選挙法（法律）への解決が誤り。"}
+{"id": "P061", "verdict": "versioned", "subcode": "stale-renumbering", "confidence": "high", "reason": "自主回収及び再資源化の認定は現行第54条第2項・第3項に移っており（第55条が同条第二項第四号を参照）、旧第27条への引用が残ったもの。"}
+{"id": "P062", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "対象は預金保険法第105条で8項まで実在する。「預金保険法」を保険法に解決した誤り。"}
+{"id": "P063", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "対象は人事院規則一一―四第3条第1項で5号まで実在する。自規則の条として解決した誤り。"}
+{"id": "P064", "verdict": "extractor", "subcode": "name-resolution", "confidence": "medium", "reason": "対象は沖縄の土地区画整理法（同立法）で corpus 収録外。解決先の特別措置法第10条は1項のみで無関係であり、法令名の解決誤り。"}
+{"id": "P065", "verdict": "extractor", "subcode": "name-resolution", "confidence": "medium", "reason": "文脈は徴収則準用の読替で「法」は労働保険徴収法を指し、第4条の2第1項は実在する。石綿法への解決が誤り。ただし packet の引用元テキストが途中で切れており文脈確認は部分的。"}
+{"id": "P066", "verdict": "extractor", "subcode": "other-reading", "confidence": "high", "reason": "読替文中の引用は相続税法第44条第2項を指し、同条は2項まで実在する。自法の条として解決した scope の誤り。"}
+{"id": "P067", "verdict": "ambiguous", "subcode": "", "confidence": "medium", "reason": "現行施行版（2026年4月1日版）の防衛財源法には防衛特別所得税の規定自体が無く、引用は2027年施行予定の改正後条文への前方参照と見られ、現行テキスト基準では確定できない。"}
+{"id": "P068", "verdict": "versioned", "subcode": "old-law-reference", "confidence": "high", "reason": "「施行日前国家戦略特別区域法第十二条の五第二項」と明示された旧法参照。現行法に第12条の5は無い。"}
+{"id": "P069", "verdict": "real", "subcode": "para-missing", "confidence": "medium", "reason": "中小企業等協同組合法第9条の7の5の項構成を raw で確認し、第1項・第2項のみで第3項は現行テキストに無い。対応先も特定できない。"}
+{"id": "P070", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "対象は人事院規則一六―二第8条第3項で3号まで実在する。自規則の条として解決した誤り。"}
+{"id": "P071", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "列挙は船員法の条であり、船員法第82条の2は実在する。自法（船員職業安定法）の条として解決した誤り。"}
+{"id": "P072", "verdict": "versioned", "subcode": "stale-renumbering", "confidence": "high", "reason": "現行法人税法第81条は修正申告関係の1項のみで内容も異なる。引用は連結納税時代の旧第81条第5項から第7項への参照。"}
+{"id": "P073", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "「機構法」は国立研究開発法人農業・食品産業技術総合研究機構法を指し、第14条第1項は7号まで実在する。地方税法への解決が誤り。"}
+{"id": "P074", "verdict": "real", "subcode": "item-missing", "confidence": "medium", "reason": "薬機法施行規則第148条の項・号を確認し、第2項は3号のみで第8号は無い。同規則の他の現行条にも対応する医薬品区分リストを特定できない。"}
+{"id": "P075", "verdict": "versioned", "subcode": "old-law-reference", "confidence": "high", "reason": "昭和21年当時の規則が旧商法（会社編）の第297条を引用したもの。現行商法に第297条は無い（欠番）。"}
+{"id": "P076", "verdict": "real", "subcode": "article-missing", "confidence": "medium", "reason": "予算決算及び会計令第123条は現行テキストで削除済みであり実体規定が無い。第125条の範囲参照（第120条から第123条まで）の端点として残存している。"}
+{"id": "P077", "verdict": "ambiguous", "subcode": "", "confidence": "medium", "reason": "corpus の会社法整備法テキストは66条分しか収録されておらず、第230条周辺（旧特定目的会社関係）が欠けているため、現行テキストでの不存在を確認できない。"}
+{"id": "P078", "verdict": "versioned", "subcode": "stale-renumbering", "confidence": "medium", "reason": "現行建設リサイクル法施行令は本則9条のみで第5条の5は無く、電磁的方法関係の枝番条が削除された後の旧番号引用と見られる。"}
+{"id": "P079", "verdict": "versioned", "subcode": "old-law-reference", "confidence": "high", "reason": "旧商法（会社編）の第287条への引用。現行商法に第287条は無い（欠番）。"}
+{"id": "P080", "verdict": "extractor", "subcode": "other-reading", "confidence": "high", "reason": "農業保険法第98条第1項の本文には表形式で第一号から第七号までが実在し第五号（樹体共済）も含まれる。表内の号を item_count=0 と数えた抽出側の問題。"}

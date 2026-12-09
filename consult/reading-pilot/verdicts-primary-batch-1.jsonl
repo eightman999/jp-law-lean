@@ -1,0 +1,40 @@
+{"id": "P001", "verdict": "versioned", "subcode": "stale-renumbering", "confidence": "medium", "reason": "現行商法の条一覧で327〜331条の欠落を確認し第329条は無い。引用元は昭和21年の勅令で、社債関係の旧商法329条は会社法制定時に移行・削除されたため歴史的には正しかった参照。"}
+{"id": "P002", "verdict": "real", "subcode": "article-missing", "confidence": "medium", "reason": "国家公務員共済組合法の条一覧(85,86,87,88,89条)に第87条の2が無いことを自分で確認。引用側は現行規定の一覧として提示し旧法文脈の標識も無い。"}
+{"id": "P003", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "引用は金融商品取引法等の一部を改正する法律附則第4条第1項への参照。自省令には附則の条自体が無く、自法附則への誤帰属。"}
+{"id": "P004", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "「本土法」は当該政令第10条で船員法と定義されていることを引用元テキストで確認。親法である沖縄復帰特別措置法への帰属は誤り。"}
+{"id": "P005", "verdict": "versioned", "subcode": "stale-renumbering", "confidence": "medium", "reason": "現行商法に第291条は無い(289〜293条の欠落を確認)。旧商法の社債規定は会社法へ移行しており、昭和21年の規則からの引用は歴史的には正しかった。"}
+{"id": "P006", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "平成二十四年法律第六十三号第四条への外部参照を、自政令(本則は全2条)の第4条と誤読したもの。"}
+{"id": "P007", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "実参照は金融商品取引法第2条第1項第4号。商法第2条第1項には号が無い(item数0)ことも parse で確認。"}
+{"id": "P008", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "昭和二十八年法律第百五十五号附則第五条への参照を自規則の附則に誤帰属。自規則の附則に第5条は無いことを確認。"}
+{"id": "P009", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "金融商品取引法第三十八条の二を含む準用列挙を水産業協同組合法の内部参照と誤読。同法に第38条の2は無い。"}
+{"id": "P010", "verdict": "versioned", "subcode": "stale-renumbering", "confidence": "medium", "reason": "現行漁業法第85条は全1項で漁業権共有に関する別内容。第2項・第4〜6項は旧漁業法の海区漁業調整委員会に関する旧構造への参照。"}
+{"id": "P011", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "「規則第五十九条の二」は上位の保険業法施行規則への参照と文面から明らか。当該命令自体は最大で第56条で第59条の2は無い。"}
+{"id": "P012", "verdict": "extractor", "subcode": "other-reading", "confidence": "high", "reason": "産業競争力強化法施行規則第21条の2は実在し第2項もあることを parse で確認。参照は正しく解決し、bad 化は照合側の問題。"}
+{"id": "P013", "verdict": "extractor", "subcode": "supplement", "confidence": "high", "reason": "法人税法施行令への実参照は附則第16条第2項で、附則第16条(第2項を含む)が corpus 上に実在することを確認。本則第56条第2項への帰属は誤り。"}
+{"id": "P014", "verdict": "real", "subcode": "article-missing", "confidence": "medium", "reason": "計算証明規則の条一覧(16,17,18,19,19条の2〜14,20条)に第18条の2が無いことを自分で確認。引用側は現行規定の列挙として提示。"}
+{"id": "P015", "verdict": "extractor", "subcode": "other-reading", "confidence": "high", "reason": "「日本国とアメリカ合衆国との間の安全保障条約第三条」は条約の条。自法は全2条で第3条自体が無い。"}
+{"id": "P016", "verdict": "real", "subcode": "article-missing", "confidence": "medium", "reason": "児童福祉法の本則は最大で第62条(全392キー確認)で第73条は存在しない。法=児童福祉法が標準解釈だが、読替え文脈の出所が別法令の可能性を排除しきれないため medium。"}
+{"id": "P017", "verdict": "versioned", "subcode": "stale-renumbering", "confidence": "medium", "reason": "行政書士法第5条は現行では削除条(placeholder のみ)。引用側の規則が改正前の第5条第1項を指したままの stale な参照。"}
+{"id": "P018", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "第92条の5の9は農業協同組合法自体の条。銀行法は最大で第70条で同条は無く、銀行法への実参照は第52条の61の14等。"}
+{"id": "P019", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "「同法第七十五条の十二」は道路運送車両法への参照。貨物自動車運送事業輸送安全規則(最大第64条)への帰属は誤り。"}
+{"id": "P020", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "親法の金融機関再建整備法に第37条の2第1項が実在することを corpus で確認。施行規則自体には無い。"}
+{"id": "P021", "verdict": "versioned", "subcode": "old-law-reference", "confidence": "medium", "reason": "引用文は「四十七年改正法による改正前の施行法」と明示し、第131条も改正前の施行法の条。現行の施行法は最大で第105条で第131条は無い。"}
+{"id": "P022", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "水産業協同組合法第86条は4項まで実在し罰則列挙の文脈上も自法第86条第2項が正解。会社法第86条は全1項のみ。"}
+{"id": "P023", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "実参照は出資法第五条の二第一項後段。組織的な犯罪の処罰及び犯罪収益の規制等に関する法律に第5条の2は無い。"}
+{"id": "P024", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "列挙は会社法の条群で実参照は会社法第八百七十条第一項。非訟事件手続法は最大で第122条で帰属は誤り。"}
+{"id": "P025", "verdict": "extractor", "subcode": "other-reading", "confidence": "high", "reason": "引用符内は会社法第850条第4項の読替文で、第百二十条第五項は会社法の条。投信法第120条は削除条で内部参照ではない。"}
+{"id": "P026", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "実参照は公職選挙法施行令第五十六条第一項・第五項。地方自治法施行令への内部帰属は誤り。"}
+{"id": "P027", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "「特別手続」は日本銀行の歳入金等の受入に関する特別取扱手続の略称で、その第3条の4第2項への参照。自規程に第3条の4は無い。"}
+{"id": "P028", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "実参照は暴対法第三十二条の三第七項で、括弧内でも同法の条として明示されている。自規則に第32条の3は無い。"}
+{"id": "P029", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "列挙は金融商品取引法の条群で第百条の十六も同法の条。自府令に第100条の16は無い。"}
+{"id": "P030", "verdict": "versioned", "subcode": "stale-renumbering", "confidence": "medium", "reason": "経済産業省関係産業競争力強化法施行規則の第6条は現行では削除条で、第6条の2以下に再編されている。第6条第2項第2号は再編前の構造への参照。"}
+{"id": "P031", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "実参照は人事院規則一六―〇第十六条第一号で別規則への参照。自規則(一六―二)の第16条には号が無い。"}
+{"id": "P032", "verdict": "ambiguous", "subcode": "", "confidence": "medium", "reason": "現行の医療法施行令の全条(59条、第5条の24まで)に第33条の25が無いことは確認したが、同一覧中の第5条の15は実在し、旧構造の施行令に実在した可能性を corpus 内では否定できない。"}
+{"id": "P033", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "金融商品取引法第三十七条の二を含む準用列挙を農林中央金庫法の内部参照と誤読。同法には第37条・第37条の2とも無い。"}
+{"id": "P034", "verdict": "versioned", "subcode": "stale-renumbering", "confidence": "medium", "reason": "物価統制令第19条は現行では削除条(placeholder のみ)。引用元は昭和21年の規則で、当時は実在した条への参照。"}
+{"id": "P035", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "実参照は施行法(地方公務員等共済組合法の長期給付等に関する施行法)第二条第一項第三十二号。自法の第2条第1項には号が無い。"}
+{"id": "P036", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "実参照は信託業法施行規則第三十条の六第一項第二号。自府令は全29条で第30条の6は無い。"}
+{"id": "P037", "verdict": "extractor", "subcode": "name-resolution", "confidence": "medium", "reason": "第38条の6は読替表の対象法令側の条で、地方独立行政法人法自体(第36〜40条に枝番なし)には無い。対象法令の特定までは packet から確定できないため medium。"}
+{"id": "P038", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "「法」は企業再建整備法で、その第37条等への参照。施行令自体は最大で第36条しかないことを全キーで確認。"}
+{"id": "P039", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "実参照は人事院規則一六―二第六条の二第一項で別規則への参照。自規則(一六―三)に第6条の2は無い。"}
+{"id": "P040", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "第25条の12の4は租税特別措置法施行令自体に実在し第4項もあることを確認。所得税法施行令には第25条の枝番自体が無い。"}

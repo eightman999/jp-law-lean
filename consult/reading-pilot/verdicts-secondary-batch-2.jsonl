@@ -1,0 +1,30 @@
+{"id": "P114", "verdict": "versioned", "subcode": "stale-renumbering", "confidence": "medium", "reason": "現行商法の条一覧を確認し167条は存在しない。引用は旧商法会社編の定款認証規定への参照で、会社法制定により同内容は会社法側へ移っており、当時の番号を前提とする参照である。"}
+{"id": "P104", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "引用中の147条・148条・228条・235条・239条・276条は会社法に全て実在し、239条第1項も確認した。銀行法は最大70条しかなく、銀行法への法令名解決が誤り。"}
+{"id": "P172", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "租税条約等実施特例法第5条の2の2は7項まで存在し第6項もあることを parse で確認した。法人税法への帰属は同法の標題に引きずられた誤解決。"}
+{"id": "P121", "verdict": "real", "subcode": "article-missing", "confidence": "medium", "reason": "地方公務員等共済組合法の現行全文（本則・附則の raw）を走査し、第99条の9は存在せず、同じ列挙中の87条の2・93条の4も無く66条も1項のみだった。並行列挙の国家公務員共済組合法側は実在しており、地共済法側は年金一元化の整理後に参照が残存した候補。"}
+{"id": "P016", "verdict": "extractor", "subcode": "supplement", "confidence": "high", "reason": "児童福祉法の本則は62条までだが、附則第73条第1項がまさに第24条第3項の読替規定（保育所・認定こども園の文言）であることを原文で確認した。本則 namespace で探したための未検出。"}
+{"id": "P075", "verdict": "versioned", "subcode": "stale-renumbering", "confidence": "medium", "reason": "現行商法の条一覧を確認し297条は存在しない。引用は昭和21年の規則が旧商法会社編の会社整理関係規定を引いたもので、会社法・会社更生法系へ移転した領域の番号である。"}
+{"id": "P190", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "列挙されているのは金融商品取引法の規定群で、同法第37条の2は実在する。中小企業等協同組合法自法に37条の2は無く、準用列挙の帰属取り違え。"}
+{"id": "P103", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "対象は出納官吏事務規程第31条第2号に規定する同規程の53条から56条で、同規程に全て実在することを確認した。日本銀行国庫金取扱規程自法への帰属が誤り。"}
+{"id": "P058", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "対象は人事院規則九―三〇第11条で別の規則。自規則（九―一二九）は7条までしかなく、規則番号つき引用を自法へ落とした誤り。"}
+{"id": "P140", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "同令は鉄道事業法施行規則を指し、同規則第28条の2は実在する。地域公共交通施行規則自法に28条の2は無く、準用列挙の帰属取り違え。"}
+{"id": "P116", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "金商法は金融商品取引法の略称で、同法第2条は45項あり第14項（金融商品市場の定義）も存在する。商法第2条（1項のみ）への解決が誤り。"}
+{"id": "P044", "verdict": "real", "subcode": "item-missing", "confidence": "medium", "reason": "都市再生特別措置法第46条は33項まで確認し、第28項の全文も読んだが号の列挙は無い。第46条第28項第1号は現行テキストでは解決しない。"}
+{"id": "P032", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "医療法施行令の本則は第5条の24までで33条の25は同令の全文にも無い。一方31条・33条の25・35条の2・39条の23等は医療法施行規則自法の条として全て実在した。令のスコープを列挙全体へ過剰に継続した誤り。"}
+{"id": "P137", "verdict": "ambiguous", "subcode": "", "confidence": "low", "reason": "薬機法施行令第43条の30は現行では再生医療等製品の通知規定で第1号が無く、引用文脈（拠出金の算定基礎）とも内容が合わない。改正による番号ずれか引用側の誤りか、現行テキストだけでは確定できない。"}
+{"id": "P119", "verdict": "versioned", "subcode": "old-law-reference", "confidence": "medium", "reason": "現行恩給法第17条は1項のみであることを確認した。引用は昭和6年の勅令で、当時の恩給法第17条第2項を前提とする参照である。"}
+{"id": "P188", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "列挙は公職選挙法施行令の規定群で、同令第142条の2は3項まで実在する。地方自治法施行令自法への帰属が誤り。"}
+{"id": "P008", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "対象は昭和二十八年法律第百五十五号の附則第5条で、他法令の附則への参照。恩給給与規則自法の附則へ落とした誤り。"}
+{"id": "P011", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "文中の規則は保険業法施行規則を指し、同規則第59条の2第1項は6号あり第3号も存在する。自命令は最大56条で59条の2自体が無く、帰属取り違え。"}
+{"id": "P153", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "読替表が引く第38条の2は地方公務員法の条で、同条は8項あり表が参照する第1項・第7項・第8項と一致する。地方独立行政法人法自法に38条の2は無い。"}
+{"id": "P076", "verdict": "extractor", "subcode": "other-reading", "confidence": "medium", "reason": "第123条は削除条文であることを確認した。ただし引用は第120条から第123条までの範囲参照で、残存する120条から122条の手続として機能しており、端点の削除は範囲指定では通常の姿。"}
+{"id": "P004", "verdict": "extractor", "subcode": "name-resolution", "confidence": "medium", "reason": "本土法はこの政令の中で定義される本土側法令（海上運送法等）を指す別名で、沖縄の復帰に伴う特別措置に関する法律ではない。同法に113条が無いことも確認した。"}
+{"id": "P092", "verdict": "versioned", "subcode": "stale-renumbering", "confidence": "medium", "reason": "現行商法の条一覧を確認し287条は存在しない。引用は旧商法会社編の貸借対照表関係規定への参照で、会社法へ移転した領域の番号である。"}
+{"id": "P018", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "実際の対象は銀行法第52条の53・第52条の54・第52条の61の14等で全て実在を確認した。dst の92条の5の9は準用元である農業協同組合法の条で、最大70条の銀行法の条ではない。"}
+{"id": "P072", "verdict": "versioned", "subcode": "stale-renumbering", "confidence": "medium", "reason": "法人税法第81条は現行では1項のみであることを parse と raw の両方で確認した。引用は平成23年の特例法で、グループ通算移行前の第81条（欠損金の繰戻し還付の第5項から第7項）を前提とする。"}
+{"id": "P177", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "対象は銀行法第七章の七の第52条の62で、銀行法に実在する（第52条の67も確認）。農林中央金庫法自法への帰属が誤り。"}
+{"id": "P118", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "同法は相続分の文脈から民法を指し、民法第900条から第902条は全て実在する。石油ガス税法は最大29条で、同法への帰属が誤り。"}
+{"id": "P145", "verdict": "versioned", "subcode": "stale-renumbering", "confidence": "low", "reason": "親法の現行テキスト（本則・附則）を確認し第14条の4は無く削除のプレースホルダも無い。引用側は昭和49年改正前の新法を扱う経過措置の文脈で当時の番号を前提とするとみるのが自然だが、履歴の直接確認はできていない。"}
+{"id": "P117", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "列挙は公職選挙法の規定群（同法第1条から）で、地方自治法施行令自法の条ではない。自令に第42条が無いことも確認した。"}
+{"id": "P199", "verdict": "extractor", "subcode": "name-resolution", "confidence": "high", "reason": "列挙は公職選挙法施行令の規定群で、同令第142条の3は実在する。地方自治法施行令自法に142条の3は無く、帰属取り違え。"}
+{"id": "P091", "verdict": "real", "subcode": "article-missing", "confidence": "medium", "reason": "自省令の第3条は削除条文であることを確認した。第2条の2は別の電子入力手続で第三条の手続の代替にならず、第1条第3項の参照は現行テキストで解決しない。"}
