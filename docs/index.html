@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本の法令 9,582 本の参照を Lean 4 で検証した | jp-law-lean</title>
+<meta name="description" content="e-Gov 法令データベースに登録された 9,582 本（現行法令約 9,000 本と廃止・失効分・未施行分を含む）について、条文参照 1,202,757 件を Lean 4 の定理として検証した記録。参照切れ 63,524 件のうち、現行施行テキスト基準で二重確認された参照誤りは 231 件。">
+<style>
+  :root{
+    color-scheme:light dark;
+    --bg:#f7f6f2; --surface:#fff; --surface2:#f0eee8; --ink:#1d232a; --muted:#5c6670;
+    --line:#ddd8ce; --accent:#8a2f2a; --accent-ink:#72231f; --accent-soft:#f6e9e6;
+    --blue:#2f557d; --blue-soft:#e8f0f8; --green:#2f684f; --green-soft:#e8f3ed;
+    --amber:#76520d; --amber-soft:#fff3d6; --button-bg:#2f557d; --button-ink:#fff; --code-bg:#171b21; --code-ink:#e9eef5;
+    --shadow:0 1px 2px rgba(20,24,28,.05);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#101418; --surface:#171d24; --surface2:#1d242d; --ink:#e8edf2; --muted:#a9b4c1;
+      --line:#303943; --accent:#e69a92; --accent-ink:#f0b0aa; --accent-soft:#342325;
+      --blue:#9abbe2; --blue-soft:#1d2c3c; --green:#91c9ae; --green-soft:#1c3028;
+      --amber:#e2bd70; --amber-soft:#342b1a; --button-bg:#9abbe2; --button-ink:#101418; --code-bg:#0b0f13; --code-ink:#e9eef5;
+      --shadow:0 1px 2px rgba(0,0,0,.2);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.85;font-size:16px;text-rendering:optimizeLegibility}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px 72px}
+  a{color:var(--blue);text-underline-offset:.18em;overflow-wrap:anywhere}
+  a:hover{text-decoration-thickness:2px}
+  a:focus-visible,.button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  .site-header{display:flex;justify-content:space-between;gap:16px;align-items:center;
+    padding:18px 0 14px;border-bottom:1px solid var(--line)}
+  .brand{font-weight:800;letter-spacing:.03em;white-space:nowrap}
+  .site-header nav{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+  .site-header nav a{color:var(--muted);text-decoration:none;font-size:14px}
+  .site-header nav a:hover{color:var(--ink);text-decoration:underline}
+  main{display:block}
+  .hero{padding:34px 0 8px}
+  .kicker{color:var(--accent);font-weight:800;font-size:12px;letter-spacing:.16em;margin:0 0 10px}
+  h1{font-size:clamp(28px,6vw,42px);line-height:1.35;margin:0 0 16px;font-weight:850;letter-spacing:-.015em}
+  h2{font-size:clamp(21px,4.5vw,26px);line-height:1.45;margin:58px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
+  h3{font-size:18px;line-height:1.5;margin:26px 0 8px}
+  p{margin:10px 0}
+  .lead{font-size:clamp(17px,3.8vw,19px);line-height:1.8;color:var(--ink);max-width:44em}
+  .meta{color:var(--muted);font-size:13px;margin:14px 0 0}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 8px}
+  .button{display:inline-flex;align-items:center;min-height:42px;padding:8px 15px;border-radius:999px;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;box-shadow:var(--shadow)}
+  .button.primary{background:var(--button-bg);border-color:var(--button-bg);color:var(--button-ink)}
+  .button.primary:hover{text-decoration:none;filter:brightness(1.05)}
+  .toc{margin:22px 0 8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .toc strong{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .toc ul{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:0;list-style:none}
+  .toc a{font-size:14px;text-decoration:none}
+  .toc a:hover{text-decoration:underline}
+  .summary{margin:28px 0 8px;padding:18px 18px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
+  .summary h2{border:0;padding:0;margin:0 0 8px;font-size:20px}
+  .check-list{margin:8px 0 4px;padding:0;list-style:none}
+  .check-list li{position:relative;margin:9px 0;padding-left:1.45em}
+  .check-list li::before{content:"";position:absolute;left:0;top:.67em;width:.62em;height:.62em;border-radius:50%;background:var(--accent)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:24px 0 12px}
+  .stat{border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;background:var(--surface);box-shadow:var(--shadow);min-width:0}
+  .stat .num{display:block;font-size:clamp(24px,5vw,31px);font-weight:850;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .stat .num.red{color:var(--accent)}
+  .stat .num.long{font-size:clamp(20px,4vw,25px);letter-spacing:-.03em}
+  .stat .lbl{display:block;font-size:13px;font-weight:700;margin-top:5px}
+  .stat .sub{display:block;font-size:12px;color:var(--muted);line-height:1.5;margin-top:3px}
+  .note{border-left:4px solid var(--amber);background:var(--amber-soft);color:var(--ink);border-radius:8px;padding:13px 16px;margin:18px 0}
+  .note strong{color:var(--amber)}
+  .pipeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+  .step{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px;box-shadow:var(--shadow)}
+  .step .no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--button-bg);color:var(--button-ink);font-weight:800;font-size:14px;margin-bottom:8px}
+  .step h3{margin:0 0 6px;font-size:16px}
+  .step p{font-size:14.5px;color:var(--muted);margin:0}
+  .table-scroll{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px;font-variant-numeric:tabular-nums}
+  caption{text-align:left;padding:10px 12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line)}
+  th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:right;vertical-align:top}
+  th:first-child,td:first-child{text-align:left}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  thead th{color:var(--muted);font-weight:700;background:var(--surface2)}
+  .fig-note{font-size:13px;color:var(--muted);line-height:1.65}
+  code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:.92em;background:var(--surface2);border-radius:4px;padding:.1em .3em;overflow-wrap:anywhere}
+  pre{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.7;margin:16px 0}
+  pre code{background:transparent;padding:0;border-radius:0;color:inherit}
+  pre .cm{color:#8f9dad}
+  .example{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px;margin:18px 0;box-shadow:var(--shadow)}
+  .example h3{margin-top:2px}
+  .tag{display:inline-block;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;letter-spacing:.04em;margin-bottom:6px}
+  .verdict{border-radius:10px;background:var(--green-soft);padding:12px 14px;margin:14px 0}
+  .verdict strong{color:var(--green)}
+  .caution{border-radius:10px;background:var(--amber-soft);padding:12px 14px;margin:14px 0}
+  .caution strong{color:var(--amber)}
+  .ref-list{margin:10px 0;padding-left:1.2em}
+  .ref-list li{margin:6px 0}
+  .scope-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+  .scope{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface)}
+  .scope h3{margin-top:0;font-size:17px}
+  .scope.ok{border-top:4px solid var(--green)}
+  .scope.no{border-top:4px solid var(--accent)}
+  .scope ul{margin:8px 0 0;padding-left:1.2em}
+  .scope li{margin:7px 0;font-size:14.5px}
+  .mini-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:18px 0}
+  .mini{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:12px}
+  .mini .num{font-weight:850;font-size:22px;font-variant-numeric:tabular-nums}
+  .mini .lbl{font-size:12.5px;color:var(--muted)}
+  .link-list{margin:10px 0;padding-left:1.2em}
+  .link-list li{margin:7px 0}
+  footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer a{color:var(--muted)}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @media (max-width:680px){
+    body{font-size:15.5px;line-height:1.8}
+    .wrap{padding:0 16px 56px}
+    .site-header{align-items:flex-start;flex-direction:column;gap:8px}
+    .site-header nav{justify-content:flex-start}
+    .pipeline,.scope-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .summary,.example{padding:15px}
+    table{font-size:13.5px}
+  }
+  @media (max-width:380px){
+    .stats{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="brand">jp-law-lean</div>
+    <nav aria-label="外部リンク">
+      <a href="https://github.com/eightman999/jp-law-lean">GitHub</a>
+      <a href="https://laws.e-gov.go.jp/">e-Gov 法令検索</a>
+      <a href="https://laws.e-gov.go.jp/api/2/swagger-ui/">法令API v2</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="kicker">FORMAL VERIFICATION × JAPANESE LAW</p>
+      <h1 id="page-title">日本の法令 9,582 本の参照グラフを Lean 4 で検証した</h1>
+      <p class="lead">e-Gov 法令データベースに登録され、本文を取得できた 9,582 本について、条文どうしの参照を抽出し、参照先の条・項・号が存在するかを Lean 4 の定理として検査した記録です。対象は「現行法令のほぼ全数」ではなく、現行法令約 9,000 本に、廃止・失効した法令と未施行分を含む登録データです。</p>
+      <div class="hero-actions">
+        <a class="button primary" href="https://github.com/eightman999/jp-law-lean">コードと成果物を見る</a>
+        <a class="button" href="https://github.com/eightman999/jp-law-lean/blob/main/consult/RESULT-lean-full.md">全法令検証の結果</a>
+      </div>
+      <p class="meta">2026年12月10日時点の記録 · データ: e-Gov 法令API v2 · 検証: Lean 4.33.1 · 非公式の個人プロジェクト</p>
+    </section>
+
+    <nav class="toc" aria-label="ページ内目次">
+      <strong>このページの構成</strong>
+      <ul>
+        <li><a href="#summary">30秒要約</a></li>
+        <li><a href="#numbers">主要な数字</a></li>
+        <li><a href="#method">仕組み</a></li>
+        <li><a href="#examples">実例</a></li>
+        <li><a href="#scope">保証の範囲</a></li>
+        <li><a href="#case-law">判例レイヤー</a></li>
+        <li><a href="#limits">制限と今後</a></li>
+      </ul>
+    </nav>
+
+    <section id="summary" class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">30秒で分かる要約</h2>
+      <ul class="check-list">
+        <li><strong>何をしたか:</strong> e-Gov 法令API v2 のデータから条文参照を抽出し、法令ごとの Lean 4 ファイルを生成。9,582 / 9,582 ファイルがコンパイルされ、全定理が Lean の kernel で検証されました。</li>
+        <li><strong>何が分かったか:</strong> 1,202,757 件の参照について「存在する」「存在しない」「件数が抽出結果と一致する」を定理として決着。参照切れ 63,524 件は Python チェッカー側の集計と完全一致しました。</li>
+        <li><strong>誤解してはいけないこと:</strong> 63,524 件すべてが法令の誤りではありません。機械分類と二重の読み確認を経て、現行施行テキスト基準で「法令側の参照誤り」と確定したのは 231 件です。</li>
+      </ul>
+    </section>
+
+    <section id="numbers" aria-labelledby="numbers-title">
+      <h2 id="numbers-title">主要な数字</h2>
+      <div class="stats">
+        <div class="stat"><span class="num">9,582</span><span class="lbl">対象法令</span><span class="sub">e-Gov 登録データのうち本文取得分</span></div>
+        <div class="stat"><span class="num">244,931</span><span class="lbl">条</span><span class="sub">削除条を除く収録条数</span></div>
+        <div class="stat"><span class="num">1,202,757</span><span class="lbl">Lean で決着した参照</span><span class="sub">存在・不存在・件数を定理化</span></div>
+        <div class="stat"><span class="num red">63,524</span><span class="lbl">参照切れ</span><span class="sub">Python 側の集計と完全一致</span></div>
+        <div class="stat"><span class="num red">231</span><span class="lbl">二重確認で確定</span><span class="sub">現行施行テキスト基準の参照誤り</span></div>
+        <div class="stat"><span class="num long">9,582/9,582</span><span class="lbl">コンパイル通過</span><span class="sub">Lean ファイル全件</span></div>
+      </div>
+      <div class="note">
+        <strong>数え方の注意:</strong> 9,582 本は「現行法令のほぼ全数」という意味ではありません。e-Gov 法令データベースに登録され、本文を取得できた件数であり、現行法令約 9,000 本に加えて、廃止・失効した法令と未施行分を含みます。
+      </div>
+    </section>
+
+    <section id="method" aria-labelledby="method-title">
+      <h2 id="method-title">仕組み: e-Gov から Lean 4 の存在証明まで</h2>
+      <div class="pipeline">
+        <article class="step">
+          <span class="no">1</span>
+          <h3>公式データを取得する</h3>
+          <p>e-Gov 法令API v2 から法令本文の構造化データを取得し、本則の条・項・号をパースします。枝番条文（第5条の2など）も区別します。</p>
+        </article>
+        <article class="step">
+          <span class="no">2</span>
+          <h3>参照を抽出・解決する</h3>
+          <p>「第X条第Y項」の明示参照、範囲参照、「前項」「同条」などの相対参照、他法令名や略称を伴う外部参照を抽出し、可能なものは具体的な条文へ解決します。</p>
+        </article>
+        <article class="step">
+          <span class="no">3</span>
+          <h3>Lean 4 の定理にする</h3>
+          <p>法令構造と参照グラフを Lean の値として符号化し、「参照先は存在する」「切れている参照先は存在しない」「件数は抽出結果と一致する」という定理を生成します。</p>
+        </article>
+        <article class="step">
+          <span class="no">4</span>
+          <h3>切れ候補を二重の読み確認で絞る</h3>
+          <p>証明で残った dangling を機械分類し、候補を一次読み・二次読みで二重確認します。両方が real と判定したものだけを確定リストに入れます。</p>
+        </article>
+      </div>
+
+      <h3>参照の内訳</h3>
+      <div class="table-scroll" role="region" aria-label="参照種別ごとの内訳" tabindex="0">
+        <table>
+          <caption>Lean で決着した参照 1,202,757 件の内訳</caption>
+          <thead><tr><th>種別</th><th>実在 (ok)</th><th>切れ (dangling)</th><th>合計</th></tr></thead>
+          <tbody>
+            <tr><td>内部参照</td><td>334,180</td><td>45,139</td><td>379,319</td></tr>
+            <tr><td>相対参照（解決済み）</td><td>235,281</td><td>4,211</td><td>239,492</td></tr>
+            <tr><td>外部参照</td><td>569,772</td><td>14,174</td><td>583,946</td></tr>
+            <tr><th>合計</th><th>1,139,233</th><th>63,524</th><th>1,202,757</th></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fig-note">生成された Lean ファイルは合計 119.5 MB。コンパイル総時間は 29,326 秒（約 8.1 core-hours）で、9,582 / 9,582 ファイルが通過しました。</p>
+
+      <h3>生成される証明の形</h3>
+      <pre><code><span class="cm">-- 生成ファイルに含まれる定理の例（刑事訴訟法）</span>
+theorem all_refs_ok : refs.all refOk = true := by native_decide
+theorem dangling_refs_not_ok :
+    danglingRefs.all (fun r =&gt; !(refOk r)) = true := by native_decide
+theorem dangling_refs_count : danglingRefs.length = 2 := by native_decide
+theorem relative_refs_ok : relativeRefs.all refOk = true := by native_decide</code></pre>
+      <p>証明は <code>native_decide</code> による計算で行い、<code>sorry</code> や独自 <code>axiom</code> は使いません。重要なのは、切れている参照を隠すのではなく、「その参照先が符号化された構造に存在しない」こと自体も定理にしている点です。</p>
+    </section>
+
+    <section id="examples" aria-labelledby="examples-title">
+      <h2 id="examples-title">見つけたものの実例: 「切れ」は常に誤りではない</h2>
+      <p>参照切れは、起草ミス、抽出器の読み違い、版の違い、段階施行に伴う前方参照などを区別しないと意味が取り違えられます。次の 2 例は、その区別がなぜ必要かを示します。</p>
+
+      <article class="example">
+        <span class="tag">実例 1 · 刑事訴訟法</span>
+        <h3>第98条の17・第98条の18への前方参照は、起草ミスではなかった</h3>
+        <p>現行施行版の刑事訴訟法では、次の 2 件が存在しない条を指していました。</p>
+        <ul class="ref-list">
+          <li><code>第96条第7項 → 第98条の17第1項第2号</code></li>
+          <li><code>第98条の4第2項 → 第98条の18第3項</code></li>
+        </ul>
+        <p>第98条の12以降は、令和5年の「刑事訴訟法等の一部を改正する法律」で新設される条です。ただし施行は段階的で、現行施行版の本則にはまだ入っていません。附則の読替経過措置が実務上のつじつまを合わせているため、これは起草ミスではなく、<strong>段階施行に伴う意図的な前方参照</strong>です。</p>
+        <div class="verdict"><strong>版を変えると解消する:</strong> 完全施行後の姿である 2028年5月16日施行版（未施行 revision）を同じ方法で検査すると、本則 761 条、内部明示参照 1,519 件・相対参照 786 件・外部参照 241 件のすべてがクリーンで、dangling は 0 件でした。</div>
+        <p class="fig-note">詳細: <a href="https://github.com/eightman999/jp-law-lean/blob/main/LINT.md">LINT.md</a>、<a href="https://github.com/eightman999/jp-law-lean/blob/main/ROKUPO.md">ROKUPO.md</a></p>
+      </article>
+
+      <article class="example">
+        <span class="tag">実例 2 · 下水道法</span>
+        <h3>第16条の相対参照は、施行版で姿が変わる</h3>
+        <p>下水道法第16条第1項は、公共下水道の工事・維持を管理者以外が行う場合の承認要件を定める条文です。この条文の例外表現は、版によって次のように変わります。</p>
+        <div class="table-scroll" role="region" aria-label="下水道法第16条の版ごとの表現" tabindex="0">
+          <table>
+            <caption>下水道法第16条第1項の例外表現</caption>
+            <thead><tr><th>施行版</th><th>条文中の表現</th><th>見え方</th></tr></thead>
+            <tbody>
+              <tr><td>令和8年7月23日施行版</td><td>「前二条」</td><td>相対参照としてその版の条文位置から解決する</td></tr>
+              <tr><td>令和8年8月17日施行版</td><td>「前三条、第三十一条の五及び道路法第二十条の三」</td><td>現行版だけを見ると第31条の5などが未収録に見える</td></tr>
+              <tr><td>令和9年1月12日施行版（未施行）</td><td>同じ表現</td><td>第31条の5が新設され、少なくともこの参照は将来版で解消する</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>令和8年8月17日施行版は、今回の全法令検証で使った現行スナップショットに当たります。その版だけを見ると、第31条の5は存在しない条への直接参照であり、道路法第二十条の三も現行テキストでは照合できません。実際、この 2 件は現行施行テキスト基準の確定リスト 231 件に含まれています。</p>
+        <div class="caution"><strong>ここが限界:</strong> 将来版まで調べると、第31条の5は令和9年1月12日施行版で新設される前方参照です。つまり「現行版で dangling」は「法令の誤り」と同義ではなく、附則・経過措置・未施行版をまたぐ版依存の問題として扱う必要があります。231 件は現行施行テキストを基準に二重確認された件数であり、版を統合した最終的な起草ミス件数ではありません。</div>
+      </article>
+    </section>
+
+    <section id="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title">保証の範囲: 何を証明し、何を証明しないか</h2>
+      <p>このプロジェクトで最も重要な線引きです。Lean は強い保証を与えますが、その保証には明確な境界があります。</p>
+      <div class="scope-grid">
+        <article class="scope ok">
+          <h3>Lean が証明するもの</h3>
+          <ul>
+            <li>抽出済みの参照グラフについて、ok と記録した参照先が、符号化された条・項・号の構造内に存在すること。</li>
+            <li>dangling と記録した参照先が、その構造内に存在しないこと。</li>
+            <li>参照件数が抽出結果と一致すること。</li>
+            <li>上記を全対象ファイルについて Lean の kernel が検証したこと（9,582 / 9,582 コンパイル通過）。</li>
+          </ul>
+        </article>
+        <article class="scope no">
+          <h3>Lean が証明しないもの</h3>
+          <ul>
+            <li>XML からの抽出が忠実であること（読み違い、取りこぼし、法名スコープ誤りがないこと）。</li>
+            <li>条文の意味内容、準用・読替後の意味論、法律解釈の正しさ。</li>
+            <li>附則や経過措置を考慮した上での実務的な結論。</li>
+            <li>版依存参照や、相手法令の構造を取得できなかった外部参照。</li>
+          </ul>
+        </article>
+      </div>
+      <p>したがって、Lean が保証するのは<strong>抽出された参照グラフの内部整合性まで</strong>です。抽出の忠実さは、抽出器の triage と reading confirmation が担います。この分離を曖昧にすると、「Lean が法律の正しさを証明した」という誤った意味に聞こえるため、本プロジェクトではこの表現を使いません。</p>
+
+      <h3>証明対象外として件数だけ記録しているもの</h3>
+      <div class="mini-stats">
+        <div class="mini"><div class="num">30,348</div><div class="lbl">外部参照の未照合分</div></div>
+        <div class="mini"><div class="num">496</div><div class="lbl">附則 namespace 宛の参照</div></div>
+        <div class="mini"><div class="num">33,453</div><div class="lbl">構造的に照合できない参照</div></div>
+        <div class="mini"><div class="num">12,374</div><div class="lbl">版依存参照</div></div>
+      </div>
+      <p class="fig-note">これらは 1,202,757 件の「決着」には含めず、法令ごとの件数を <code>lean/full/manifest.jsonl</code> に記録しています。</p>
+    </section>
+
+    <section id="case-law" aria-labelledby="case-law-title">
+      <h2 id="case-law-title">判例レイヤー: 法令参照を判例文から抽出する別工程</h2>
+      <p>法令本文の検証とは別に、最高裁判所の判例文がどの条文を引用しているかを抽出するレイヤーにも取り組んでいます。対象は最高裁・民事・直近10年の 439 件で、引用 8,296 件を抽出しました。このレイヤーは精度測定中の抽出器による別工程で、法令本文について行った Lean 証明済みパイプラインそのものではありません。unresolved は「現行版にその条・項・号がない」という意味で、旧法や改正前の版への引用を含むため、直ちに判例側の誤りではありません。</p>
+      <div class="stats">
+        <div class="stat"><span class="num">439</span><span class="lbl">対象判例</span><span class="sub">最高裁・民事・直近10年</span></div>
+        <div class="stat"><span class="num">8,296</span><span class="lbl">抽出した引用</span><span class="sub">H1R3 時点</span></div>
+        <div class="stat"><span class="num">7,428</span><span class="lbl">ok-current</span><span class="sub">現行法令構造と照合できたもの</span></div>
+        <div class="stat"><span class="num red">404</span><span class="lbl">unresolved</span><span class="sub">現行構造では解決しないもの</span></div>
+        <div class="stat"><span class="num">464</span><span class="lbl">not-checked</span><span class="sub">法名未解決・附則などで未照合</span></div>
+      </div>
+
+      <h3>精度測定の結果と、未達であること</h3>
+      <p>固定したゴールデンセット（100 件・1,724 エッジ）で、条・項・号と出現 multiplicity（同一条への複数言及の数え方）まで一致させる strict 測定を行いました。precision は抽出のうち正しかった割合、recall は正解のうち拾えた割合です。最新ラウンド H1R3 の結果は <strong>precision 0.9211 / recall 0.9484</strong> です。</p>
+      <div class="table-scroll" role="region" aria-label="判例引用抽出の精度" tabindex="0">
+        <table>
+          <caption>ゴールデンセット100件での strict 精度</caption>
+          <thead><tr><th>段階</th><th>strict P</th><th>strict R</th><th>tp</th><th>pred</th></tr></thead>
+          <tbody>
+            <tr><td>H1R2</td><td>0.8966</td><td>0.9200</td><td>1,586</td><td>1,769</td></tr>
+            <tr><th>H1R3（最新）</th><th>0.9211</th><th>0.9484</th><th>1,635</th><th>1,775</th></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="caution"><strong>目標には未達:</strong> 完了条件は strict P 99% / R 95% でしたが、これには達していません。recall は 95% に近い一方、precision には大きな差があります。ラベル揺れを含む天井算定でも同時達成はほぼ不可能と分析しているため、この結果を「成功」とは書きません。</div>
+      <p class="fig-note">詳細: リポジトリ内の <code>consult/HANREI-H1R3-RESULT.md</code></p>
+    </section>
+
+    <section id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">制限と今後</h2>
+      <ul>
+        <li><strong>版をまたぐ検証:</strong> 下水道法第16条の例のように、現行版だけでは前方参照と誤りを区別できません。未施行版・附則・経過措置を同じ参照グラフに統合する必要があります。</li>
+        <li><strong>附則の形式化:</strong> 現在は本則が証明対象の中心で、附則は集計または件数記録にとどまります。経過措置の読替まで扱うには別のモデル化が要ります。</li>
+        <li><strong>抽出器の忠実さ:</strong> 法令文の括弧、列挙、引用文、略称、表の読み違いは Lean の保証外です。triage と reading confirmation で減らしていますが、形式的には未証明です。</li>
+        <li><strong>誤りの深刻度:</strong> confirmed-real 231 件の中でも、実務上重いものと形式的なものがあります。深刻度の評価と専門家レビューは別工程です。</li>
+        <li><strong>判例レイヤー:</strong> 照応競合、沿革叙述、旧法・改正法の区別、条約名などが残っています。strict P 99% / R 95% は現ゴールデンでは未達です。</li>
+      </ul>
+
+      <h3>成果物</h3>
+      <ul class="link-list">
+        <li><a href="https://github.com/eightman999/jp-law-lean">github.com/eightman999/jp-law-lean</a> — コード、README、再現手順</li>
+        <li><a href="https://github.com/eightman999/jp-law-lean/blob/main/consult/RESULT-lean-full.md">consult/RESULT-lean-full.md</a> — 全法令の Lean 生成・コンパイル結果</li>
+        <li><a href="https://github.com/eightman999/jp-law-lean/blob/main/consult/RESULT-reading-full.md">consult/RESULT-reading-full.md</a> — 二重読みによる confirmed-real 231 件の工程</li>
+        <li><code>consult/HANREI-H1R3-RESULT.md</code> — 判例レイヤー H1R3 の精度と限界（リポジトリ内の成果物）</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 jp-law-lean / eightman999 · コードは <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a> で公開されています。<br>
+    法令データの出典: <a href="https://laws.e-gov.go.jp/api/2/swagger-ui/">e-Gov 法令API v2</a>。本ページは非公式の個人プロジェクトであり、法令の解釈に関する公式見解ではありません。</p>
+  </footer>
+</div>
+</body>
+</html>
